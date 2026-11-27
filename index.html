@@ -29,7 +29,7 @@
 
       <div class="flex items-center gap-2 flex-wrap">
         <span id="modeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">模擬練習倉 PAPER</span>
-        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">⚙️ 連線 / PIN</button>
+        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">🔑 輸入 PIN</button>
         <button onclick="loadDashboard()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white">🔄 重新整理</button>
       </div>
     </div>
@@ -107,7 +107,7 @@
             </tr>
           </thead>
           <tbody id="sopTableBody" class="divide-y divide-slate-800/70">
-            <tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">請先點擊右上角「⚙️ 連線 / PIN」設定 GAS Web App 網址</td></tr>
+            <tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">資料載入中...</td></tr>
           </tbody>
         </table>
       </div>
@@ -191,21 +191,17 @@
 
   <!-- Settings Modal -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-    <div class="card w-full max-w-md p-5 space-y-4">
-      <h2 class="text-base font-bold text-white">GAS 後端連線與 PIN 碼設定</h2>
+    <div class="card w-full max-w-sm p-5 space-y-4">
+      <h2 class="text-base font-bold text-white">存取 PIN 碼設定</h2>
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block text-xs text-slate-400 mb-1">GAS Web App 網址 (.../exec)</label>
-          <input id="inputGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">存取 PIN 碼 (預設 2400)</label>
-          <input id="inputPin" type="password" placeholder="2400" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+          <label class="block text-xs text-slate-400 mb-1">請輸入 PIN 碼</label>
+          <input id="inputPin" type="password" placeholder="0" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeModal('settingsModal')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300">取消</button>
-        <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg text-xs bg-blue-600 text-white font-semibold">儲存並連線</button>
+        <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg text-xs bg-blue-600 text-white font-semibold">確認儲存</button>
       </div>
     </div>
   </div>
@@ -246,9 +242,10 @@
   </div>
 
   <script>
+    const FIXED_GAS_URL = 'https://script.google.com/macros/s/AKfycbwlqaq6-o1oLArQaLzqP-Cc1Sn5pR56G9IoN5P1uC4JtG8eb_UXxRdnmZVh-Kejd4rm/exec';
     const state = {
-      gasUrl: localStorage.getItem('ustw_gas_url') || '',
-      pin: localStorage.getItem('ustw_pin') || '',
+      gasUrl: FIXED_GAS_URL,
+      pin: localStorage.getItem('ustw_pin') ?? '0',
       mode: localStorage.getItem('ustw_mode') || 'PAPER',
       stageFilter: 'ALL',
       publicData: null,
@@ -256,7 +253,6 @@
     };
 
     function openSettingsModal() {
-      document.getElementById('inputGasUrl').value = state.gasUrl;
       document.getElementById('inputPin').value = state.pin;
       document.getElementById('settingsModal').classList.remove('hidden');
     }
@@ -273,9 +269,7 @@
     }
 
     function saveSettings() {
-      state.gasUrl = document.getElementById('inputGasUrl').value.trim();
       state.pin = document.getElementById('inputPin').value.trim();
-      localStorage.setItem('ustw_gas_url', state.gasUrl);
       localStorage.setItem('ustw_pin', state.pin);
       closeModal('settingsModal');
       loadDashboard();
