@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27 22:33:51",
+  "generatedAt": "2026-11-27 22:44:26",
   "window": "2021-11-29 ~ 2026-11-27",
   "initialCapital": 1000000,
   "finalEquity": 2282897,
@@ -35,8 +35,7 @@
       ],
       "closedCount": 17,
       "winRatePct": 17.6,
-      "stopLossCount": 17,
-      "openPositionsCount": 2
+      "stopLossCount": 17
     },
     {
       "quarter": "Q2",
@@ -60,8 +59,7 @@
       ],
       "closedCount": 14,
       "winRatePct": 7.1,
-      "stopLossCount": 14,
-      "openPositionsCount": 6
+      "stopLossCount": 14
     },
     {
       "quarter": "Q3",
@@ -85,8 +83,7 @@
       ],
       "closedCount": 10,
       "winRatePct": 30.0,
-      "stopLossCount": 9,
-      "openPositionsCount": 8
+      "stopLossCount": 9
     },
     {
       "quarter": "Q4",
@@ -108,8 +105,7 @@
       ],
       "closedCount": 14,
       "winRatePct": 28.6,
-      "stopLossCount": 14,
-      "openPositionsCount": 3
+      "stopLossCount": 14
     },
     {
       "quarter": "Q5",
@@ -128,8 +124,7 @@
       ],
       "closedCount": 4,
       "winRatePct": 50.0,
-      "stopLossCount": 2,
-      "openPositionsCount": 6
+      "stopLossCount": 2
     },
     {
       "quarter": "Q6",
@@ -153,8 +148,7 @@
       ],
       "closedCount": 15,
       "winRatePct": 40.0,
-      "stopLossCount": 10,
-      "openPositionsCount": 8
+      "stopLossCount": 10
     },
     {
       "quarter": "Q7",
@@ -181,8 +175,7 @@
       ],
       "closedCount": 26,
       "winRatePct": 38.5,
-      "stopLossCount": 20,
-      "openPositionsCount": 4
+      "stopLossCount": 20
     },
     {
       "quarter": "Q8",
@@ -206,8 +199,7 @@
       ],
       "closedCount": 22,
       "winRatePct": 13.6,
-      "stopLossCount": 22,
-      "openPositionsCount": 5
+      "stopLossCount": 22
     },
     {
       "quarter": "Q9",
@@ -228,8 +220,7 @@
       ],
       "closedCount": 9,
       "winRatePct": 44.4,
-      "stopLossCount": 6,
-      "openPositionsCount": 7
+      "stopLossCount": 6
     },
     {
       "quarter": "Q10",
@@ -255,8 +246,7 @@
       ],
       "closedCount": 18,
       "winRatePct": 38.9,
-      "stopLossCount": 15,
-      "openPositionsCount": 5
+      "stopLossCount": 15
     },
     {
       "quarter": "Q11",
@@ -278,8 +268,7 @@
       ],
       "closedCount": 14,
       "winRatePct": 21.4,
-      "stopLossCount": 13,
-      "openPositionsCount": 4
+      "stopLossCount": 13
     },
     {
       "quarter": "Q12",
@@ -302,8 +291,7 @@
       ],
       "closedCount": 17,
       "winRatePct": 11.8,
-      "stopLossCount": 17,
-      "openPositionsCount": 3
+      "stopLossCount": 17
     },
     {
       "quarter": "Q13",
@@ -324,8 +312,7 @@
       ],
       "closedCount": 15,
       "winRatePct": 20.0,
-      "stopLossCount": 14,
-      "openPositionsCount": 5
+      "stopLossCount": 14
     },
     {
       "quarter": "Q14",
@@ -349,8 +336,7 @@
       ],
       "closedCount": 25,
       "winRatePct": 16.0,
-      "stopLossCount": 24,
-      "openPositionsCount": 6
+      "stopLossCount": 24
     },
     {
       "quarter": "Q15",
@@ -372,8 +358,7 @@
       ],
       "closedCount": 11,
       "winRatePct": 54.5,
-      "stopLossCount": 8,
-      "openPositionsCount": 7
+      "stopLossCount": 8
     },
     {
       "quarter": "Q16",
@@ -395,8 +380,7 @@
       ],
       "closedCount": 18,
       "winRatePct": 38.9,
-      "stopLossCount": 15,
-      "openPositionsCount": 2
+      "stopLossCount": 15
     },
     {
       "quarter": "Q17",
@@ -419,8 +403,7 @@
       ],
       "closedCount": 9,
       "winRatePct": 22.2,
-      "stopLossCount": 8,
-      "openPositionsCount": 6
+      "stopLossCount": 8
     },
     {
       "quarter": "Q18",
@@ -447,8 +430,7 @@
       ],
       "closedCount": 27,
       "winRatePct": 11.1,
-      "stopLossCount": 24,
-      "openPositionsCount": 6
+      "stopLossCount": 24
     },
     {
       "quarter": "Q19",
@@ -472,8 +454,7 @@
       ],
       "closedCount": 20,
       "winRatePct": 35.0,
-      "stopLossCount": 17,
-      "openPositionsCount": 4
+      "stopLossCount": 17
     },
     {
       "quarter": "Q20",
@@ -496,8 +477,7 @@
       ],
       "closedCount": 16,
       "winRatePct": 25.0,
-      "stopLossCount": 16,
-      "openPositionsCount": 0
+      "stopLossCount": 16
     }
   ],
   "closedTrades": [
@@ -3518,5 +3498,819 @@
       "equity": 2282897,
       "benchmark": 2268460
     }
-  ]
+  ],
+  "independent3M": {
+    "summary": {
+      "totalPeriods": 20,
+      "positivePeriods": 11,
+      "positiveRatePct": 55.0,
+      "beatBenchmarkCount": 10,
+      "avgReturnPct": 4.26,
+      "medianReturnPct": 0.89,
+      "avgBenchmarkPct": 4.32,
+      "bestReturnPct": 20.56,
+      "worstReturnPct": -3.48,
+      "avgMddPct": -5.4
+    },
+    "cohorts": [
+      {
+        "period": "2021-11-29 ~ 2022-02-25",
+        "startEquity": 1000000,
+        "endEquity": 974702,
+        "returnPct": -2.53,
+        "benchmarkPct": 1.87,
+        "mddPct": -5.17,
+        "tradesCount": 19,
+        "winRatePct": 15.8,
+        "stopLossCount": 17,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-01"
+      },
+      {
+        "period": "2022-03-01 ~ 2022-05-27",
+        "startEquity": 1000000,
+        "endEquity": 998883,
+        "returnPct": -0.11,
+        "benchmarkPct": -9.12,
+        "mddPct": -3.44,
+        "tradesCount": 20,
+        "winRatePct": 30.0,
+        "stopLossCount": 14,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "8033 雷虎"
+        ],
+        "label": "3M-02"
+      },
+      {
+        "period": "2022-05-30 ~ 2022-08-26",
+        "startEquity": 1000000,
+        "endEquity": 1004569,
+        "returnPct": 0.46,
+        "benchmarkPct": -8.02,
+        "mddPct": -3.47,
+        "tradesCount": 17,
+        "winRatePct": 47.1,
+        "stopLossCount": 9,
+        "selectedStocks": [
+          "1503 士電",
+          "1514 亞力",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密"
+        ],
+        "label": "3M-03"
+      },
+      {
+        "period": "2022-08-29 ~ 2022-11-25",
+        "startEquity": 1000000,
+        "endEquity": 968030,
+        "returnPct": -3.2,
+        "benchmarkPct": -0.99,
+        "mddPct": -6.0,
+        "tradesCount": 17,
+        "winRatePct": 29.4,
+        "stopLossCount": 14,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-04"
+      },
+      {
+        "period": "2022-11-28 ~ 2023-02-24",
+        "startEquity": 1000000,
+        "endEquity": 1120826,
+        "returnPct": 12.08,
+        "benchmarkPct": 6.5,
+        "mddPct": -3.24,
+        "tradesCount": 10,
+        "winRatePct": 80.0,
+        "stopLossCount": 2,
+        "selectedStocks": [
+          "1514 亞力",
+          "1519 華城",
+          "2330 台積電",
+          "2382 廣達",
+          "2634 漢翔",
+          "3680 家登",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-05"
+      },
+      {
+        "period": "2023-03-01 ~ 2023-05-26",
+        "startEquity": 1000000,
+        "endEquity": 1205589,
+        "returnPct": 20.56,
+        "benchmarkPct": 5.81,
+        "mddPct": -3.04,
+        "tradesCount": 17,
+        "winRatePct": 52.9,
+        "stopLossCount": 9,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密"
+        ],
+        "label": "3M-06"
+      },
+      {
+        "period": "2023-05-29 ~ 2023-08-25",
+        "startEquity": 1000000,
+        "endEquity": 1117129,
+        "returnPct": 11.71,
+        "benchmarkPct": -0.93,
+        "mddPct": -7.11,
+        "tradesCount": 21,
+        "winRatePct": 28.6,
+        "stopLossCount": 18,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-07"
+      },
+      {
+        "period": "2023-08-28 ~ 2023-11-24",
+        "startEquity": 1000000,
+        "endEquity": 966662,
+        "returnPct": -3.33,
+        "benchmarkPct": 4.71,
+        "mddPct": -5.63,
+        "tradesCount": 24,
+        "winRatePct": 29.2,
+        "stopLossCount": 19,
+        "selectedStocks": [
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "8033 雷虎"
+        ],
+        "label": "3M-08"
+      },
+      {
+        "period": "2023-11-27 ~ 2024-02-23",
+        "startEquity": 1000000,
+        "endEquity": 1136735,
+        "returnPct": 13.67,
+        "benchmarkPct": 10.22,
+        "mddPct": -1.75,
+        "tradesCount": 12,
+        "winRatePct": 58.3,
+        "stopLossCount": 5,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "2059 川湖",
+          "2330 台積電",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "6196 帆宣",
+          "6829 千附精密"
+        ],
+        "label": "3M-09"
+      },
+      {
+        "period": "2024-02-26 ~ 2024-05-24",
+        "startEquity": 1000000,
+        "endEquity": 1046972,
+        "returnPct": 4.7,
+        "benchmarkPct": 13.81,
+        "mddPct": -7.98,
+        "tradesCount": 18,
+        "winRatePct": 50.0,
+        "stopLossCount": 14,
+        "selectedStocks": [
+          "1503 士電",
+          "1514 亞力",
+          "1519 華城",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-10"
+      },
+      {
+        "period": "2024-05-27 ~ 2024-08-23",
+        "startEquity": 1000000,
+        "endEquity": 972510,
+        "returnPct": -2.75,
+        "benchmarkPct": 1.62,
+        "mddPct": -10.28,
+        "tradesCount": 16,
+        "winRatePct": 37.5,
+        "stopLossCount": 12,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-11"
+      },
+      {
+        "period": "2024-08-26 ~ 2024-11-22",
+        "startEquity": 1000000,
+        "endEquity": 986511,
+        "returnPct": -1.35,
+        "benchmarkPct": 2.99,
+        "mddPct": -4.46,
+        "tradesCount": 17,
+        "winRatePct": 23.5,
+        "stopLossCount": 14,
+        "selectedStocks": [
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-12"
+      },
+      {
+        "period": "2024-11-25 ~ 2025-02-21",
+        "startEquity": 1000000,
+        "endEquity": 1013089,
+        "returnPct": 1.31,
+        "benchmarkPct": 3.41,
+        "mddPct": -3.25,
+        "tradesCount": 17,
+        "winRatePct": 35.3,
+        "stopLossCount": 12,
+        "selectedStocks": [
+          "2059 川湖",
+          "2330 台積電",
+          "2404 漢唐",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-13"
+      },
+      {
+        "period": "2025-02-24 ~ 2025-05-23",
+        "startEquity": 1000000,
+        "endEquity": 974840,
+        "returnPct": -2.52,
+        "benchmarkPct": -8.12,
+        "mddPct": -7.43,
+        "tradesCount": 28,
+        "winRatePct": 25.0,
+        "stopLossCount": 22,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "2059 川湖",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-14"
+      },
+      {
+        "period": "2025-05-26 ~ 2025-08-22",
+        "startEquity": 1000000,
+        "endEquity": 1143148,
+        "returnPct": 14.31,
+        "benchmarkPct": 10.34,
+        "mddPct": -2.11,
+        "tradesCount": 14,
+        "winRatePct": 42.9,
+        "stopLossCount": 8,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "8033 雷虎"
+        ],
+        "label": "3M-15"
+      },
+      {
+        "period": "2025-08-25 ~ 2025-11-21",
+        "startEquity": 1000000,
+        "endEquity": 985347,
+        "returnPct": -1.47,
+        "benchmarkPct": 8.89,
+        "mddPct": -3.59,
+        "tradesCount": 18,
+        "winRatePct": 11.1,
+        "stopLossCount": 16,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2330 台積電",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-16"
+      },
+      {
+        "period": "2025-11-24 ~ 2026-02-11",
+        "startEquity": 1000000,
+        "endEquity": 1081614,
+        "returnPct": 8.16,
+        "benchmarkPct": 26.79,
+        "mddPct": -5.08,
+        "tradesCount": 14,
+        "winRatePct": 42.9,
+        "stopLossCount": 8,
+        "selectedStocks": [
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2330 台積電",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "8033 雷虎"
+        ],
+        "label": "3M-17"
+      },
+      {
+        "period": "2026-02-23 ~ 2026-05-22",
+        "startEquity": 1000000,
+        "endEquity": 1071865,
+        "returnPct": 7.19,
+        "benchmarkPct": 25.15,
+        "mddPct": -9.56,
+        "tradesCount": 30,
+        "winRatePct": 20.0,
+        "stopLossCount": 24,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-18"
+      },
+      {
+        "period": "2026-05-25 ~ 2026-08-21",
+        "startEquity": 1000000,
+        "endEquity": 1117686,
+        "returnPct": 11.77,
+        "benchmarkPct": 3.62,
+        "mddPct": -9.61,
+        "tradesCount": 20,
+        "winRatePct": 30.0,
+        "stopLossCount": 16,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-19"
+      },
+      {
+        "period": "2026-08-24 ~ 2026-11-27",
+        "startEquity": 1000000,
+        "endEquity": 965249,
+        "returnPct": -3.48,
+        "benchmarkPct": -12.18,
+        "mddPct": -5.75,
+        "tradesCount": 17,
+        "winRatePct": 11.8,
+        "stopLossCount": 17,
+        "selectedStocks": [
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2330 台積電",
+          "2382 廣達",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "3M-20"
+      }
+    ]
+  },
+  "independent6M": {
+    "summary": {
+      "totalPeriods": 10,
+      "positivePeriods": 6,
+      "positiveRatePct": 60.0,
+      "beatBenchmarkCount": 6,
+      "avgReturnPct": 8.49,
+      "medianReturnPct": 6.04,
+      "avgBenchmarkPct": 9.77,
+      "bestReturnPct": 33.84,
+      "worstReturnPct": -5.23,
+      "avgMddPct": -8.41
+    },
+    "cohorts": [
+      {
+        "period": "2021-11-29 ~ 2022-05-27",
+        "startEquity": 1000000,
+        "endEquity": 977401,
+        "returnPct": -2.26,
+        "benchmarkPct": -6.13,
+        "mddPct": -7.81,
+        "tradesCount": 37,
+        "winRatePct": 24.3,
+        "stopLossCount": 31,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-01"
+      },
+      {
+        "period": "2022-05-30 ~ 2022-11-25",
+        "startEquity": 1000000,
+        "endEquity": 962090,
+        "returnPct": -3.79,
+        "benchmarkPct": -11.03,
+        "mddPct": -5.71,
+        "tradesCount": 27,
+        "winRatePct": 25.9,
+        "stopLossCount": 24,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-02"
+      },
+      {
+        "period": "2022-11-28 ~ 2023-05-26",
+        "startEquity": 1000000,
+        "endEquity": 1338410,
+        "returnPct": 33.84,
+        "benchmarkPct": 13.38,
+        "mddPct": -3.24,
+        "tradesCount": 26,
+        "winRatePct": 61.5,
+        "stopLossCount": 12,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-03"
+      },
+      {
+        "period": "2023-05-29 ~ 2023-11-24",
+        "startEquity": 1000000,
+        "endEquity": 1047628,
+        "returnPct": 4.76,
+        "benchmarkPct": 3.91,
+        "mddPct": -8.88,
+        "tradesCount": 46,
+        "winRatePct": 23.9,
+        "stopLossCount": 40,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-04"
+      },
+      {
+        "period": "2023-11-27 ~ 2024-05-24",
+        "startEquity": 1000000,
+        "endEquity": 1182550,
+        "returnPct": 18.25,
+        "benchmarkPct": 25.84,
+        "mddPct": -8.92,
+        "tradesCount": 30,
+        "winRatePct": 43.3,
+        "stopLossCount": 20,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-05"
+      },
+      {
+        "period": "2024-05-27 ~ 2024-11-22",
+        "startEquity": 1000000,
+        "endEquity": 947699,
+        "returnPct": -5.23,
+        "benchmarkPct": 5.05,
+        "mddPct": -12.11,
+        "tradesCount": 32,
+        "winRatePct": 21.9,
+        "stopLossCount": 29,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-06"
+      },
+      {
+        "period": "2024-11-25 ~ 2025-05-23",
+        "startEquity": 1000000,
+        "endEquity": 978514,
+        "returnPct": -2.15,
+        "benchmarkPct": -5.65,
+        "mddPct": -9.83,
+        "tradesCount": 43,
+        "winRatePct": 27.9,
+        "stopLossCount": 36,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-07"
+      },
+      {
+        "period": "2025-05-26 ~ 2025-11-21",
+        "startEquity": 1000000,
+        "endEquity": 1166715,
+        "returnPct": 16.67,
+        "benchmarkPct": 22.74,
+        "mddPct": -8.28,
+        "tradesCount": 26,
+        "winRatePct": 26.9,
+        "stopLossCount": 21,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "8033 雷虎"
+        ],
+        "label": "6M-08"
+      },
+      {
+        "period": "2025-11-24 ~ 2026-05-22",
+        "startEquity": 1000000,
+        "endEquity": 1174513,
+        "returnPct": 17.45,
+        "benchmarkPct": 59.48,
+        "mddPct": -9.7,
+        "tradesCount": 41,
+        "winRatePct": 26.8,
+        "stopLossCount": 32,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-09"
+      },
+      {
+        "period": "2026-05-25 ~ 2026-11-27",
+        "startEquity": 1000000,
+        "endEquity": 1073211,
+        "returnPct": 7.32,
+        "benchmarkPct": -9.94,
+        "mddPct": -9.61,
+        "tradesCount": 33,
+        "winRatePct": 18.2,
+        "stopLossCount": 32,
+        "selectedStocks": [
+          "1503 士電",
+          "1513 中興電",
+          "1514 亞力",
+          "1519 華城",
+          "2059 川湖",
+          "2330 台積電",
+          "2382 廣達",
+          "2404 漢唐",
+          "2634 漢翔",
+          "3680 家登",
+          "3711 日月光投控",
+          "6196 帆宣",
+          "6829 千附精密",
+          "8033 雷虎"
+        ],
+        "label": "6M-10"
+      }
+    ]
+  }
 }

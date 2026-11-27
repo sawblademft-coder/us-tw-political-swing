@@ -411,9 +411,15 @@
 
       <div class="card-light">
         <div class="card-title-row">
-          <div class="card-title">🗓️ 每三個月一次操作績效參考 (Q1 ~ Q20)</div>
+          <div class="card-title">🗓️ 五年回測統計視角切換</div>
+          <div class="filter-bar" id="btModeBar">
+            <button onclick="setBacktestView('compound', this)" class="chip active">📈 5 年連續複利 (20 季)</button>
+            <button onclick="setBacktestView('ind3m', this)" class="chip">🔄 獨立起點：每 3 個月 (20 期)</button>
+            <button onclick="setBacktestView('ind6m', this)" class="chip">⏳ 獨立起點：每 6 個月 (10 期)</button>
+          </div>
         </div>
-        <div class="table-wrap">
+        <div id="btCohortSummary" class="hidden" style="margin-bottom:12px;padding:12px;border-radius:14px;background:rgba(29,107,243,0.08);font-size:13px;font-weight:600;color:#1e293b;"></div>
+        <div class="table-wrap" id="btCompoundTableWrap">
           <table>
             <thead>
               <tr>
@@ -428,6 +434,24 @@
               </tr>
             </thead>
             <tbody id="btQuartersBody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap hidden" id="btCohortTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>期別</th>
+                <th>獨立起點區間</th>
+                <th class="text-right">起始資金</th>
+                <th class="text-right">期末淨值</th>
+                <th class="text-right">策略報酬</th>
+                <th class="text-right">同期大盤</th>
+                <th class="text-right">期內 MDD</th>
+                <th class="text-right">勝率 / 停損</th>
+                <th>期間選入標的</th>
+              </tr>
+            </thead>
+            <tbody id="btCohortBody"></tbody>
           </table>
         </div>
       </div>
@@ -608,6 +632,7 @@
       publicData: null,
       privateData: null,
       backtestData: null,
+      backtestView: 'compound',
       btChartInstance: null
     };
 
@@ -816,9 +841,46 @@
           </tr>`).join('');
     }
 
+    function setBacktestView(view, btn) {
+      state.backtestView = view;
+      document.querySelectorAll('#btModeBar .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBacktestCohort();
+    }
+
+    function renderBacktestCohort() {
+      const bt = state.backtestData;
+      if (!bt) return;
+      const isCompound = state.backtestView === 'compound';
+      document.getElementById('btCompoundTableWrap').classList.toggle('hidden', !isCompound);
+      document.getElementById('btCohortTableWrap').classList.toggle('hidden', isCompound);
+      document.getElementById('btCohortSummary').classList.toggle('hidden', isCompound);
+      if (isCompound) return;
+
+      const pack = state.backtestView === 'ind3m' ? bt.independent3M : bt.independent6M;
+      if (!pack) return;
+      const s = pack.summary;
+      document.getElementById('btCohortSummary').innerHTML =
+        `每期皆以 <b>$1,000,000</b> 全新起跑｜共 <b>${s.totalPeriods}</b> 期｜正報酬期數：<b>${s.positivePeriods}/${s.totalPeriods} (${s.positiveRatePct}%)</b>｜平均報酬：<b class="${s.avgReturnPct>=0?'up':'down'}">${s.avgReturnPct>=0?'+':''}${s.avgReturnPct}%</b>（中位數 ${s.medianReturnPct>=0?'+':''}${s.medianReturnPct}%）｜同期大盤平均：<b>${s.avgBenchmarkPct>=0?'+':''}${s.avgBenchmarkPct}%</b>｜最佳 <b>+${s.bestReturnPct}%</b> / 最差 <b>${s.worstReturnPct}%</b>｜平均 MDD：<b>${s.avgMddPct}%</b>`;
+
+      document.getElementById('btCohortBody').innerHTML = (pack.cohorts || []).map(c => `
+        <tr>
+          <td><span class="badge badge-blue">${c.label}</span></td>
+          <td style="font-size:12px;">${c.period}</td>
+          <td class="text-right">$${Number(c.startEquity).toLocaleString()}</td>
+          <td class="text-right"><b>$${Number(c.endEquity).toLocaleString()}</b></td>
+          <td class="text-right ${c.returnPct >= 0 ? 'up' : 'down'}">${c.returnPct >= 0 ? '+' : ''}${c.returnPct}%</td>
+          <td class="text-right ${c.benchmarkPct >= 0 ? 'up' : 'down'}">${c.benchmarkPct >= 0 ? '+' : ''}${c.benchmarkPct}%</td>
+          <td class="text-right down">${c.mddPct}%</td>
+          <td class="text-right" style="font-size:12px;">${c.winRatePct}% (${c.tradesCount}筆) / 停損 ${c.stopLossCount}</td>
+          <td style="font-size:12px;">${(c.selectedStocks || []).join('、') || '無進場'}</td>
+        </tr>`).join('');
+    }
+
     function renderBacktest() {
       const bt = state.backtestData;
       if (!bt) return;
+      renderBacktestCohort();
       document.getElementById('btWindowLabel').textContent = `回測區間：${bt.window}`;
       document.getElementById('btTotalRet').textContent = `${bt.totalReturnPct >= 0 ? '+' : ''}${bt.totalReturnPct}%`;
       document.getElementById('btFinalEq').textContent = `$${Number(bt.finalEquity).toLocaleString()}`;
