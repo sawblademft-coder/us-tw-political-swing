@@ -1,0 +1,3522 @@
+{
+  "generatedAt": "2026-11-27 22:33:51",
+  "window": "2021-11-29 ~ 2026-11-27",
+  "initialCapital": 1000000,
+  "finalEquity": 2282897,
+  "totalReturnPct": 128.29,
+  "benchmarkReturnPct": 126.85,
+  "maxDrawdownPct": -19.66,
+  "benchmarkMddPct": -31.63,
+  "totalClosedTrades": 321,
+  "overallWinRatePct": 26.2,
+  "quarters": [
+    {
+      "quarter": "Q1",
+      "period": "2021-11-29 ~ 2022-02-25",
+      "startEquity": 1000000,
+      "endEquity": 974702,
+      "quarterReturnPct": -2.53,
+      "cumReturnPct": -2.53,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1514 亞力",
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 17,
+      "winRatePct": 17.6,
+      "stopLossCount": 17,
+      "openPositionsCount": 2
+    },
+    {
+      "quarter": "Q2",
+      "period": "2022-03-01 ~ 2022-05-27",
+      "startEquity": 976684,
+      "endEquity": 977401,
+      "quarterReturnPct": 0.07,
+      "cumReturnPct": -2.26,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1514 亞力",
+        "1519 華城",
+        "2059 川湖",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "8033 雷虎"
+      ],
+      "closedCount": 14,
+      "winRatePct": 7.1,
+      "stopLossCount": 14,
+      "openPositionsCount": 6
+    },
+    {
+      "quarter": "Q3",
+      "period": "2022-05-30 ~ 2022-08-26",
+      "startEquity": 983890,
+      "endEquity": 980736,
+      "quarterReturnPct": -0.32,
+      "cumReturnPct": -1.93,
+      "selectedStocks": [
+        "1514 亞力",
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密"
+      ],
+      "closedCount": 10,
+      "winRatePct": 30.0,
+      "stopLossCount": 9,
+      "openPositionsCount": 8
+    },
+    {
+      "quarter": "Q4",
+      "period": "2022-08-29 ~ 2022-11-25",
+      "startEquity": 972261,
+      "endEquity": 935604,
+      "quarterReturnPct": -3.77,
+      "cumReturnPct": -6.44,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1514 亞力",
+        "1519 華城",
+        "2382 廣達",
+        "2404 漢唐",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "8033 雷虎"
+      ],
+      "closedCount": 14,
+      "winRatePct": 28.6,
+      "stopLossCount": 14,
+      "openPositionsCount": 3
+    },
+    {
+      "quarter": "Q5",
+      "period": "2022-11-28 ~ 2023-02-24",
+      "startEquity": 935798,
+      "endEquity": 1060907,
+      "quarterReturnPct": 13.37,
+      "cumReturnPct": 6.09,
+      "selectedStocks": [
+        "2330 台積電",
+        "2382 廣達",
+        "2634 漢翔",
+        "3680 家登",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 4,
+      "winRatePct": 50.0,
+      "stopLossCount": 2,
+      "openPositionsCount": 6
+    },
+    {
+      "quarter": "Q6",
+      "period": "2023-03-01 ~ 2023-05-26",
+      "startEquity": 1061770,
+      "endEquity": 1267957,
+      "quarterReturnPct": 19.42,
+      "cumReturnPct": 26.8,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密"
+      ],
+      "closedCount": 15,
+      "winRatePct": 40.0,
+      "stopLossCount": 10,
+      "openPositionsCount": 8
+    },
+    {
+      "quarter": "Q7",
+      "period": "2023-05-29 ~ 2023-08-25",
+      "startEquity": 1279761,
+      "endEquity": 1564984,
+      "quarterReturnPct": 22.29,
+      "cumReturnPct": 56.5,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1514 亞力",
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 26,
+      "winRatePct": 38.5,
+      "stopLossCount": 20,
+      "openPositionsCount": 4
+    },
+    {
+      "quarter": "Q8",
+      "period": "2023-08-28 ~ 2023-11-24",
+      "startEquity": 1570372,
+      "endEquity": 1472461,
+      "quarterReturnPct": -6.23,
+      "cumReturnPct": 47.25,
+      "selectedStocks": [
+        "1514 亞力",
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "8033 雷虎"
+      ],
+      "closedCount": 22,
+      "winRatePct": 13.6,
+      "stopLossCount": 22,
+      "openPositionsCount": 5
+    },
+    {
+      "quarter": "Q9",
+      "period": "2023-11-27 ~ 2024-02-23",
+      "startEquity": 1476004,
+      "endEquity": 1658849,
+      "quarterReturnPct": 12.39,
+      "cumReturnPct": 65.88,
+      "selectedStocks": [
+        "1513 中興電",
+        "1514 亞力",
+        "2059 川湖",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密"
+      ],
+      "closedCount": 9,
+      "winRatePct": 44.4,
+      "stopLossCount": 6,
+      "openPositionsCount": 7
+    },
+    {
+      "quarter": "Q10",
+      "period": "2024-02-26 ~ 2024-05-24",
+      "startEquity": 1685352,
+      "endEquity": 1733818,
+      "quarterReturnPct": 2.88,
+      "cumReturnPct": 73.38,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 18,
+      "winRatePct": 38.9,
+      "stopLossCount": 15,
+      "openPositionsCount": 5
+    },
+    {
+      "quarter": "Q11",
+      "period": "2024-05-27 ~ 2024-08-23",
+      "startEquity": 1740090,
+      "endEquity": 1672938,
+      "quarterReturnPct": -3.86,
+      "cumReturnPct": 67.29,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1514 亞力",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "3680 家登",
+        "6196 帆宣",
+        "6829 千附精密"
+      ],
+      "closedCount": 14,
+      "winRatePct": 21.4,
+      "stopLossCount": 13,
+      "openPositionsCount": 4
+    },
+    {
+      "quarter": "Q12",
+      "period": "2024-08-26 ~ 2024-11-22",
+      "startEquity": 1659859,
+      "endEquity": 1630317,
+      "quarterReturnPct": -1.78,
+      "cumReturnPct": 63.03,
+      "selectedStocks": [
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 17,
+      "winRatePct": 11.8,
+      "stopLossCount": 17,
+      "openPositionsCount": 3
+    },
+    {
+      "quarter": "Q13",
+      "period": "2024-11-25 ~ 2025-02-21",
+      "startEquity": 1625126,
+      "endEquity": 1659540,
+      "quarterReturnPct": 2.12,
+      "cumReturnPct": 65.95,
+      "selectedStocks": [
+        "2059 川湖",
+        "2330 台積電",
+        "2404 漢唐",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 15,
+      "winRatePct": 20.0,
+      "stopLossCount": 14,
+      "openPositionsCount": 5
+    },
+    {
+      "quarter": "Q14",
+      "period": "2025-02-24 ~ 2025-05-23",
+      "startEquity": 1649585,
+      "endEquity": 1607552,
+      "quarterReturnPct": -2.55,
+      "cumReturnPct": 60.76,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1514 亞力",
+        "2059 川湖",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 25,
+      "winRatePct": 16.0,
+      "stopLossCount": 24,
+      "openPositionsCount": 6
+    },
+    {
+      "quarter": "Q15",
+      "period": "2025-05-26 ~ 2025-08-22",
+      "startEquity": 1594527,
+      "endEquity": 1899993,
+      "quarterReturnPct": 19.16,
+      "cumReturnPct": 90.0,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2634 漢翔",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "8033 雷虎"
+      ],
+      "closedCount": 11,
+      "winRatePct": 54.5,
+      "stopLossCount": 8,
+      "openPositionsCount": 7
+    },
+    {
+      "quarter": "Q16",
+      "period": "2025-08-25 ~ 2025-11-21",
+      "startEquity": 1948073,
+      "endEquity": 1966305,
+      "quarterReturnPct": 0.94,
+      "cumReturnPct": 96.63,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1514 亞力",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "3680 家登",
+        "3711 日月光投控",
+        "8033 雷虎"
+      ],
+      "closedCount": 18,
+      "winRatePct": 38.9,
+      "stopLossCount": 15,
+      "openPositionsCount": 2
+    },
+    {
+      "quarter": "Q17",
+      "period": "2025-11-24 ~ 2026-02-11",
+      "startEquity": 1965174,
+      "endEquity": 2132091,
+      "quarterReturnPct": 8.49,
+      "cumReturnPct": 113.21,
+      "selectedStocks": [
+        "1513 中興電",
+        "1514 亞力",
+        "1519 華城",
+        "2330 台積電",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "8033 雷虎"
+      ],
+      "closedCount": 9,
+      "winRatePct": 22.2,
+      "stopLossCount": 8,
+      "openPositionsCount": 6
+    },
+    {
+      "quarter": "Q18",
+      "period": "2026-02-23 ~ 2026-05-22",
+      "startEquity": 2144480,
+      "endEquity": 2315609,
+      "quarterReturnPct": 7.98,
+      "cumReturnPct": 131.56,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1514 亞力",
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 27,
+      "winRatePct": 11.1,
+      "stopLossCount": 24,
+      "openPositionsCount": 6
+    },
+    {
+      "quarter": "Q19",
+      "period": "2026-05-25 ~ 2026-08-21",
+      "startEquity": 2405411,
+      "endEquity": 2473131,
+      "quarterReturnPct": 2.82,
+      "cumReturnPct": 147.31,
+      "selectedStocks": [
+        "1503 士電",
+        "1513 中興電",
+        "1519 華城",
+        "2059 川湖",
+        "2330 台積電",
+        "2382 廣達",
+        "2404 漢唐",
+        "2634 漢翔",
+        "3711 日月光投控",
+        "6829 千附精密",
+        "8033 雷虎"
+      ],
+      "closedCount": 20,
+      "winRatePct": 35.0,
+      "stopLossCount": 17,
+      "openPositionsCount": 4
+    },
+    {
+      "quarter": "Q20",
+      "period": "2026-08-24 ~ 2026-11-27",
+      "startEquity": 2494932,
+      "endEquity": 2282897,
+      "quarterReturnPct": -8.5,
+      "cumReturnPct": 128.29,
+      "selectedStocks": [
+        "1513 中興電",
+        "1514 亞力",
+        "1519 華城",
+        "2330 台積電",
+        "2382 廣達",
+        "2634 漢翔",
+        "3680 家登",
+        "3711 日月光投控",
+        "6196 帆宣",
+        "6829 千附精密"
+      ],
+      "closedCount": 16,
+      "winRatePct": 25.0,
+      "stopLossCount": 16,
+      "openPositionsCount": 0
+    }
+  ],
+  "closedTrades": [
+    {
+      "sym": "3711",
+      "name": "日月光投控",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q14",
+      "entryDate": "2025-03-05",
+      "exitDate": "2025-03-10",
+      "holdDays": 5,
+      "entryPrice": 166.0,
+      "exitPrice": 161.0,
+      "shares": 928,
+      "pnlAmount": -4640,
+      "pnlPct": -3.01,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-03-05",
+      "exitDate": "2025-03-10",
+      "holdDays": 5,
+      "entryPrice": 129.5,
+      "exitPrice": 121.5,
+      "shares": 527,
+      "pnlAmount": -4216,
+      "pnlPct": -6.18,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2024-12-19",
+      "exitDate": "2025-03-19",
+      "holdDays": 90,
+      "entryPrice": 59.0,
+      "exitPrice": 71.5,
+      "shares": 2637,
+      "pnlAmount": 32962,
+      "pnlPct": 21.19,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "2059",
+      "name": "川湖",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q14",
+      "entryDate": "2025-03-10",
+      "exitDate": "2025-03-31",
+      "holdDays": 21,
+      "entryPrice": 1900.0,
+      "exitPrice": 1650.0,
+      "shares": 80,
+      "pnlAmount": -20000,
+      "pnlPct": -13.16,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q14",
+      "entryDate": "2025-03-10",
+      "exitDate": "2025-03-31",
+      "holdDays": 21,
+      "entryPrice": 104.29,
+      "exitPrice": 96.6,
+      "shares": 1466,
+      "pnlAmount": -11273,
+      "pnlPct": -7.37,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-03-27",
+      "exitDate": "2025-03-31",
+      "holdDays": 4,
+      "entryPrice": 67.5,
+      "exitPrice": 62.1,
+      "shares": 2314,
+      "pnlAmount": -12496,
+      "pnlPct": -8.0,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q14",
+      "entryDate": "2025-02-25",
+      "exitDate": "2025-04-07",
+      "holdDays": 41,
+      "entryPrice": 154.0,
+      "exitPrice": 148.5,
+      "shares": 589,
+      "pnlAmount": -3240,
+      "pnlPct": -3.57,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-03-31",
+      "exitDate": "2025-04-08",
+      "holdDays": 8,
+      "entryPrice": 142.5,
+      "exitPrice": 120.0,
+      "shares": 1054,
+      "pnlAmount": -23715,
+      "pnlPct": -15.79,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-03-12",
+      "exitDate": "2025-04-09",
+      "holdDays": 28,
+      "entryPrice": 45.05,
+      "exitPrice": 42.3,
+      "shares": 1545,
+      "pnlAmount": -4249,
+      "pnlPct": -6.1,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2404",
+      "name": "漢唐",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q14",
+      "entryDate": "2025-04-10",
+      "exitDate": "2025-04-15",
+      "holdDays": 5,
+      "entryPrice": 459.5,
+      "exitPrice": 450.0,
+      "shares": 319,
+      "pnlAmount": -3030,
+      "pnlPct": -2.07,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-04-10",
+      "exitDate": "2025-04-21",
+      "holdDays": 11,
+      "entryPrice": 46.5,
+      "exitPrice": 46.3,
+      "shares": 3153,
+      "pnlAmount": -631,
+      "pnlPct": -0.43,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q14",
+      "entryDate": "2025-04-17",
+      "exitDate": "2025-04-22",
+      "holdDays": 5,
+      "entryPrice": 155.0,
+      "exitPrice": 148.5,
+      "shares": 945,
+      "pnlAmount": -6142,
+      "pnlPct": -4.19,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2404",
+      "name": "漢唐",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q14",
+      "entryDate": "2025-04-18",
+      "exitDate": "2025-04-30",
+      "holdDays": 12,
+      "entryPrice": 458.0,
+      "exitPrice": 442.0,
+      "shares": 187,
+      "pnlAmount": -2992,
+      "pnlPct": -3.49,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-04-24",
+      "exitDate": "2025-04-30",
+      "holdDays": 6,
+      "entryPrice": 46.7,
+      "exitPrice": 46.65,
+      "shares": 3120,
+      "pnlAmount": -156,
+      "pnlPct": -0.11,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-04-30",
+      "exitDate": "2025-05-05",
+      "holdDays": 5,
+      "entryPrice": 132.0,
+      "exitPrice": 132.0,
+      "shares": 1101,
+      "pnlAmount": 0,
+      "pnlPct": 0.0,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-05-02",
+      "exitDate": "2025-05-07",
+      "holdDays": 5,
+      "entryPrice": 47.5,
+      "exitPrice": 46.8,
+      "shares": 1725,
+      "pnlAmount": -1208,
+      "pnlPct": -1.47,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-05-08",
+      "exitDate": "2025-05-13",
+      "holdDays": 5,
+      "entryPrice": 47.45,
+      "exitPrice": 46.55,
+      "shares": 3093,
+      "pnlAmount": -2784,
+      "pnlPct": -1.9,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-05-16",
+      "exitDate": "2025-05-21",
+      "holdDays": 5,
+      "entryPrice": 47.15,
+      "exitPrice": 45.15,
+      "shares": 3142,
+      "pnlAmount": -6284,
+      "pnlPct": -4.24,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q14",
+      "entryDate": "2025-05-12",
+      "exitDate": "2025-05-23",
+      "holdDays": 11,
+      "entryPrice": 137.0,
+      "exitPrice": 132.5,
+      "shares": 631,
+      "pnlAmount": -2840,
+      "pnlPct": -3.28,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q15",
+      "entryDate": "2025-06-17",
+      "exitDate": "2025-06-25",
+      "holdDays": 8,
+      "entryPrice": 62.8,
+      "exitPrice": 60.6,
+      "shares": 2447,
+      "pnlAmount": -5383,
+      "pnlPct": -3.5,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q15",
+      "entryDate": "2025-05-13",
+      "exitDate": "2025-07-08",
+      "holdDays": 56,
+      "entryPrice": 101.88,
+      "exitPrice": 98.52,
+      "shares": 843,
+      "pnlAmount": -2836,
+      "pnlPct": -3.3,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2382",
+      "name": "廣達",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q15",
+      "entryDate": "2025-05-07",
+      "exitDate": "2025-07-22",
+      "holdDays": 76,
+      "entryPrice": 254.0,
+      "exitPrice": 262.5,
+      "shares": 307,
+      "pnlAmount": 2610,
+      "pnlPct": 3.35,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q15",
+      "entryDate": "2025-05-08",
+      "exitDate": "2025-07-22",
+      "holdDays": 75,
+      "entryPrice": 166.0,
+      "exitPrice": 176.0,
+      "shares": 884,
+      "pnlAmount": 8840,
+      "pnlPct": 6.02,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q15",
+      "entryDate": "2025-04-25",
+      "exitDate": "2025-07-24",
+      "holdDays": 90,
+      "entryPrice": 158.5,
+      "exitPrice": 206.5,
+      "shares": 916,
+      "pnlAmount": 43968,
+      "pnlPct": 30.28,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "2059",
+      "name": "川湖",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q15",
+      "entryDate": "2025-04-28",
+      "exitDate": "2025-07-28",
+      "holdDays": 91,
+      "entryPrice": 1770.0,
+      "exitPrice": 2605.0,
+      "shares": 82,
+      "pnlAmount": 68470,
+      "pnlPct": 47.18,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q15",
+      "entryDate": "2025-07-24",
+      "exitDate": "2025-07-29",
+      "holdDays": 5,
+      "entryPrice": 180.5,
+      "exitPrice": 179.0,
+      "shares": 892,
+      "pnlAmount": -1338,
+      "pnlPct": -0.83,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3711",
+      "name": "日月光投控",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q15",
+      "entryDate": "2025-07-29",
+      "exitDate": "2025-08-05",
+      "holdDays": 7,
+      "entryPrice": 153.5,
+      "exitPrice": 146.5,
+      "shares": 649,
+      "pnlAmount": -4543,
+      "pnlPct": -4.56,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2404",
+      "name": "漢唐",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q15",
+      "entryDate": "2025-05-12",
+      "exitDate": "2025-08-11",
+      "holdDays": 91,
+      "entryPrice": 454.0,
+      "exitPrice": 970.0,
+      "shares": 175,
+      "pnlAmount": 90300,
+      "pnlPct": 113.66,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q15",
+      "entryDate": "2025-07-30",
+      "exitDate": "2025-08-12",
+      "holdDays": 13,
+      "entryPrice": 180.0,
+      "exitPrice": 180.0,
+      "shares": 933,
+      "pnlAmount": 0,
+      "pnlPct": 0.0,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3711",
+      "name": "日月光投控",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q15",
+      "entryDate": "2025-08-14",
+      "exitDate": "2025-08-20",
+      "holdDays": 6,
+      "entryPrice": 148.0,
+      "exitPrice": 145.0,
+      "shares": 757,
+      "pnlAmount": -2271,
+      "pnlPct": -2.03,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1513",
+      "name": "中興電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-07-08",
+      "exitDate": "2025-09-02",
+      "holdDays": 56,
+      "entryPrice": 160.5,
+      "exitPrice": 162.0,
+      "shares": 541,
+      "pnlAmount": 812,
+      "pnlPct": 0.93,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1513",
+      "name": "中興電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-09-03",
+      "exitDate": "2025-09-08",
+      "holdDays": 5,
+      "entryPrice": 165.0,
+      "exitPrice": 164.0,
+      "shares": 604,
+      "pnlAmount": -604,
+      "pnlPct": -0.61,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-09-10",
+      "exitDate": "2025-09-15",
+      "holdDays": 5,
+      "entryPrice": 104.9,
+      "exitPrice": 102.45,
+      "shares": 980,
+      "pnlAmount": -2402,
+      "pnlPct": -2.34,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1519",
+      "name": "華城",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-08-15",
+      "exitDate": "2025-09-16",
+      "holdDays": 32,
+      "entryPrice": 563.64,
+      "exitPrice": 538.18,
+      "shares": 316,
+      "pnlAmount": -8044,
+      "pnlPct": -4.52,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-08-26",
+      "exitDate": "2025-09-17",
+      "holdDays": 22,
+      "entryPrice": 181.0,
+      "exitPrice": 183.0,
+      "shares": 178,
+      "pnlAmount": 356,
+      "pnlPct": 1.1,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-09-16",
+      "exitDate": "2025-09-22",
+      "holdDays": 6,
+      "entryPrice": 102.94,
+      "exitPrice": 101.47,
+      "shares": 1857,
+      "pnlAmount": -2731,
+      "pnlPct": -1.43,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-09-18",
+      "exitDate": "2025-09-23",
+      "holdDays": 5,
+      "entryPrice": 184.0,
+      "exitPrice": 183.0,
+      "shares": 593,
+      "pnlAmount": -593,
+      "pnlPct": -0.54,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2404",
+      "name": "漢唐",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q16",
+      "entryDate": "2025-09-04",
+      "exitDate": "2025-09-25",
+      "holdDays": 21,
+      "entryPrice": 1035.0,
+      "exitPrice": 950.0,
+      "shares": 135,
+      "pnlAmount": -11475,
+      "pnlPct": -8.21,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q16",
+      "entryDate": "2025-07-09",
+      "exitDate": "2025-10-07",
+      "holdDays": 90,
+      "entryPrice": 63.4,
+      "exitPrice": 152.0,
+      "shares": 2437,
+      "pnlAmount": 215918,
+      "pnlPct": 139.75,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q16",
+      "entryDate": "2025-07-30",
+      "exitDate": "2025-10-17",
+      "holdDays": 79,
+      "entryPrice": 205.5,
+      "exitPrice": 239.0,
+      "shares": 627,
+      "pnlAmount": 21004,
+      "pnlPct": 16.3,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q16",
+      "entryDate": "2025-10-15",
+      "exitDate": "2025-10-20",
+      "holdDays": 5,
+      "entryPrice": 133.0,
+      "exitPrice": 128.0,
+      "shares": 1448,
+      "pnlAmount": -7240,
+      "pnlPct": -3.76,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q16",
+      "entryDate": "2025-07-28",
+      "exitDate": "2025-10-27",
+      "holdDays": 91,
+      "entryPrice": 1145.0,
+      "exitPrice": 1480.0,
+      "shares": 143,
+      "pnlAmount": 47905,
+      "pnlPct": 29.26,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q16",
+      "entryDate": "2025-08-05",
+      "exitDate": "2025-10-27",
+      "holdDays": 83,
+      "entryPrice": 44.5,
+      "exitPrice": 55.3,
+      "shares": 449,
+      "pnlAmount": 4849,
+      "pnlPct": 24.27,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-11-05",
+      "exitDate": "2025-11-10",
+      "holdDays": 5,
+      "entryPrice": 190.0,
+      "exitPrice": 178.0,
+      "shares": 1011,
+      "pnlAmount": -12132,
+      "pnlPct": -6.32,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q16",
+      "entryDate": "2025-11-07",
+      "exitDate": "2025-11-12",
+      "holdDays": 5,
+      "entryPrice": 103.43,
+      "exitPrice": 99.51,
+      "shares": 1145,
+      "pnlAmount": -4490,
+      "pnlPct": -3.79,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2382",
+      "name": "廣達",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q16",
+      "entryDate": "2025-10-31",
+      "exitDate": "2025-11-14",
+      "holdDays": 14,
+      "entryPrice": 300.5,
+      "exitPrice": 279.5,
+      "shares": 367,
+      "pnlAmount": -7707,
+      "pnlPct": -6.99,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2059",
+      "name": "川湖",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q16",
+      "entryDate": "2025-08-22",
+      "exitDate": "2025-11-20",
+      "holdDays": 90,
+      "entryPrice": 2955.0,
+      "exitPrice": 3630.0,
+      "shares": 41,
+      "pnlAmount": 27675,
+      "pnlPct": 22.84,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "3680",
+      "name": "家登",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q16",
+      "entryDate": "2025-10-08",
+      "exitDate": "2025-11-21",
+      "holdDays": 44,
+      "entryPrice": 343.0,
+      "exitPrice": 326.5,
+      "shares": 427,
+      "pnlAmount": -7046,
+      "pnlPct": -4.81,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3711",
+      "name": "日月光投控",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q17",
+      "entryDate": "2025-08-27",
+      "exitDate": "2025-11-25",
+      "holdDays": 90,
+      "entryPrice": 150.5,
+      "exitPrice": 212.0,
+      "shares": 106,
+      "pnlAmount": 6519,
+      "pnlPct": 40.86,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q17",
+      "entryDate": "2025-11-28",
+      "exitDate": "2025-12-03",
+      "holdDays": 5,
+      "entryPrice": 140.5,
+      "exitPrice": 135.5,
+      "shares": 1342,
+      "pnlAmount": -6710,
+      "pnlPct": -3.56,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3680",
+      "name": "家登",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q17",
+      "entryDate": "2025-11-24",
+      "exitDate": "2025-12-16",
+      "holdDays": 22,
+      "entryPrice": 335.0,
+      "exitPrice": 334.0,
+      "shares": 557,
+      "pnlAmount": -557,
+      "pnlPct": -0.3,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q17",
+      "entryDate": "2025-11-20",
+      "exitDate": "2025-12-17",
+      "holdDays": 27,
+      "entryPrice": 1455.0,
+      "exitPrice": 1430.0,
+      "shares": 129,
+      "pnlAmount": -3225,
+      "pnlPct": -1.72,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q17",
+      "entryDate": "2025-12-22",
+      "exitDate": "2025-12-31",
+      "holdDays": 9,
+      "entryPrice": 100.0,
+      "exitPrice": 97.55,
+      "shares": 935,
+      "pnlAmount": -2292,
+      "pnlPct": -2.45,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q17",
+      "entryDate": "2025-12-09",
+      "exitDate": "2026-02-02",
+      "holdDays": 55,
+      "entryPrice": 138.0,
+      "exitPrice": 137.5,
+      "shares": 1373,
+      "pnlAmount": -686,
+      "pnlPct": -0.36,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q17",
+      "entryDate": "2026-01-06",
+      "exitDate": "2026-02-05",
+      "holdDays": 30,
+      "entryPrice": 52.1,
+      "exitPrice": 52.1,
+      "shares": 2034,
+      "pnlAmount": 0,
+      "pnlPct": 0.0,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q17",
+      "entryDate": "2026-01-09",
+      "exitDate": "2026-02-06",
+      "holdDays": 28,
+      "entryPrice": 276.0,
+      "exitPrice": 258.0,
+      "shares": 709,
+      "pnlAmount": -12762,
+      "pnlPct": -6.52,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2404",
+      "name": "漢唐",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q17",
+      "entryDate": "2026-01-23",
+      "exitDate": "2026-02-06",
+      "holdDays": 14,
+      "entryPrice": 985.0,
+      "exitPrice": 907.0,
+      "shares": 120,
+      "pnlAmount": -9360,
+      "pnlPct": -7.92,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1519",
+      "name": "華城",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2025-11-24",
+      "exitDate": "2026-02-23",
+      "holdDays": 91,
+      "entryPrice": 641.82,
+      "exitPrice": 878.18,
+      "shares": 290,
+      "pnlAmount": 68545,
+      "pnlPct": 36.83,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "3711",
+      "name": "日月光投控",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q18",
+      "entryDate": "2025-11-25",
+      "exitDate": "2026-02-23",
+      "holdDays": 90,
+      "entryPrice": 212.0,
+      "exitPrice": 349.0,
+      "shares": 534,
+      "pnlAmount": 73158,
+      "pnlPct": 64.62,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q18",
+      "entryDate": "2026-02-25",
+      "exitDate": "2026-03-03",
+      "holdDays": 6,
+      "entryPrice": 111.5,
+      "exitPrice": 109.5,
+      "shares": 1076,
+      "pnlAmount": -2152,
+      "pnlPct": -1.79,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1513",
+      "name": "中興電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2026-02-02",
+      "exitDate": "2026-03-04",
+      "holdDays": 30,
+      "entryPrice": 163.5,
+      "exitPrice": 155.0,
+      "shares": 404,
+      "pnlAmount": -3434,
+      "pnlPct": -5.2,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3680",
+      "name": "家登",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q18",
+      "entryDate": "2026-02-10",
+      "exitDate": "2026-03-04",
+      "holdDays": 22,
+      "entryPrice": 404.5,
+      "exitPrice": 373.0,
+      "shares": 499,
+      "pnlAmount": -15718,
+      "pnlPct": -7.79,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q18",
+      "entryDate": "2026-02-10",
+      "exitDate": "2026-03-04",
+      "holdDays": 22,
+      "entryPrice": 265.0,
+      "exitPrice": 263.0,
+      "shares": 443,
+      "pnlAmount": -886,
+      "pnlPct": -0.75,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2382",
+      "name": "廣達",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q18",
+      "entryDate": "2026-02-24",
+      "exitDate": "2026-03-04",
+      "holdDays": 8,
+      "entryPrice": 284.0,
+      "exitPrice": 281.0,
+      "shares": 310,
+      "pnlAmount": -930,
+      "pnlPct": -1.06,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2026-02-24",
+      "exitDate": "2026-03-04",
+      "holdDays": 8,
+      "entryPrice": 224.0,
+      "exitPrice": 198.5,
+      "shares": 915,
+      "pnlAmount": -23332,
+      "pnlPct": -11.38,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2026-02-24",
+      "exitDate": "2026-03-04",
+      "holdDays": 8,
+      "entryPrice": 120.59,
+      "exitPrice": 110.78,
+      "shares": 423,
+      "pnlAmount": -4147,
+      "pnlPct": -8.13,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q18",
+      "entryDate": "2026-02-25",
+      "exitDate": "2026-03-09",
+      "holdDays": 12,
+      "entryPrice": 55.5,
+      "exitPrice": 50.8,
+      "shares": 3735,
+      "pnlAmount": -17555,
+      "pnlPct": -8.47,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "1519",
+      "name": "華城",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2026-03-04",
+      "exitDate": "2026-03-09",
+      "holdDays": 5,
+      "entryPrice": 825.45,
+      "exitPrice": 791.82,
+      "shares": 238,
+      "pnlAmount": -8005,
+      "pnlPct": -4.07,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q18",
+      "entryDate": "2026-03-05",
+      "exitDate": "2026-03-09",
+      "holdDays": 4,
+      "entryPrice": 150.5,
+      "exitPrice": 136.5,
+      "shares": 725,
+      "pnlAmount": -10150,
+      "pnlPct": -9.3,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q18",
+      "entryDate": "2026-03-05",
+      "exitDate": "2026-03-10",
+      "holdDays": 5,
+      "entryPrice": 284.0,
+      "exitPrice": 271.0,
+      "shares": 700,
+      "pnlAmount": -9100,
+      "pnlPct": -4.58,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3680",
+      "name": "家登",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q18",
+      "entryDate": "2026-03-06",
+      "exitDate": "2026-03-12",
+      "holdDays": 6,
+      "entryPrice": 396.0,
+      "exitPrice": 384.0,
+      "shares": 296,
+      "pnlAmount": -3552,
+      "pnlPct": -3.03,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q18",
+      "entryDate": "2025-12-22",
+      "exitDate": "2026-03-23",
+      "holdDays": 91,
+      "entryPrice": 1465.0,
+      "exitPrice": 1810.0,
+      "shares": 120,
+      "pnlAmount": 41400,
+      "pnlPct": 23.55,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2026-03-04",
+      "exitDate": "2026-03-23",
+      "holdDays": 19,
+      "entryPrice": 198.5,
+      "exitPrice": 191.0,
+      "shares": 575,
+      "pnlAmount": -4312,
+      "pnlPct": -3.78,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2382",
+      "name": "廣達",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q18",
+      "entryDate": "2026-03-05",
+      "exitDate": "2026-03-23",
+      "holdDays": 18,
+      "entryPrice": 289.5,
+      "exitPrice": 280.0,
+      "shares": 298,
+      "pnlAmount": -2831,
+      "pnlPct": -3.28,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1519",
+      "name": "華城",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2026-03-10",
+      "exitDate": "2026-03-23",
+      "holdDays": 13,
+      "entryPrice": 829.09,
+      "exitPrice": 809.09,
+      "shares": 224,
+      "pnlAmount": -4480,
+      "pnlPct": -2.41,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q18",
+      "entryDate": "2026-03-11",
+      "exitDate": "2026-03-23",
+      "holdDays": 12,
+      "entryPrice": 286.0,
+      "exitPrice": 273.5,
+      "shares": 672,
+      "pnlAmount": -8400,
+      "pnlPct": -4.37,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q18",
+      "entryDate": "2026-03-19",
+      "exitDate": "2026-03-24",
+      "holdDays": 5,
+      "entryPrice": 113.0,
+      "exitPrice": 110.0,
+      "shares": 1705,
+      "pnlAmount": -5115,
+      "pnlPct": -2.65,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q18",
+      "entryDate": "2026-03-24",
+      "exitDate": "2026-03-30",
+      "holdDays": 6,
+      "entryPrice": 1810.0,
+      "exitPrice": 1780.0,
+      "shares": 59,
+      "pnlAmount": -1770,
+      "pnlPct": -1.66,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q18",
+      "entryDate": "2026-03-26",
+      "exitDate": "2026-03-31",
+      "holdDays": 5,
+      "entryPrice": 290.0,
+      "exitPrice": 273.0,
+      "shares": 662,
+      "pnlAmount": -11254,
+      "pnlPct": -5.86,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3680",
+      "name": "家登",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q18",
+      "entryDate": "2026-03-27",
+      "exitDate": "2026-03-31",
+      "holdDays": 4,
+      "entryPrice": 410.0,
+      "exitPrice": 376.5,
+      "shares": 264,
+      "pnlAmount": -8844,
+      "pnlPct": -8.17,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "2059",
+      "name": "川湖",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q18",
+      "entryDate": "2026-03-30",
+      "exitDate": "2026-03-31",
+      "holdDays": 1,
+      "entryPrice": 3460.0,
+      "exitPrice": 3175.0,
+      "shares": 28,
+      "pnlAmount": -7980,
+      "pnlPct": -8.24,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "2404",
+      "name": "漢唐",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q18",
+      "entryDate": "2026-04-22",
+      "exitDate": "2026-04-30",
+      "holdDays": 8,
+      "entryPrice": 1000.0,
+      "exitPrice": 950.0,
+      "shares": 220,
+      "pnlAmount": -11000,
+      "pnlPct": -5.0,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1513",
+      "name": "中興電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2026-05-11",
+      "exitDate": "2026-05-18",
+      "holdDays": 7,
+      "entryPrice": 158.5,
+      "exitPrice": 148.5,
+      "shares": 1375,
+      "pnlAmount": -13750,
+      "pnlPct": -6.31,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q18",
+      "entryDate": "2026-05-13",
+      "exitDate": "2026-05-18",
+      "holdDays": 5,
+      "entryPrice": 201.5,
+      "exitPrice": 186.0,
+      "shares": 632,
+      "pnlAmount": -9796,
+      "pnlPct": -7.69,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1519",
+      "name": "華城",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q19",
+      "entryDate": "2026-05-29",
+      "exitDate": "2026-06-05",
+      "holdDays": 7,
+      "entryPrice": 794.55,
+      "exitPrice": 773.64,
+      "shares": 168,
+      "pnlAmount": -3513,
+      "pnlPct": -2.63,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3711",
+      "name": "日月光投控",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q19",
+      "entryDate": "2026-03-23",
+      "exitDate": "2026-06-22",
+      "holdDays": 91,
+      "entryPrice": 329.5,
+      "exitPrice": 674.0,
+      "shares": 576,
+      "pnlAmount": 198432,
+      "pnlPct": 104.55,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q19",
+      "entryDate": "2026-03-25",
+      "exitDate": "2026-06-23",
+      "holdDays": 90,
+      "entryPrice": 111.5,
+      "exitPrice": 206.0,
+      "shares": 1716,
+      "pnlAmount": 162162,
+      "pnlPct": 84.75,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q19",
+      "entryDate": "2026-04-02",
+      "exitDate": "2026-07-01",
+      "holdDays": 90,
+      "entryPrice": 1810.0,
+      "exitPrice": 2505.0,
+      "shares": 50,
+      "pnlAmount": 34750,
+      "pnlPct": 38.4,
+      "reason": "波段達標 (90天+ 獲利停利)"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q19",
+      "entryDate": "2026-06-23",
+      "exitDate": "2026-07-07",
+      "holdDays": 14,
+      "entryPrice": 206.0,
+      "exitPrice": 208.5,
+      "shares": 1130,
+      "pnlAmount": 2825,
+      "pnlPct": 1.21,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q19",
+      "entryDate": "2026-05-18",
+      "exitDate": "2026-07-13",
+      "holdDays": 56,
+      "entryPrice": 113.24,
+      "exitPrice": 118.14,
+      "shares": 1830,
+      "pnlAmount": 8971,
+      "pnlPct": 4.33,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1503",
+      "name": "士電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q19",
+      "entryDate": "2026-06-10",
+      "exitDate": "2026-07-14",
+      "holdDays": 34,
+      "entryPrice": 217.0,
+      "exitPrice": 205.0,
+      "shares": 589,
+      "pnlAmount": -7068,
+      "pnlPct": -5.53,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1513",
+      "name": "中興電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q19",
+      "entryDate": "2026-06-26",
+      "exitDate": "2026-07-14",
+      "holdDays": 18,
+      "entryPrice": 175.5,
+      "exitPrice": 164.0,
+      "shares": 90,
+      "pnlAmount": -1035,
+      "pnlPct": -6.55,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2382",
+      "name": "廣達",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q19",
+      "entryDate": "2026-06-23",
+      "exitDate": "2026-07-17",
+      "holdDays": 24,
+      "entryPrice": 372.5,
+      "exitPrice": 325.5,
+      "shares": 625,
+      "pnlAmount": -29375,
+      "pnlPct": -12.62,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q19",
+      "entryDate": "2026-07-03",
+      "exitDate": "2026-07-17",
+      "holdDays": 14,
+      "entryPrice": 2445.0,
+      "exitPrice": 2290.0,
+      "shares": 59,
+      "pnlAmount": -9145,
+      "pnlPct": -6.34,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2404",
+      "name": "漢唐",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q19",
+      "entryDate": "2026-05-18",
+      "exitDate": "2026-07-20",
+      "holdDays": 63,
+      "entryPrice": 1005.0,
+      "exitPrice": 1135.0,
+      "shares": 206,
+      "pnlAmount": 26780,
+      "pnlPct": 12.94,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1513",
+      "name": "中興電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q19",
+      "entryDate": "2026-07-16",
+      "exitDate": "2026-07-21",
+      "holdDays": 5,
+      "entryPrice": 167.0,
+      "exitPrice": 162.5,
+      "shares": 1397,
+      "pnlAmount": -6286,
+      "pnlPct": -2.69,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2404",
+      "name": "漢唐",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q19",
+      "entryDate": "2026-07-22",
+      "exitDate": "2026-07-27",
+      "holdDays": 5,
+      "entryPrice": 1175.0,
+      "exitPrice": 1115.0,
+      "shares": 175,
+      "pnlAmount": -10500,
+      "pnlPct": -5.11,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q19",
+      "entryDate": "2026-05-19",
+      "exitDate": "2026-07-28",
+      "holdDays": 70,
+      "entryPrice": 405.0,
+      "exitPrice": 474.5,
+      "shares": 278,
+      "pnlAmount": 19321,
+      "pnlPct": 17.16,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q19",
+      "entryDate": "2026-07-21",
+      "exitDate": "2026-07-28",
+      "holdDays": 7,
+      "entryPrice": 2410.0,
+      "exitPrice": 2280.0,
+      "shares": 94,
+      "pnlAmount": -12220,
+      "pnlPct": -5.39,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3711",
+      "name": "日月光投控",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q19",
+      "entryDate": "2026-07-21",
+      "exitDate": "2026-07-28",
+      "holdDays": 7,
+      "entryPrice": 633.0,
+      "exitPrice": 554.0,
+      "shares": 211,
+      "pnlAmount": -16669,
+      "pnlPct": -12.48,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q19",
+      "entryDate": "2026-07-23",
+      "exitDate": "2026-07-28",
+      "holdDays": 5,
+      "entryPrice": 190.5,
+      "exitPrice": 174.0,
+      "shares": 1116,
+      "pnlAmount": -18414,
+      "pnlPct": -8.66,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q19",
+      "entryDate": "2026-07-28",
+      "exitDate": "2026-07-29",
+      "holdDays": 1,
+      "entryPrice": 174.0,
+      "exitPrice": 157.0,
+      "shares": 1166,
+      "pnlAmount": -19822,
+      "pnlPct": -9.77,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q19",
+      "entryDate": "2026-08-03",
+      "exitDate": "2026-08-19",
+      "holdDays": 16,
+      "entryPrice": 2370.0,
+      "exitPrice": 2350.0,
+      "shares": 47,
+      "pnlAmount": -940,
+      "pnlPct": -0.84,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1513",
+      "name": "中興電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q19",
+      "entryDate": "2026-08-14",
+      "exitDate": "2026-08-19",
+      "holdDays": 5,
+      "entryPrice": 170.0,
+      "exitPrice": 164.0,
+      "shares": 800,
+      "pnlAmount": -4800,
+      "pnlPct": -3.53,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "8033",
+      "name": "雷虎",
+      "theme": "國防航太與軍售",
+      "quarter": "Q20",
+      "entryDate": "2026-07-31",
+      "exitDate": "2026-09-03",
+      "holdDays": 34,
+      "entryPrice": 165.0,
+      "exitPrice": 173.0,
+      "shares": 1200,
+      "pnlAmount": 9600,
+      "pnlPct": 4.85,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2330",
+      "name": "台積電",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q20",
+      "entryDate": "2026-09-09",
+      "exitDate": "2026-09-14",
+      "holdDays": 5,
+      "entryPrice": 2465.0,
+      "exitPrice": 2380.0,
+      "shares": 11,
+      "pnlAmount": -935,
+      "pnlPct": -3.45,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q20",
+      "entryDate": "2026-06-24",
+      "exitDate": "2026-09-15",
+      "holdDays": 83,
+      "entryPrice": 49.3,
+      "exitPrice": 62.0,
+      "shares": 2333,
+      "pnlAmount": 29629,
+      "pnlPct": 25.76,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q20",
+      "entryDate": "2026-09-10",
+      "exitDate": "2026-09-15",
+      "holdDays": 5,
+      "entryPrice": 535.0,
+      "exitPrice": 518.0,
+      "shares": 430,
+      "pnlAmount": -7310,
+      "pnlPct": -3.18,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q20",
+      "entryDate": "2026-09-11",
+      "exitDate": "2026-09-15",
+      "holdDays": 4,
+      "entryPrice": 228.0,
+      "exitPrice": 204.0,
+      "shares": 923,
+      "pnlAmount": -22152,
+      "pnlPct": -10.53,
+      "reason": "觸發 -8% 硬停損"
+    },
+    {
+      "sym": "2634",
+      "name": "漢翔",
+      "theme": "國防航太與軍售",
+      "quarter": "Q20",
+      "entryDate": "2026-09-17",
+      "exitDate": "2026-09-22",
+      "holdDays": 5,
+      "entryPrice": 63.9,
+      "exitPrice": 63.1,
+      "shares": 3535,
+      "pnlAmount": -2828,
+      "pnlPct": -1.25,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1519",
+      "name": "華城",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q20",
+      "entryDate": "2026-08-14",
+      "exitDate": "2026-09-29",
+      "holdDays": 46,
+      "entryPrice": 710.0,
+      "exitPrice": 688.0,
+      "shares": 331,
+      "pnlAmount": -7282,
+      "pnlPct": -3.1,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6829",
+      "name": "千附精密",
+      "theme": "國防航太與軍售",
+      "quarter": "Q20",
+      "entryDate": "2026-09-21",
+      "exitDate": "2026-09-29",
+      "holdDays": 8,
+      "entryPrice": 217.5,
+      "exitPrice": 208.5,
+      "shares": 625,
+      "pnlAmount": -5625,
+      "pnlPct": -4.14,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2059",
+      "name": "川湖",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q20",
+      "entryDate": "2026-07-31",
+      "exitDate": "2026-10-08",
+      "holdDays": 69,
+      "entryPrice": 7850.0,
+      "exitPrice": 10615.0,
+      "shares": 27,
+      "pnlAmount": 74655,
+      "pnlPct": 35.22,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "2382",
+      "name": "廣達",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q20",
+      "entryDate": "2026-09-21",
+      "exitDate": "2026-10-08",
+      "holdDays": 17,
+      "entryPrice": 344.5,
+      "exitPrice": 325.5,
+      "shares": 45,
+      "pnlAmount": -855,
+      "pnlPct": -5.52,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1519",
+      "name": "華城",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q20",
+      "entryDate": "2026-10-01",
+      "exitDate": "2026-10-13",
+      "holdDays": 12,
+      "entryPrice": 688.0,
+      "exitPrice": 663.0,
+      "shares": 330,
+      "pnlAmount": -8250,
+      "pnlPct": -3.63,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1513",
+      "name": "中興電",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q20",
+      "entryDate": "2026-09-23",
+      "exitDate": "2026-10-19",
+      "holdDays": 26,
+      "entryPrice": 165.5,
+      "exitPrice": 162.0,
+      "shares": 753,
+      "pnlAmount": -2636,
+      "pnlPct": -2.11,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "1514",
+      "name": "亞力",
+      "theme": "美國電網與 AI 供電",
+      "quarter": "Q20",
+      "entryDate": "2026-10-13",
+      "exitDate": "2026-10-19",
+      "holdDays": 6,
+      "entryPrice": 102.0,
+      "exitPrice": 99.8,
+      "shares": 2205,
+      "pnlAmount": -4851,
+      "pnlPct": -2.16,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3680",
+      "name": "家登",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q20",
+      "entryDate": "2026-09-11",
+      "exitDate": "2026-10-30",
+      "holdDays": 49,
+      "entryPrice": 510.0,
+      "exitPrice": 492.5,
+      "shares": 273,
+      "pnlAmount": -4778,
+      "pnlPct": -3.43,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "6196",
+      "name": "帆宣",
+      "theme": "美國本土晶圓廠與設備",
+      "quarter": "Q20",
+      "entryDate": "2026-09-16",
+      "exitDate": "2026-10-30",
+      "holdDays": 44,
+      "entryPrice": 521.0,
+      "exitPrice": 536.0,
+      "shares": 414,
+      "pnlAmount": 6210,
+      "pnlPct": 2.88,
+      "reason": "收盤跌破 60 日季線停損"
+    },
+    {
+      "sym": "3711",
+      "name": "日月光投控",
+      "theme": "AI 算力與先進封裝",
+      "quarter": "Q20",
+      "entryDate": "2026-10-19",
+      "exitDate": "2026-11-03",
+      "holdDays": 15,
+      "entryPrice": 670.0,
+      "exitPrice": 616.0,
+      "shares": 330,
+      "pnlAmount": -17820,
+      "pnlPct": -8.06,
+      "reason": "觸發 -8% 硬停損"
+    }
+  ],
+  "equityCurve": [
+    {
+      "date": "2021-11-29",
+      "equity": 1000000,
+      "benchmark": 1000000
+    },
+    {
+      "date": "2021-12-06",
+      "equity": 1003017,
+      "benchmark": 1020783
+    },
+    {
+      "date": "2021-12-13",
+      "equity": 999346,
+      "benchmark": 1025364
+    },
+    {
+      "date": "2021-12-20",
+      "equity": 996822,
+      "benchmark": 1019680
+    },
+    {
+      "date": "2021-12-27",
+      "equity": 1010893,
+      "benchmark": 1041600
+    },
+    {
+      "date": "2022-01-04",
+      "equity": 1021252,
+      "benchmark": 1069151
+    },
+    {
+      "date": "2022-01-11",
+      "equity": 1010275,
+      "benchmark": 1055408
+    },
+    {
+      "date": "2022-01-18",
+      "equity": 1008388,
+      "benchmark": 1060627
+    },
+    {
+      "date": "2022-01-25",
+      "equity": 983888,
+      "benchmark": 1021527
+    },
+    {
+      "date": "2022-02-10",
+      "equity": 994879,
+      "benchmark": 1058285
+    },
+    {
+      "date": "2022-02-17",
+      "equity": 984713,
+      "benchmark": 1054275
+    },
+    {
+      "date": "2022-02-24",
+      "equity": 973915,
+      "benchmark": 1015377
+    },
+    {
+      "date": "2022-03-04",
+      "equity": 977627,
+      "benchmark": 1023570
+    },
+    {
+      "date": "2022-03-11",
+      "equity": 972772,
+      "benchmark": 996344
+    },
+    {
+      "date": "2022-03-18",
+      "equity": 976771,
+      "benchmark": 1007412
+    },
+    {
+      "date": "2022-03-25",
+      "equity": 973717,
+      "benchmark": 1020133
+    },
+    {
+      "date": "2022-04-01",
+      "equity": 976470,
+      "benchmark": 1017169
+    },
+    {
+      "date": "2022-04-12",
+      "equity": 967960,
+      "benchmark": 980541
+    },
+    {
+      "date": "2022-04-19",
+      "equity": 964172,
+      "benchmark": 980685
+    },
+    {
+      "date": "2022-04-26",
+      "equity": 963544,
+      "benchmark": 960567
+    },
+    {
+      "date": "2022-05-04",
+      "equity": 956530,
+      "benchmark": 956010
+    },
+    {
+      "date": "2022-05-11",
+      "equity": 953287,
+      "benchmark": 923717
+    },
+    {
+      "date": "2022-05-18",
+      "equity": 959234,
+      "benchmark": 940488
+    },
+    {
+      "date": "2022-05-25",
+      "equity": 971394,
+      "benchmark": 929360
+    },
+    {
+      "date": "2022-06-01",
+      "equity": 987288,
+      "benchmark": 962316
+    },
+    {
+      "date": "2022-06-09",
+      "equity": 985595,
+      "benchmark": 959214
+    },
+    {
+      "date": "2022-06-16",
+      "equity": 965290,
+      "benchmark": 914042
+    },
+    {
+      "date": "2022-06-23",
+      "equity": 939583,
+      "benchmark": 875829
+    },
+    {
+      "date": "2022-06-30",
+      "equity": 940542,
+      "benchmark": 855589
+    },
+    {
+      "date": "2022-07-07",
+      "equity": 941688,
+      "benchmark": 827343
+    },
+    {
+      "date": "2022-07-14",
+      "equity": 954533,
+      "benchmark": 833244
+    },
+    {
+      "date": "2022-07-21",
+      "equity": 961003,
+      "benchmark": 862051
+    },
+    {
+      "date": "2022-07-28",
+      "equity": 964715,
+      "benchmark": 859408
+    },
+    {
+      "date": "2022-08-04",
+      "equity": 957125,
+      "benchmark": 848461
+    },
+    {
+      "date": "2022-08-11",
+      "equity": 959514,
+      "benchmark": 877064
+    },
+    {
+      "date": "2022-08-18",
+      "equity": 967937,
+      "benchmark": 888543
+    },
+    {
+      "date": "2022-08-25",
+      "equity": 981376,
+      "benchmark": 877191
+    },
+    {
+      "date": "2022-09-01",
+      "equity": 968722,
+      "benchmark": 854212
+    },
+    {
+      "date": "2022-09-08",
+      "equity": 966640,
+      "benchmark": 841606
+    },
+    {
+      "date": "2022-09-16",
+      "equity": 971230,
+      "benchmark": 840356
+    },
+    {
+      "date": "2022-09-23",
+      "equity": 972685,
+      "benchmark": 814768
+    },
+    {
+      "date": "2022-09-30",
+      "equity": 956844,
+      "benchmark": 774729
+    },
+    {
+      "date": "2022-10-07",
+      "equity": 959416,
+      "benchmark": 790755
+    },
+    {
+      "date": "2022-10-17",
+      "equity": 934373,
+      "benchmark": 748268
+    },
+    {
+      "date": "2022-10-24",
+      "equity": 930091,
+      "benchmark": 741973
+    },
+    {
+      "date": "2022-10-31",
+      "equity": 930091,
+      "benchmark": 747327
+    },
+    {
+      "date": "2022-11-07",
+      "equity": 930091,
+      "benchmark": 763138
+    },
+    {
+      "date": "2022-11-14",
+      "equity": 930091,
+      "benchmark": 818030
+    },
+    {
+      "date": "2022-11-21",
+      "equity": 931247,
+      "benchmark": 833871
+    },
+    {
+      "date": "2022-11-28",
+      "equity": 935798,
+      "benchmark": 840074
+    },
+    {
+      "date": "2022-12-05",
+      "equity": 958990,
+      "benchmark": 864535
+    },
+    {
+      "date": "2022-12-12",
+      "equity": 963061,
+      "benchmark": 843289
+    },
+    {
+      "date": "2022-12-19",
+      "equity": 955260,
+      "benchmark": 832944
+    },
+    {
+      "date": "2022-12-26",
+      "equity": 953243,
+      "benchmark": 824391
+    },
+    {
+      "date": "2023-01-03",
+      "equity": 967033,
+      "benchmark": 820871
+    },
+    {
+      "date": "2023-01-10",
+      "equity": 973832,
+      "benchmark": 854275
+    },
+    {
+      "date": "2023-01-17",
+      "equity": 977467,
+      "benchmark": 861776
+    },
+    {
+      "date": "2023-02-03",
+      "equity": 1004305,
+      "benchmark": 900426
+    },
+    {
+      "date": "2023-02-10",
+      "equity": 1020176,
+      "benchmark": 899502
+    },
+    {
+      "date": "2023-02-17",
+      "equity": 1026079,
+      "benchmark": 893330
+    },
+    {
+      "date": "2023-02-24",
+      "equity": 1060907,
+      "benchmark": 894720
+    },
+    {
+      "date": "2023-03-07",
+      "equity": 1081066,
+      "benchmark": 915155
+    },
+    {
+      "date": "2023-03-14",
+      "equity": 1074213,
+      "benchmark": 886446
+    },
+    {
+      "date": "2023-03-21",
+      "equity": 1091423,
+      "benchmark": 895278
+    },
+    {
+      "date": "2023-03-28",
+      "equity": 1089918,
+      "benchmark": 906129
+    },
+    {
+      "date": "2023-04-07",
+      "equity": 1119201,
+      "benchmark": 913921
+    },
+    {
+      "date": "2023-04-14",
+      "equity": 1171615,
+      "benchmark": 919284
+    },
+    {
+      "date": "2023-04-21",
+      "equity": 1169472,
+      "benchmark": 900445
+    },
+    {
+      "date": "2023-04-28",
+      "equity": 1194701,
+      "benchmark": 899071
+    },
+    {
+      "date": "2023-05-08",
+      "equity": 1222670,
+      "benchmark": 906019
+    },
+    {
+      "date": "2023-05-15",
+      "equity": 1193488,
+      "benchmark": 893061
+    },
+    {
+      "date": "2023-05-22",
+      "equity": 1259432,
+      "benchmark": 933795
+    },
+    {
+      "date": "2023-05-29",
+      "equity": 1279761,
+      "benchmark": 960077
+    },
+    {
+      "date": "2023-06-05",
+      "equity": 1297919,
+      "benchmark": 964586
+    },
+    {
+      "date": "2023-06-12",
+      "equity": 1301594,
+      "benchmark": 978490
+    },
+    {
+      "date": "2023-06-19",
+      "equity": 1355958,
+      "benchmark": 996911
+    },
+    {
+      "date": "2023-06-28",
+      "equity": 1361741,
+      "benchmark": 977351
+    },
+    {
+      "date": "2023-07-05",
+      "equity": 1407413,
+      "benchmark": 984323
+    },
+    {
+      "date": "2023-07-12",
+      "equity": 1431220,
+      "benchmark": 978875
+    },
+    {
+      "date": "2023-07-19",
+      "equity": 1455109,
+      "benchmark": 987786
+    },
+    {
+      "date": "2023-07-26",
+      "equity": 1515546,
+      "benchmark": 990447
+    },
+    {
+      "date": "2023-08-02",
+      "equity": 1507506,
+      "benchmark": 974933
+    },
+    {
+      "date": "2023-08-10",
+      "equity": 1499305,
+      "benchmark": 959985
+    },
+    {
+      "date": "2023-08-17",
+      "equity": 1532178,
+      "benchmark": 953173
+    },
+    {
+      "date": "2023-08-24",
+      "equity": 1571325,
+      "benchmark": 967843
+    },
+    {
+      "date": "2023-08-31",
+      "equity": 1597908,
+      "benchmark": 959974
+    },
+    {
+      "date": "2023-09-07",
+      "equity": 1566857,
+      "benchmark": 959087
+    },
+    {
+      "date": "2023-09-14",
+      "equity": 1531512,
+      "benchmark": 969960
+    },
+    {
+      "date": "2023-09-21",
+      "equity": 1473664,
+      "benchmark": 941631
+    },
+    {
+      "date": "2023-09-28",
+      "equity": 1499288,
+      "benchmark": 943771
+    },
+    {
+      "date": "2023-10-06",
+      "equity": 1525824,
+      "benchmark": 953398
+    },
+    {
+      "date": "2023-10-17",
+      "equity": 1489950,
+      "benchmark": 960438
+    },
+    {
+      "date": "2023-10-24",
+      "equity": 1475210,
+      "benchmark": 941232
+    },
+    {
+      "date": "2023-10-31",
+      "equity": 1449996,
+      "benchmark": 923430
+    },
+    {
+      "date": "2023-11-07",
+      "equity": 1459158,
+      "benchmark": 962885
+    },
+    {
+      "date": "2023-11-14",
+      "equity": 1466490,
+      "benchmark": 976202
+    },
+    {
+      "date": "2023-11-21",
+      "equity": 1468776,
+      "benchmark": 1005114
+    },
+    {
+      "date": "2023-11-28",
+      "equity": 1478539,
+      "benchmark": 1000759
+    },
+    {
+      "date": "2023-12-05",
+      "equity": 1500221,
+      "benchmark": 999995
+    },
+    {
+      "date": "2023-12-12",
+      "equity": 1534290,
+      "benchmark": 1007072
+    },
+    {
+      "date": "2023-12-19",
+      "equity": 1514308,
+      "benchmark": 1014339
+    },
+    {
+      "date": "2023-12-26",
+      "equity": 1510082,
+      "benchmark": 1024448
+    },
+    {
+      "date": "2024-01-03",
+      "equity": 1504196,
+      "benchmark": 1013344
+    },
+    {
+      "date": "2024-01-10",
+      "equity": 1513916,
+      "benchmark": 1007937
+    },
+    {
+      "date": "2024-01-17",
+      "equity": 1511040,
+      "benchmark": 990403
+    },
+    {
+      "date": "2024-01-24",
+      "equity": 1542941,
+      "benchmark": 1031610
+    },
+    {
+      "date": "2024-01-31",
+      "equity": 1546420,
+      "benchmark": 1032402
+    },
+    {
+      "date": "2024-02-16",
+      "equity": 1588367,
+      "benchmark": 1073820
+    },
+    {
+      "date": "2024-02-23",
+      "equity": 1658849,
+      "benchmark": 1090091
+    },
+    {
+      "date": "2024-03-04",
+      "equity": 1735441,
+      "benchmark": 1114105
+    },
+    {
+      "date": "2024-03-11",
+      "equity": 1747264,
+      "benchmark": 1138387
+    },
+    {
+      "date": "2024-03-18",
+      "equity": 1752507,
+      "benchmark": 1147261
+    },
+    {
+      "date": "2024-03-25",
+      "equity": 1772201,
+      "benchmark": 1165290
+    },
+    {
+      "date": "2024-04-01",
+      "equity": 1763437,
+      "benchmark": 1167026
+    },
+    {
+      "date": "2024-04-10",
+      "equity": 1841091,
+      "benchmark": 1198258
+    },
+    {
+      "date": "2024-04-17",
+      "equity": 1904702,
+      "benchmark": 1166507
+    },
+    {
+      "date": "2024-04-24",
+      "equity": 1838732,
+      "benchmark": 1161798
+    },
+    {
+      "date": "2024-05-02",
+      "equity": 1793078,
+      "benchmark": 1167032
+    },
+    {
+      "date": "2024-05-09",
+      "equity": 1771807,
+      "benchmark": 1186557
+    },
+    {
+      "date": "2024-05-16",
+      "equity": 1740638,
+      "benchmark": 1229464
+    },
+    {
+      "date": "2024-05-23",
+      "equity": 1743257,
+      "benchmark": 1246960
+    },
+    {
+      "date": "2024-05-30",
+      "equity": 1719526,
+      "benchmark": 1232939
+    },
+    {
+      "date": "2024-06-06",
+      "equity": 1726287,
+      "benchmark": 1264000
+    },
+    {
+      "date": "2024-06-14",
+      "equity": 1722482,
+      "benchmark": 1298742
+    },
+    {
+      "date": "2024-06-21",
+      "equity": 1742075,
+      "benchmark": 1341948
+    },
+    {
+      "date": "2024-06-28",
+      "equity": 1751879,
+      "benchmark": 1329186
+    },
+    {
+      "date": "2024-07-05",
+      "equity": 1791430,
+      "benchmark": 1359445
+    },
+    {
+      "date": "2024-07-12",
+      "equity": 1809779,
+      "benchmark": 1380240
+    },
+    {
+      "date": "2024-07-19",
+      "equity": 1767596,
+      "benchmark": 1319780
+    },
+    {
+      "date": "2024-07-30",
+      "equity": 1690904,
+      "benchmark": 1282517
+    },
+    {
+      "date": "2024-08-06",
+      "equity": 1648488,
+      "benchmark": 1183109
+    },
+    {
+      "date": "2024-08-13",
+      "equity": 1658190,
+      "benchmark": 1257875
+    },
+    {
+      "date": "2024-08-20",
+      "equity": 1676092,
+      "benchmark": 1294378
+    },
+    {
+      "date": "2024-08-27",
+      "equity": 1674450,
+      "benchmark": 1280291
+    },
+    {
+      "date": "2024-09-03",
+      "equity": 1661805,
+      "benchmark": 1274936
+    },
+    {
+      "date": "2024-09-10",
+      "equity": 1645855,
+      "benchmark": 1215603
+    },
+    {
+      "date": "2024-09-18",
+      "equity": 1652513,
+      "benchmark": 1251081
+    },
+    {
+      "date": "2024-09-25",
+      "equity": 1664041,
+      "benchmark": 1313567
+    },
+    {
+      "date": "2024-10-04",
+      "equity": 1660731,
+      "benchmark": 1287084
+    },
+    {
+      "date": "2024-10-14",
+      "equity": 1672733,
+      "benchmark": 1325899
+    },
+    {
+      "date": "2024-10-21",
+      "equity": 1673445,
+      "benchmark": 1358634
+    },
+    {
+      "date": "2024-10-28",
+      "equity": 1646413,
+      "benchmark": 1338755
+    },
+    {
+      "date": "2024-11-05",
+      "equity": 1634171,
+      "benchmark": 1333487
+    },
+    {
+      "date": "2024-11-12",
+      "equity": 1626861,
+      "benchmark": 1326273
+    },
+    {
+      "date": "2024-11-19",
+      "equity": 1621431,
+      "benchmark": 1318599
+    },
+    {
+      "date": "2024-11-26",
+      "equity": 1623865,
+      "benchmark": 1308786
+    },
+    {
+      "date": "2024-12-03",
+      "equity": 1638080,
+      "benchmark": 1328909
+    },
+    {
+      "date": "2024-12-10",
+      "equity": 1639224,
+      "benchmark": 1334543
+    },
+    {
+      "date": "2024-12-17",
+      "equity": 1644114,
+      "benchmark": 1328364
+    },
+    {
+      "date": "2024-12-24",
+      "equity": 1631494,
+      "benchmark": 1334264
+    },
+    {
+      "date": "2024-12-31",
+      "equity": 1681852,
+      "benchmark": 1329350
+    },
+    {
+      "date": "2025-01-08",
+      "equity": 1683161,
+      "benchmark": 1350832
+    },
+    {
+      "date": "2025-01-15",
+      "equity": 1649948,
+      "benchmark": 1299311
+    },
+    {
+      "date": "2025-01-22",
+      "equity": 1695754,
+      "benchmark": 1357646
+    },
+    {
+      "date": "2025-02-07",
+      "equity": 1667423,
+      "benchmark": 1354925
+    },
+    {
+      "date": "2025-02-14",
+      "equity": 1651799,
+      "benchmark": 1336132
+    },
+    {
+      "date": "2025-02-21",
+      "equity": 1659540,
+      "benchmark": 1369467
+    },
+    {
+      "date": "2025-03-03",
+      "equity": 1609248,
+      "benchmark": 1313258
+    },
+    {
+      "date": "2025-03-10",
+      "equity": 1609888,
+      "benchmark": 1296112
+    },
+    {
+      "date": "2025-03-17",
+      "equity": 1618254,
+      "benchmark": 1276461
+    },
+    {
+      "date": "2025-03-24",
+      "equity": 1639960,
+      "benchmark": 1275769
+    },
+    {
+      "date": "2025-03-31",
+      "equity": 1581735,
+      "benchmark": 1194356
+    },
+    {
+      "date": "2025-04-09",
+      "equity": 1543328,
+      "benchmark": 1003674
+    },
+    {
+      "date": "2025-04-16",
+      "equity": 1545973,
+      "benchmark": 1123494
+    },
+    {
+      "date": "2025-04-23",
+      "equity": 1535582,
+      "benchmark": 1133370
+    },
+    {
+      "date": "2025-04-30",
+      "equity": 1530159,
+      "benchmark": 1167759
+    },
+    {
+      "date": "2025-05-08",
+      "equity": 1545282,
+      "benchmark": 1185555
+    },
+    {
+      "date": "2025-05-15",
+      "equity": 1579150,
+      "benchmark": 1254048
+    },
+    {
+      "date": "2025-05-22",
+      "equity": 1608951,
+      "benchmark": 1250626
+    },
+    {
+      "date": "2025-05-29",
+      "equity": 1589959,
+      "benchmark": 1231948
+    },
+    {
+      "date": "2025-06-06",
+      "equity": 1590772,
+      "benchmark": 1250032
+    },
+    {
+      "date": "2025-06-13",
+      "equity": 1613921,
+      "benchmark": 1273825
+    },
+    {
+      "date": "2025-06-20",
+      "equity": 1610912,
+      "benchmark": 1272254
+    },
+    {
+      "date": "2025-06-27",
+      "equity": 1617984,
+      "benchmark": 1303091
+    },
+    {
+      "date": "2025-07-04",
+      "equity": 1618423,
+      "benchmark": 1301211
+    },
+    {
+      "date": "2025-07-11",
+      "equity": 1659259,
+      "benchmark": 1312957
+    },
+    {
+      "date": "2025-07-18",
+      "equity": 1690843,
+      "benchmark": 1349435
+    },
+    {
+      "date": "2025-07-25",
+      "equity": 1720878,
+      "benchmark": 1348353
+    },
+    {
+      "date": "2025-08-04",
+      "equity": 1785481,
+      "benchmark": 1349193
+    },
+    {
+      "date": "2025-08-11",
+      "equity": 1851197,
+      "benchmark": 1392854
+    },
+    {
+      "date": "2025-08-18",
+      "equity": 1913063,
+      "benchmark": 1412880
+    },
+    {
+      "date": "2025-08-25",
+      "equity": 1948073,
+      "benchmark": 1401042
+    },
+    {
+      "date": "2025-09-01",
+      "equity": 2003909,
+      "benchmark": 1389174
+    },
+    {
+      "date": "2025-09-08",
+      "equity": 2074654,
+      "benchmark": 1416624
+    },
+    {
+      "date": "2025-09-15",
+      "equity": 2003449,
+      "benchmark": 1463356
+    },
+    {
+      "date": "2025-09-22",
+      "equity": 1992912,
+      "benchmark": 1493563
+    },
+    {
+      "date": "2025-09-30",
+      "equity": 1964365,
+      "benchmark": 1490097
+    },
+    {
+      "date": "2025-10-08",
+      "equity": 2003627,
+      "benchmark": 1561839
+    },
+    {
+      "date": "2025-10-16",
+      "equity": 2043683,
+      "benchmark": 1595552
+    },
+    {
+      "date": "2025-10-23",
+      "equity": 2000877,
+      "benchmark": 1588880
+    },
+    {
+      "date": "2025-10-31",
+      "equity": 2034741,
+      "benchmark": 1629340
+    },
+    {
+      "date": "2025-11-07",
+      "equity": 2006263,
+      "benchmark": 1595756
+    },
+    {
+      "date": "2025-11-14",
+      "equity": 1986229,
+      "benchmark": 1581103
+    },
+    {
+      "date": "2025-11-21",
+      "equity": 1966305,
+      "benchmark": 1525554
+    },
+    {
+      "date": "2025-11-28",
+      "equity": 1985659,
+      "benchmark": 1594318
+    },
+    {
+      "date": "2025-12-05",
+      "equity": 1984877,
+      "benchmark": 1614771
+    },
+    {
+      "date": "2025-12-12",
+      "equity": 2023823,
+      "benchmark": 1627301
+    },
+    {
+      "date": "2025-12-19",
+      "equity": 1997931,
+      "benchmark": 1598350
+    },
+    {
+      "date": "2025-12-29",
+      "equity": 2031761,
+      "benchmark": 1662670
+    },
+    {
+      "date": "2026-01-06",
+      "equity": 2043127,
+      "benchmark": 1764551
+    },
+    {
+      "date": "2026-01-13",
+      "equity": 2102131,
+      "benchmark": 1772107
+    },
+    {
+      "date": "2026-01-20",
+      "equity": 2175757,
+      "benchmark": 1832862
+    },
+    {
+      "date": "2026-01-27",
+      "equity": 2168286,
+      "benchmark": 1865060
+    },
+    {
+      "date": "2026-02-03",
+      "equity": 2116307,
+      "benchmark": 1857987
+    },
+    {
+      "date": "2026-02-10",
+      "equity": 2128693,
+      "benchmark": 1908633
+    },
+    {
+      "date": "2026-02-26",
+      "equity": 2191385,
+      "benchmark": 2043762
+    },
+    {
+      "date": "2026-03-06",
+      "equity": 2092719,
+      "benchmark": 1939022
+    },
+    {
+      "date": "2026-03-13",
+      "equity": 2028354,
+      "benchmark": 1927525
+    },
+    {
+      "date": "2026-03-20",
+      "equity": 2028203,
+      "benchmark": 1935809
+    },
+    {
+      "date": "2026-03-27",
+      "equity": 2017180,
+      "benchmark": 1910920
+    },
+    {
+      "date": "2026-04-07",
+      "equity": 1995830,
+      "benchmark": 1917685
+    },
+    {
+      "date": "2026-04-14",
+      "equity": 2100248,
+      "benchmark": 2094641
+    },
+    {
+      "date": "2026-04-21",
+      "equity": 2280370,
+      "benchmark": 2170182
+    },
+    {
+      "date": "2026-04-28",
+      "equity": 2298768,
+      "benchmark": 2280790
+    },
+    {
+      "date": "2026-05-06",
+      "equity": 2355654,
+      "benchmark": 2374113
+    },
+    {
+      "date": "2026-05-13",
+      "equity": 2274621,
+      "benchmark": 2387713
+    },
+    {
+      "date": "2026-05-20",
+      "equity": 2161571,
+      "benchmark": 2309592
+    },
+    {
+      "date": "2026-05-27",
+      "equity": 2400746,
+      "benchmark": 2554050
+    },
+    {
+      "date": "2026-06-03",
+      "equity": 2424826,
+      "benchmark": 2681147
+    },
+    {
+      "date": "2026-06-10",
+      "equity": 2276493,
+      "benchmark": 2494536
+    },
+    {
+      "date": "2026-06-17",
+      "equity": 2382189,
+      "benchmark": 2647573
+    },
+    {
+      "date": "2026-06-25",
+      "equity": 2482175,
+      "benchmark": 2669380
+    },
+    {
+      "date": "2026-07-02",
+      "equity": 2505441,
+      "benchmark": 2697595
+    },
+    {
+      "date": "2026-07-09",
+      "equity": 2446350,
+      "benchmark": 2617404
+    },
+    {
+      "date": "2026-07-17",
+      "equity": 2377578,
+      "benchmark": 2462549
+    },
+    {
+      "date": "2026-07-24",
+      "equity": 2359976,
+      "benchmark": 2519311
+    },
+    {
+      "date": "2026-07-31",
+      "equity": 2283259,
+      "benchmark": 2488431
+    },
+    {
+      "date": "2026-08-07",
+      "equity": 2394813,
+      "benchmark": 2552267
+    },
+    {
+      "date": "2026-08-14",
+      "equity": 2474081,
+      "benchmark": 2643743
+    },
+    {
+      "date": "2026-08-21",
+      "equity": 2473131,
+      "benchmark": 2609883
+    },
+    {
+      "date": "2026-08-28",
+      "equity": 2509729,
+      "benchmark": 2673777
+    },
+    {
+      "date": "2026-09-04",
+      "equity": 2468538,
+      "benchmark": 2686455
+    },
+    {
+      "date": "2026-09-11",
+      "equity": 2395499,
+      "benchmark": 2665317
+    },
+    {
+      "date": "2026-09-18",
+      "equity": 2402631,
+      "benchmark": 2722790
+    },
+    {
+      "date": "2026-09-29",
+      "equity": 2377041,
+      "benchmark": 2748829
+    },
+    {
+      "date": "2026-10-06",
+      "equity": 2459502,
+      "benchmark": 2875248
+    },
+    {
+      "date": "2026-10-14",
+      "equity": 2377772,
+      "benchmark": 2806185
+    },
+    {
+      "date": "2026-10-21",
+      "equity": 2345823,
+      "benchmark": 2705882
+    },
+    {
+      "date": "2026-10-30",
+      "equity": 2300057,
+      "benchmark": 2609164
+    },
+    {
+      "date": "2026-11-06",
+      "equity": 2282897,
+      "benchmark": 2291172
+    },
+    {
+      "date": "2026-11-13",
+      "equity": 2282897,
+      "benchmark": 2520481
+    },
+    {
+      "date": "2026-11-20",
+      "equity": 2282897,
+      "benchmark": 2079473
+    },
+    {
+      "date": "2026-11-27",
+      "equity": 2282897,
+      "benchmark": 2268460
+    }
+  ]
+}

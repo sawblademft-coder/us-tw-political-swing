@@ -216,7 +216,7 @@
       <button onclick="switchTab('sop')" id="dtab-sop" class="active">1. SOP 漏斗</button>
       <button onclick="switchTab('us')" id="dtab-us">2. 美台映射</button>
       <button onclick="switchTab('risk')" id="dtab-risk">3. 倉位風控</button>
-      <button onclick="switchTab('backtest')" id="dtab-backtest">4. 一年半回測</button>
+      <button onclick="switchTab('backtest')" id="dtab-backtest">4. 五年回測</button>
       <button onclick="switchTab('rules')" id="dtab-rules">5. 操作規則</button>
     </nav>
 
@@ -373,29 +373,29 @@
       </div>
     </section>
 
-    <!-- TAB 4: 18-Month Backtest -->
+    <!-- TAB 4: 5-Year Backtest -->
     <section id="panel-backtest" class="hidden">
       <div class="card-dark">
         <div class="card-title-row">
-          <div class="card-title">📊 一年半（6 季度）真實歷史回測淨值曲線</div>
+          <div class="card-title">📊 五年（20 季度）真實歷史回測淨值曲線</div>
           <span id="btWindowLabel" style="font-size:11px;color:#94a3b8;"></span>
         </div>
         <div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">
-          起始資金 <b>$1,000,000</b> 連續滾動複利，嚴格執行「單股 ≤ 10%、單產業 ≤ 15%、乖離 &gt; 15% 禁入、跌破 60MA 或 -8% 停損」（藍線：策略淨值｜灰線：加權指數基準）。
+          涵蓋 2022 空頭與 2023–2026 多頭循環！起始資金 <b>$1,000,000</b> 連續滾動複利，嚴格執行「單股 ≤ 10%、單產業 ≤ 15%、乖離 &gt; 15% 禁入、跌破 60MA 或 -8% 停損」（藍線：策略淨值｜灰線：加權指數基準）。
         </div>
         <div id="btChart"></div>
       </div>
 
       <section class="widget-grid">
         <div class="widget w-blue">
-          <div class="w-head"><span>18 個月策略總報酬</span><span>STRATEGY</span></div>
+          <div class="w-head"><span>5 年策略總報酬</span><span>STRATEGY</span></div>
           <div id="btTotalRet" class="w-val">-</div>
           <div class="w-foot"><span>期末淨值</span><span id="btFinalEq">-</span></div>
         </div>
         <div class="widget w-black">
           <div class="w-head"><span>同期加權指數 (^TWII)</span><span>BENCHMARK</span></div>
           <div id="btBenchRet" class="w-val">-</div>
-          <div class="w-foot"><span>純大盤買入持有</span><span>100% 曝險</span></div>
+          <div class="w-foot"><span>大盤最大回撤</span><span id="btBmMDD">-</span></div>
         </div>
         <div class="widget w-green">
           <div class="w-head"><span>已結算總勝率</span><span>WIN RATE</span></div>
@@ -403,7 +403,7 @@
           <div class="w-foot"><span>總平倉筆數</span><span id="btTradeCount">-</span></div>
         </div>
         <div class="widget w-red">
-          <div class="w-head"><span>最大回撤 (MDD)</span><span>DRAWDOWN</span></div>
+          <div class="w-head"><span>策略最大回撤 (MDD)</span><span>DRAWDOWN</span></div>
           <div id="btMDD" class="w-val">-</div>
           <div class="w-foot"><span>風控防線保護</span><span>保留現金水位</span></div>
         </div>
@@ -411,7 +411,7 @@
 
       <div class="card-light">
         <div class="card-title-row">
-          <div class="card-title">🗓️ 每三個月一次操作績效參考 (Q1 ~ Q6)</div>
+          <div class="card-title">🗓️ 每三個月一次操作績效參考 (Q1 ~ Q20)</div>
         </div>
         <div class="table-wrap">
           <table>
@@ -685,7 +685,7 @@
         return;
       }
       try {
-        const res = await fetch('./data/backtest_18m.json');
+        const res = await fetch('./data/backtest_5y.json');
         state.backtestData = await res.json();
         renderBacktest();
       } catch (err) {
@@ -823,6 +823,7 @@
       document.getElementById('btTotalRet').textContent = `${bt.totalReturnPct >= 0 ? '+' : ''}${bt.totalReturnPct}%`;
       document.getElementById('btFinalEq').textContent = `$${Number(bt.finalEquity).toLocaleString()}`;
       document.getElementById('btBenchRet').textContent = `${bt.benchmarkReturnPct >= 0 ? '+' : ''}${bt.benchmarkReturnPct}%`;
+      document.getElementById('btBmMDD').textContent = `${bt.benchmarkMddPct || '-'}%`;
       document.getElementById('btWinRate').textContent = `${bt.overallWinRatePct}%`;
       document.getElementById('btTradeCount').textContent = `${bt.totalClosedTrades} 筆`;
       document.getElementById('btMDD').textContent = `${bt.maxDrawdownPct}%`;
