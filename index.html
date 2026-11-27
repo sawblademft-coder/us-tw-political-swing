@@ -217,6 +217,7 @@
       <button onclick="switchTab('us')" id="dtab-us">2. 美台映射</button>
       <button onclick="switchTab('risk')" id="dtab-risk">3. 倉位風控</button>
       <button onclick="switchTab('backtest')" id="dtab-backtest">4. 一年半回測</button>
+      <button onclick="switchTab('rules')" id="dtab-rules">5. 操作規則</button>
     </nav>
 
     <div class="top-actions">
@@ -454,6 +455,90 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 5: Operation SOP & Risk Rules -->
+    <section id="panel-rules" class="hidden">
+      <section class="widget-grid">
+        <div class="widget w-blue">
+          <div class="w-head"><span>核心策略週期</span><span>HORIZON</span></div>
+          <div class="w-val">3~6 個月</div>
+          <div class="w-foot"><span>跨市場事件驅動</span><span>美股 ➔ 台股</span></div>
+        </div>
+        <div class="widget w-green">
+          <div class="w-head"><span>分批建倉節奏</span><span>ENTRY</span></div>
+          <div class="w-val">20% + 20%</div>
+          <div class="w-foot"><span>支撐量縮 ＋ 營收創高</span><span>不追高</span></div>
+        </div>
+        <div class="widget w-amber">
+          <div class="w-head"><span>曝險集中度上限</span><span>CAP</span></div>
+          <div class="w-val">15% / 10%</div>
+          <div class="w-foot"><span>單產業 ≤15%</span><span>單個股 ≤10%</span></div>
+        </div>
+        <div class="widget w-red">
+          <div class="w-head"><span>無條件停損鐵律</span><span>STOP LOSS</span></div>
+          <div class="w-val">-8% / 60MA</div>
+          <div class="w-foot"><span>跌破季線或虧損 -8%</span><span>反向拋售 3日清倉</span></div>
+        </div>
+      </section>
+
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">🧭 具體標準操作流程 (4 階段 SOP)</div>
+        </div>
+        <div class="grid-2">
+          <div style="padding:12px;border-radius:14px;background:rgba(29,107,243,0.08);border:1px solid rgba(29,107,243,0.2);">
+            <div style="font-weight:800;color:#1d6bf3;margin-bottom:6px;">階段一：數據過濾與初篩 (T+0 ~ T+2 天)</div>
+            <ul style="padding-left:18px;font-size:13px;line-height:1.7;color:#334155;">
+              <li>經由 <b>Capitol Trades / Quiver</b> 監控單筆金額 <b>&gt; 10 萬美元</b> 之買進申報。</li>
+              <li>核對買進議員是否屬於對應領域委員會（如軍事、能源與商業、情報委員會）。</li>
+              <li>權重分配：Quiver <b>40%</b> ＋ 機構/期權流向 <b>35%</b> ＋ Capitol Trades <b>25%</b>。</li>
+            </ul>
+          </div>
+          <div style="padding:12px;border-radius:14px;background:rgba(234,179,8,0.10);border:1px solid rgba(234,179,8,0.3);">
+            <div style="font-weight:800;color:#a16207;margin-bottom:6px;">階段二：台股位階與機構驗證 (T+3 ~ T+10 天)</div>
+            <ul style="padding-left:18px;font-size:13px;line-height:1.7;color:#334155;">
+              <li>檢視台股對應供應鏈：若個股已暴漲偏離 <b>20 日均線 &gt; 15%</b>，標記為「<b>追高禁入</b>」。</li>
+              <li>利用美股期權 Call/Put 異常大單流向（替代 Unusual Whales），確認機構方向一致。</li>
+            </ul>
+          </div>
+          <div style="padding:12px;border-radius:14px;background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.25);">
+            <div style="font-weight:800;color:#15803d;margin-bottom:6px;">階段三：分批建倉與營收驗證 (T+10 ~ T+45 天)</div>
+            <ul style="padding-left:18px;font-size:13px;line-height:1.7;color:#334155;">
+              <li><b>第一筆建倉 (20%)</b>：當台股對應股拉回至 <b>20 日線／60 日線支撐區且量縮</b>時入場。</li>
+              <li><b>第二筆加碼 (20%)</b>：觀察台廠每月 10 號公布之營收，若 <b>YoY / MoM 擴張且突破前高</b>，執行加碼。</li>
+            </ul>
+          </div>
+          <div style="padding:12px;border-radius:14px;background:rgba(15,23,42,0.06);border:1px solid rgba(15,23,42,0.15);">
+            <div style="font-weight:800;color:#0f172a;margin-bottom:6px;">階段四：波段結算與停利 (T+60 ~ T+180 天)</div>
+            <ul style="padding-left:18px;font-size:13px;line-height:1.7;color:#334155;">
+              <li>中長線持股 <b>3 ~ 6 個月</b>，等待美國法案／預算發酵轉換為台廠實際訂單。</li>
+              <li>當台廠營收連續創高、市場散戶大量跟進熱絡時，分批停利了結。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-dark">
+        <div class="card-title-row">
+          <div class="card-title">⚠️ 風控鐵律與每日自動化排程</div>
+        </div>
+        <div class="grid-2">
+          <div style="font-size:13px;line-height:1.8;color:#e2e8f0;">
+            <div style="font-weight:800;color:#f87171;margin-bottom:6px;">三大風控鐵律（系統自動監控，無條件執行）</div>
+            <div>1. <b>訊號反轉停損</b>：美股名人於 <b>60 天內反向拋售 (Sell-off)</b> 該標的 ➔ 台股部位須於 <b>3 個交易日內清倉</b>。</div>
+            <div>2. <b>技術面防線</b>：台股個股收盤價<b>跌破 60 日均線（季線）</b>或整體帳面虧損達 <b>-8%</b> ➔ 立即觸發自動停損。</div>
+            <div>3. <b>曝險集中度上限</b>：單一產業主題占總資金 <b>≤ 15%</b>，單一個股 <b>≤ 10%</b>（下單時系統自動阻擋超標）。</div>
+          </div>
+          <div style="font-size:13px;line-height:1.8;color:#e2e8f0;">
+            <div style="font-weight:800;color:#60a5fa;margin-bottom:6px;">每日自動化排程（台北時間）</div>
+            <div>• <b>06:15</b>：GitHub Actions 自動抓取隔夜美股議員申報與期權異常流向。</div>
+            <div>• <b>08:30</b>：LINE 推播早盤警戒（有新美股大單、反向拋售倒數或爬蟲異常才發）。</div>
+            <div>• <b>14:00</b>：GAS 掃描 14 檔台股日線，出現階段三買點或停損觸發時發送 LINE。</div>
+            <div>• <b>18:00 / 週日 20:00</b>：同步公開資訊觀測站月營收、週日發送績效覆盤週報。</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Mobile Bottom Nav -->
@@ -461,7 +546,8 @@
     <button onclick="switchTab('sop')" id="btab-sop" class="active"><span>📋</span><span>SOP漏斗</span></button>
     <button onclick="switchTab('us')" id="btab-us"><span>🇺🇸</span><span>美台映射</span></button>
     <button onclick="switchTab('risk')" id="btab-risk"><span>🛡️</span><span>倉位風控</span></button>
-    <button onclick="switchTab('backtest')" id="btab-backtest"><span>📊</span><span>一年半回測</span></button>
+    <button onclick="switchTab('backtest')" id="btab-backtest"><span>📊</span><span>回測</span></button>
+    <button onclick="switchTab('rules')" id="btab-rules"><span>📖</span><span>規則SOP</span></button>
   </nav>
 
   <!-- PIN Modal -->
@@ -549,7 +635,7 @@
     }
 
     function switchTab(tab) {
-      ['sop', 'us', 'risk', 'backtest'].forEach(t => {
+      ['sop', 'us', 'risk', 'backtest', 'rules'].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`dtab-${t}`).classList.toggle('active', t === tab);
         document.getElementById(`btab-${t}`).classList.toggle('active', t === tab);
