@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美台政商連動波段看板 v2.4</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0b1120; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 0.75rem; }
+    .tab-active { background: #2563eb; color: #ffffff; }
+    .tab-idle { background: #1e293b; color: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-sm">US➔TW</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">美台政商連動波段看板 <span class="text-xs font-normal text-blue-400">v2.4</span></h1>
+          <p class="text-xs text-slate-400">中長線波段 (3-6個月)｜Capitol / Quiver / 期權流向 ➔ 台股供應鏈</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="modeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">模擬練習倉 PAPER</span>
+        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">⚙️ 連線 / PIN</button>
+        <button onclick="loadDashboard()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white">🔄 重新整理</button>
+      </div>
+    </div>
+
+    <!-- Scraper Health Bar -->
+    <div class="max-w-7xl mx-auto px-4 pb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div id="healthBar" class="flex flex-wrap items-center gap-2 text-slate-400">
+        <span>資料源狀態：尚未連線 GAS</span>
+      </div>
+      <div id="syncTimestamps" class="text-slate-500"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- KPI Summary -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="card p-4">
+        <div class="text-xs text-slate-400">美股政商活躍買訊</div>
+        <div id="kpiUSSignals" class="text-2xl font-bold text-white mt-1">-</div>
+        <div class="text-xs text-slate-500 mt-1">單筆 &gt; 10 萬美元</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-slate-400">階段三建倉／加碼區</div>
+        <div id="kpiStage3" class="text-2xl font-bold text-emerald-400 mt-1">-</div>
+        <div class="text-xs text-slate-500 mt-1">量縮支撐或營收創高</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-slate-400">追高禁入 (乖離 &gt;15%)</div>
+        <div id="kpiForbidden" class="text-2xl font-bold text-amber-400 mt-1">-</div>
+        <div class="text-xs text-slate-500 mt-1">偏離 20MA 過大</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-slate-400">風控鐵律警示</div>
+        <div id="kpiRiskAlerts" class="text-2xl font-bold text-rose-400 mt-1">-</div>
+        <div class="text-xs text-slate-500 mt-1">破季線 / -8% / 反向拋售</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button onclick="switchTab('sop')" id="tab-sop" class="tab-active px-4 py-2 rounded-lg text-sm font-medium transition">1. 4階段 SOP 漏斗</button>
+      <button onclick="switchTab('us')" id="tab-us" class="tab-idle px-4 py-2 rounded-lg text-sm font-medium transition">2. 美台映射矩陣 ＆ 美股訊號</button>
+      <button onclick="switchTab('risk')" id="tab-risk" class="tab-idle px-4 py-2 rounded-lg text-sm font-medium transition">3. 倉位管理與風控 (PIN)</button>
+    </div>
+
+    <!-- TAB 1: SOP Funnel -->
+    <section id="panel-sop" class="space-y-4">
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="stageFilters">
+          <button onclick="setStageFilter('ALL')" class="px-3 py-1 rounded-full text-xs bg-blue-600 text-white">全部供應鏈</button>
+          <button onclick="setStageFilter('階段三')" class="px-3 py-1 rounded-full text-xs bg-slate-800 text-slate-300 hover:bg-slate-700">🟢 階段三：建倉/加碼</button>
+          <button onclick="setStageFilter('階段二')" class="px-3 py-1 rounded-full text-xs bg-slate-800 text-slate-300 hover:bg-slate-700">🟡 階段二：驗證/追高禁入</button>
+          <button onclick="setStageFilter('風險')" class="px-3 py-1 rounded-full text-xs bg-slate-800 text-slate-300 hover:bg-slate-700">🔴 風險警戒 (破季線)</button>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="triggerRemoteAction('trigger_tw_scan')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">⚡ 立即掃描台股日線</button>
+          <button onclick="triggerRemoteAction('trigger_rev_sync')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">📈 同步月營收</button>
+        </div>
+      </div>
+
+      <div class="card overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-900/80 text-slate-400 text-xs uppercase border-b border-slate-800">
+            <tr>
+              <th class="px-4 py-3">台股標的</th>
+              <th class="px-4 py-3">產業主題 / 美股映射</th>
+              <th class="px-4 py-3 text-right">收盤 (漲跌)</th>
+              <th class="px-4 py-3 text-right">20MA / 60MA</th>
+              <th class="px-4 py-3 text-right">20MA 乖離</th>
+              <th class="px-4 py-3 text-right">月營收 YoY / MoM</th>
+              <th class="px-4 py-3">SOP 階段與判讀</th>
+              <th class="px-4 py-3 text-center">操作</th>
+            </tr>
+          </thead>
+          <tbody id="sopTableBody" class="divide-y divide-slate-800/70">
+            <tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">請先點擊右上角「⚙️ 連線 / PIN」設定 GAS Web App 網址</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: US Signals & Mapping Matrix -->
+    <section id="panel-us" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="mappingCards"></div>
+
+      <div class="card overflow-x-auto">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-white">美股政商與機構流向最新訊號 (Capitol / Quiver / 期權替代)</h2>
+        </div>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-900/80 text-slate-400 text-xs uppercase border-b border-slate-800">
+            <tr>
+              <th class="px-4 py-3">來源</th>
+              <th class="px-4 py-3">美股</th>
+              <th class="px-4 py-3">議員 / 委員會</th>
+              <th class="px-4 py-3">方向 / 金額</th>
+              <th class="px-4 py-3">交易日 ➔ 揭露日 (延遲)</th>
+              <th class="px-4 py-3">機構驗證</th>
+              <th class="px-4 py-3 text-right">加權分</th>
+            </tr>
+          </thead>
+          <tbody id="usSignalsBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: Positions & Risk Governance -->
+    <section id="panel-risk" class="hidden space-y-5">
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-slate-300">目前倉位模式：</span>
+          <button onclick="switchTradingMode('PAPER')" id="btnModePaper" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white">模擬練習倉 PAPER</button>
+          <button onclick="switchTradingMode('REAL')" id="btnModeReal" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">實戰倉 REAL</button>
+        </div>
+        <button onclick="openTradeModal()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">+ 新增建倉紀錄</button>
+      </div>
+
+      <!-- Exposure Limits -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4 space-y-3">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-semibold text-white">產業主題曝險上限 (鐵律 ≤ 15%)</h3>
+            <span id="totalInvestedText" class="text-xs text-slate-400"></span>
+          </div>
+          <div id="industryExposureBars" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-semibold text-white">單一個股曝險上限 (鐵律 ≤ 10%)</h3>
+          <div id="stockExposureBars" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Open Positions -->
+      <div class="card overflow-x-auto">
+        <div class="px-4 py-3 border-b border-slate-800">
+          <h3 class="text-sm font-semibold text-white">活躍持倉與風控監控</h3>
+        </div>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-900/80 text-slate-400 text-xs uppercase border-b border-slate-800">
+            <tr>
+              <th class="px-4 py-3">標的</th>
+              <th class="px-4 py-3">階段 / 進場日</th>
+              <th class="px-4 py-3 text-right">股數 / 均價</th>
+              <th class="px-4 py-3 text-right">現價 / 季線(60MA)</th>
+              <th class="px-4 py-3 text-right">資金占比</th>
+              <th class="px-4 py-3 text-right">未實現損益</th>
+              <th class="px-4 py-3">風控狀態</th>
+              <th class="px-4 py-3 text-center">結算</th>
+            </tr>
+          </thead>
+          <tbody id="positionsBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-5 space-y-4">
+      <h2 class="text-base font-bold text-white">GAS 後端連線與 PIN 碼設定</h2>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">GAS Web App 網址 (.../exec)</label>
+          <input id="inputGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">存取 PIN 碼 (預設 2400)</label>
+          <input id="inputPin" type="password" placeholder="2400" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('settingsModal')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300">取消</button>
+        <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg text-xs bg-blue-600 text-white font-semibold">儲存並連線</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trade Modal -->
+  <div id="tradeModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-5 space-y-4">
+      <h2 class="text-base font-bold text-white">新增波段建倉紀錄</h2>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">台股代號</label>
+          <input id="tradeSymbol" type="text" placeholder="2330" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">股數 (零股/整張皆可)</label>
+            <input id="tradeShares" type="number" placeholder="100" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">成交價格</label>
+            <input id="tradePrice" type="number" step="0.01" placeholder="950" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">建倉批次</label>
+          <select id="tradeTranche" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs">
+            <option value="第一筆 20% (量縮支撐)">第一筆 20% (量縮支撐)</option>
+            <option value="第二筆 20% (營收擴張)">第二筆 20% (營收擴張)</option>
+          </select>
+        </div>
+      </div>
+      <div id="tradeError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800 rounded p-2"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('tradeModal')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300">取消</button>
+        <button onclick="submitTrade()" class="px-4 py-1.5 rounded-lg text-xs bg-emerald-600 text-white font-semibold">確認送出 (含風控檢核)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      gasUrl: localStorage.getItem('ustw_gas_url') || '',
+      pin: localStorage.getItem('ustw_pin') || '',
+      mode: localStorage.getItem('ustw_mode') || 'PAPER',
+      stageFilter: 'ALL',
+      publicData: null,
+      privateData: null
+    };
+
+    function openSettingsModal() {
+      document.getElementById('inputGasUrl').value = state.gasUrl;
+      document.getElementById('inputPin').value = state.pin;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function openTradeModal(symbol = '', price = '') {
+      document.getElementById('tradeSymbol').value = symbol;
+      document.getElementById('tradePrice').value = price;
+      document.getElementById('tradeError').classList.add('hidden');
+      document.getElementById('tradeModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function saveSettings() {
+      state.gasUrl = document.getElementById('inputGasUrl').value.trim();
+      state.pin = document.getElementById('inputPin').value.trim();
+      localStorage.setItem('ustw_gas_url', state.gasUrl);
+      localStorage.setItem('ustw_pin', state.pin);
+      closeModal('settingsModal');
+      loadDashboard();
+    }
+
+    function switchTab(tab) {
+      ['sop', 'us', 'risk'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? 'tab-active px-4 py-2 rounded-lg text-sm font-medium transition'
+          : 'tab-idle px-4 py-2 rounded-lg text-sm font-medium transition';
+      });
+      if (tab === 'risk') loadPrivateData();
+    }
+
+    function setStageFilter(filter) {
+      state.stageFilter = filter;
+      renderSOPTable();
+    }
+
+    async function loadDashboard() {
+      if (!state.gasUrl) return;
+      try {
+        const res = await fetch(`${state.gasUrl}?action=get_public_dashboard`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || '讀取失敗');
+        state.publicData = data;
+        renderHealthBar();
+        renderKPIs();
+        renderSOPTable();
+        renderMappingAndSignals();
+        if (state.pin) loadPrivateData();
+      } catch (err) {
+        alert('連線 GAS 失敗：' + err.message);
+      }
+    }
+
+    async function loadPrivateData() {
+      if (!state.gasUrl || !state.pin) return;
+      try {
+        const res = await fetch(`${state.gasUrl}?action=get_private_data&pin=${encodeURIComponent(state.pin)}&mode=${state.mode}`);
+        const data = await res.json();
+        if (!data.ok) return;
+        state.privateData = data;
+        renderRiskPanel();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderHealthBar() {
+      const health = state.publicData.health || [];
+      const cfg = state.publicData.config || {};
+      const bar = document.getElementById('healthBar');
+      bar.innerHTML = health.map(h => {
+        const color = h.Status === 'OK' ? 'text-emerald-400' : (h.Status === 'DEGRADED' ? 'text-amber-400' : 'text-slate-400');
+        return `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 ${color}">${h.Source}: ${h.Status} (${h.RecordsFetched || 0})</span>`;
+      }).join('');
+      document.getElementById('syncTimestamps').textContent =
+        `美股同步: ${cfg.LAST_US_SYNC || '-'} ｜ 台股掃描: ${cfg.LAST_TW_SYNC || '-'}`;
+    }
+
+    function renderKPIs() {
+      const us = (state.publicData.usSignals || []).filter(s => s.TxType === 'BUY');
+      const tw = state.publicData.twDaily || [];
+      const s3 = tw.filter(r => String(r.SOPStage).includes('階段三'));
+      const forbid = tw.filter(r => r.ChaseForbidden === true || String(r.ChaseForbidden).toUpperCase() === 'TRUE');
+      const risk = tw.filter(r => r.BelowMA60 === true || String(r.BelowMA60).toUpperCase() === 'TRUE');
+
+      document.getElementById('kpiUSSignals').textContent = us.length;
+      document.getElementById('kpiStage3').textContent = s3.length;
+      document.getElementById('kpiForbidden').textContent = forbid.length;
+      document.getElementById('kpiRiskAlerts').textContent = risk.length;
+    }
+
+    function renderSOPTable() {
+      const tbody = document.getElementById('sopTableBody');
+      if (!state.publicData) return;
+      let rows = state.publicData.twDaily || [];
+      if (state.stageFilter !== 'ALL') {
+        rows = rows.filter(r => String(r.SOPStage || '').includes(state.stageFilter));
+      }
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">目前無符合條件的台股標的（請確認已完成首次台股掃描）</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const chg = Number(r.ChangePct || 0);
+        const chgCls = chg >= 0 ? 'text-rose-400' : 'text-emerald-400';
+        const bias = Number(r.Bias20Pct || 0);
+        const biasCls = bias > 15 ? 'text-amber-400 font-bold' : 'text-slate-300';
+        return `
+          <tr class="hover:bg-slate-900/40">
+            <td class="px-4 py-3 font-semibold text-white">${r.TWSymbol} ${r.TWName}</td>
+            <td class="px-4 py-3 text-xs"><div class="text-slate-200">${r.ThemeName}</div><div class="text-blue-400">${r.USSymbols}</div></td>
+            <td class="px-4 py-3 text-right"><div class="text-white font-medium">${r.ClosePrice}</div><div class="text-xs ${chgCls}">${chg >= 0 ? '+' : ''}${chg}%</div></td>
+            <td class="px-4 py-3 text-right text-xs text-slate-300"><div>20MA: ${r.MA20}</div><div>60MA: ${r.MA60}</div></td>
+            <td class="px-4 py-3 text-right text-xs ${biasCls}">${bias >= 0 ? '+' : ''}${bias}%</td>
+            <td class="px-4 py-3 text-right text-xs text-slate-300"><div>YoY: ${r.RevYoY || '-'}%</div><div>MoM: ${r.RevMoM || '-'}%</div></td>
+            <td class="px-4 py-3 text-xs"><div class="font-semibold text-white">${r.SOPStage}</div><div class="text-slate-400">${r.SignalNote}</div></td>
+            <td class="px-4 py-3 text-center"><button onclick="openTradeModal('${r.TWSymbol}', '${r.ClosePrice}')" class="px-2.5 py-1 rounded bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-xs border border-blue-500/30">建倉</button></td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderMappingAndSignals() {
+      const mappings = state.publicData.mappings || [];
+      const modules = {};
+      mappings.forEach(m => {
+        if (!modules[m.ModuleId]) {
+          modules[m.ModuleId] = { theme: m.ThemeName, us: m.USSymbol, focus: m.USFocus, ind: m.BaseIndicator, stocks: [] };
+        }
+        modules[m.ModuleId].stocks.push(`${m.TWName}(${m.TWSymbol})`);
+      });
+      document.getElementById('mappingCards').innerHTML = Object.entries(modules).map(([id, m]) => `
+        <div class="card p-4 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">${id}｜${m.us}</span>
+            <span class="text-sm font-semibold text-white">${m.theme}</span>
+          </div>
+          <p class="text-xs text-slate-400">政商焦點：${m.focus}</p>
+          <p class="text-xs text-slate-400">基本面指標：${m.ind}</p>
+          <div class="text-xs text-emerald-300 pt-1">受惠台廠：${m.stocks.join('、')}</div>
+        </div>`).join('');
+
+      const signals = (state.publicData.usSignals || []).slice().reverse().slice(0, 40);
+      document.getElementById('usSignalsBody').innerHTML = signals.length === 0
+        ? '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">尚無美股政商訊號（請先執行 GitHub Actions 爬蟲）</td></tr>'
+        : signals.map(s => {
+            const txCls = s.TxType === 'BUY' ? 'text-emerald-400' : 'text-rose-400';
+            return `
+              <tr class="hover:bg-slate-900/40 text-xs">
+                <td class="px-4 py-2.5 text-slate-400">${s.Source}</td>
+                <td class="px-4 py-2.5 font-bold text-white">${s.USSymbol}</td>
+                <td class="px-4 py-2.5"><div class="text-slate-200">${s.Politician}</div><div class="text-slate-500">${s.Committee}</div></td>
+                <td class="px-4 py-2.5"><span class="font-semibold ${txCls}">${s.TxType}</span>｜${s.AmountRange}</td>
+                <td class="px-4 py-2.5 text-slate-300">${s.TxDate} ➔ ${s.DisclosureDate} <span class="text-slate-500">(+${s.LagDays}天)</span></td>
+                <td class="px-4 py-2.5 text-slate-300">分:${s.InstFlowScore}｜${s.InstFlowNote}</td>
+                <td class="px-4 py-2.5 text-right font-bold text-blue-400">${s.WeightedScore}</td>
+              </tr>`;
+          }).join('');
+    }
+
+    function renderRiskPanel() {
+      const p = state.privateData;
+      if (!p) return;
+      document.getElementById('totalInvestedText').textContent = `已投入 ${Number(p.totalInvested).toLocaleString()} / ${Number(p.totalCapital).toLocaleString()} 元`;
+
+      const renderBars = (map, limitPct) => {
+        const entries = Object.entries(map || {});
+        if (entries.length === 0) return '<div class="text-slate-500">目前無持倉部位</div>';
+        return entries.map(([k, v]) => {
+          const pct = (v * 100).toFixed(1);
+          const ratio = Math.min(100, (v / limitPct) * 100);
+          const barCls = v > limitPct * 0.9 ? 'bg-rose-500' : 'bg-blue-500';
+          return `<div><div class="flex justify-between mb-1"><span>${k}</span><span>${pct}% / ${(limitPct*100).toFixed(0)}%</span></div><div class="w-full h-2 bg-slate-800 rounded"><div class="h-2 rounded ${barCls}" style="width:${ratio}%"></div></div></div>`;
+        }).join('');
+      };
+
+      document.getElementById('industryExposureBars').innerHTML = renderBars(p.industryExposure, 0.15);
+      document.getElementById('stockExposureBars').innerHTML = renderBars(p.stockExposure, 0.10);
+
+      const pos = p.positions || [];
+      document.getElementById('positionsBody').innerHTML = pos.length === 0
+        ? '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">目前無持有部位</td></tr>'
+        : pos.map(item => `
+          <tr class="text-xs">
+            <td class="px-4 py-3 font-semibold text-white">${item.TWSymbol} ${item.TWName}</td>
+            <td class="px-4 py-3 text-slate-300">${item.Tranche}<div class="text-slate-500">${item.EntryDate}</div></td>
+            <td class="px-4 py-3 text-right">${item.Shares} 股<div class="text-slate-400">@${item.AvgCost}</div></td>
+            <td class="px-4 py-3 text-right">${item.CurrentPrice}<div class="text-slate-400">60MA: ${item.MA60}</div></td>
+            <td class="px-4 py-3 text-right">${item.WeightPct}%</td>
+            <td class="px-4 py-3 text-right font-semibold ${Number(item.UnrealizedPct) >= 0 ? 'text-rose-400' : 'text-emerald-400'}">${item.UnrealizedPct}%</td>
+            <td class="px-4 py-3 font-medium text-amber-300">${item.RiskStatus}</td>
+            <td class="px-4 py-3 text-center"><button onclick="closePosition('${item.TWSymbol}', '${item.Shares}', '${item.CurrentPrice}')" class="px-2 py-1 rounded bg-rose-600/20 text-rose-300 border border-rose-500/30">賣出</button></td>
+          </tr>`).join('');
+    }
+
+    function switchTradingMode(mode) {
+      state.mode = mode;
+      localStorage.setItem('ustw_mode', mode);
+      const badge = document.getElementById('modeBadge');
+      badge.textContent = mode === 'PAPER' ? '模擬練習倉 PAPER' : '實戰倉 REAL';
+      loadPrivateData();
+    }
+
+    async function submitTrade() {
+      const errBox = document.getElementById('tradeError');
+      errBox.classList.add('hidden');
+      const payload = {
+        action: 'execute_trade',
+        pin: state.pin,
+        mode: state.mode,
+        tradeAction: 'BUY',
+        twSymbol: document.getElementById('tradeSymbol').value.trim(),
+        shares: Number(document.getElementById('tradeShares').value),
+        price: Number(document.getElementById('tradePrice').value),
+        tranche: document.getElementById('tradeTranche').value
+      };
+      const res = await fetch(state.gasUrl, { method: 'POST', body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (!data.ok) {
+        errBox.textContent = data.error;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      closeModal('tradeModal');
+      loadPrivateData();
+    }
+
+    async function closePosition(sym, shares, price) {
+      if (!confirm(`確定賣出結算 ${sym} (${shares} 股 @ ${price})？`)) return;
+      const res = await fetch(state.gasUrl, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'execute_trade', pin: state.pin, mode: state.mode, tradeAction: 'SELL', twSymbol: sym, shares: Number(shares), price: Number(price) })
+      });
+      const data = await res.json();
+      if (!data.ok) return alert(data.error);
+      loadPrivateData();
+    }
+
+    async function triggerRemoteAction(action) {
+      if (!state.gasUrl || !state.pin) return alert('請先設定 GAS 網址與 PIN 碼');
+      const res = await fetch(state.gasUrl, { method: 'POST', body: JSON.stringify({ action, pin: state.pin }) });
+      const data = await res.json();
+      if (!data.ok) return alert(data.error);
+      alert('執行完成！');
+      loadDashboard();
+    }
+
+    if (state.gasUrl) loadDashboard();
+  </script>
+</body>
+</html>

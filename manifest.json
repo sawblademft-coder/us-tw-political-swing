@@ -1,0 +1,9 @@
+{
+  "name": "美台政商連動波段看板",
+  "short_name": "美台政商波段",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "美國政商數據與台股供應鏈對接交易系統 v2.4"
+}
