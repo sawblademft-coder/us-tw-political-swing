@@ -1,242 +1,513 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="dark">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>美台政商連動波段看板 v2.4</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>美台政商連動波段看板</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <style>
-    body { background-color: #0b1120; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
-    .card { background: #111827; border: 1px solid #1e293b; border-radius: 0.75rem; }
-    .tab-active { background: #2563eb; color: #ffffff; }
-    .tab-idle { background: #1e293b; color: #94a3b8; }
+    :root {
+      --bg-grad: linear-gradient(145deg, #b8c6ec 0%, #d8c7f0 48%, #f0c9dc 100%);
+      --card-dark: rgba(22, 24, 33, 0.92);
+      --card-light: rgba(255, 255, 255, 0.93);
+      --w-blue: linear-gradient(135deg, #1d6bf3, #0b4fd4);
+      --w-red: linear-gradient(135deg, #e13b2f, #be2418);
+      --w-green: linear-gradient(135deg, #16a34a, #0e7c38);
+      --w-amber: linear-gradient(135deg, #eab308, #ca8a04);
+      --w-black: linear-gradient(135deg, #1f222a, #0b0c10);
+      --tw-up: #dc2626;
+      --tw-down: #16a34a;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: #0f172a;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      object-fit: cover; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22); flex-shrink: 0;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11px; color: #475569; font-weight: 600; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      border: none; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: transform .12s; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-mode-paper { background: #fef3c7; color: #92400e; }
+    .pill-mode-real { background: #fee2e2; color: #991b1b; }
+    .pill-scan { background: #10b981; color: #fff; }
+    .pill-blue { background: #1d6bf3; color: #fff; }
+    .pill-light { background: rgba(255,255,255,0.92); color: #1e293b; box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+    .desktop-nav {
+      display: none; gap: 4px; background: rgba(255,255,255,0.68); padding: 4px; border-radius: 999px;
+    }
+    .desktop-nav button {
+      border: none; background: transparent; padding: 6px 13px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; color: #475569; cursor: pointer;
+    }
+    .desktop-nav button.active { background: #0f172a; color: #fff; }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 14px; }
+
+    /* Health Bar */
+    .health-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px; padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px);
+      border-radius: 14px; font-size: 11px; font-weight: 600; color: #334155;
+    }
+    .health-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hpill { padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.85); }
+    .hpill.ok { color: #15803d; }
+    .hpill.err { color: #b91c1c; }
+    .hpill.deg { color: #b45309; }
+
+    /* Widget 格線 */
+    .widget-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 768px) {
+      .widget-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none !important; }
+      body { padding-bottom: 28px; }
+    }
+
+    .widget {
+      border-radius: var(--radius-lg); padding: 14px 15px; color: #fff; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 104px;
+    }
+    .widget.w-blue { background: var(--w-blue); }
+    .widget.w-red { background: var(--w-red); }
+    .widget.w-green { background: var(--w-green); }
+    .widget.w-amber { background: var(--w-amber); color: #1c1917; }
+    .widget.w-black { background: var(--w-black); }
+    .w-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: 0.92; gap: 6px; }
+    .w-val { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; margin: 5px 0 3px; }
+    .w-foot { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: 0.9; }
+
+    .card-dark {
+      background: var(--card-dark); color: #f8fafc; border-radius: var(--radius-lg);
+      padding: 16px; box-shadow: var(--shadow); backdrop-filter: blur(14px); margin-bottom: 14px;
+    }
+    .card-light {
+      background: var(--card-light); color: #0f172a; border-radius: var(--radius-lg);
+      padding: 16px; box-shadow: var(--shadow); backdrop-filter: blur(14px); margin-bottom: 14px;
+    }
+
+    .card-title-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.75);
+      color: #334155; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; padding: 10px 10px; font-size: 11px; font-weight: 800;
+      color: #64748b; border-bottom: 1px solid rgba(148,163,184,0.28); white-space: nowrap;
+    }
+    td { padding: 10px 10px; border-bottom: 1px solid rgba(148,163,184,0.16); vertical-align: middle; }
+    tr:hover td { background: rgba(148,163,184,0.08); }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .up { color: var(--tw-up); font-weight: 700; }
+    .down { color: var(--tw-down); font-weight: 700; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-slate { background: #e2e8f0; color: #334155; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .bar-bg { width: 100%; height: 8px; background: rgba(148,163,184,0.25); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: #1d6bf3; }
+    .bar-fill.warn { background: #dc2626; }
+
+    .hidden { display: none !important; }
+
+    /* 手機底部導覽列 */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex; justify-content: space-around; padding: 6px 4px 10px;
+    }
+    .bottom-nav button {
+      border: none; background: transparent; display: flex; flex-direction: column; align-items: center;
+      gap: 2px; font-size: 10px; font-weight: 700; color: #64748b; cursor: pointer; padding: 4px 8px;
+    }
+    .bottom-nav button.active { color: #1d6bf3; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; color: #0f172a; border-radius: 20px; width: 100%; max-width: 400px;
+      padding: 20px; box-shadow: 0 20px 45px rgba(15,23,42,0.25);
+    }
+    .modal-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid #cbd5e1;
+      font-size: 13px; background: #f8fafc; color: #0f172a;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .err-box { background: #fee2e2; color: #991b1b; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    #btChart { width: 100%; height: 280px; }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body>
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-sm">US➔TW</div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">美台政商連動波段看板 <span class="text-xs font-normal text-blue-400">v2.4</span></h1>
-          <p class="text-xs text-slate-400">中長線波段 (3-6個月)｜Capitol / Quiver / 期權流向 ➔ 台股供應鏈</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
-        <span id="modeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">模擬練習倉 PAPER</span>
-        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">🔑 輸入 PIN</button>
-        <button onclick="loadDashboard()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white">🔄 重新整理</button>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="./logo.png" alt="Logo" class="brand-icon" />
+      <div>
+        <div class="brand-title">美台政商連動波段看板 <span style="font-size:11px;color:#1d6bf3;">v2.4</span></div>
+        <div class="brand-sub">中長線波段 (3-6個月)｜Capitol / Quiver / 期權流向 ➔ 台股供應鏈</div>
       </div>
     </div>
 
-    <!-- Scraper Health Bar -->
-    <div class="max-w-7xl mx-auto px-4 pb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div id="healthBar" class="flex flex-wrap items-center gap-2 text-slate-400">
-        <span>資料源狀態：尚未連線 GAS</span>
-      </div>
-      <div id="syncTimestamps" class="text-slate-500"></div>
+    <nav class="desktop-nav">
+      <button onclick="switchTab('sop')" id="dtab-sop" class="active">1. SOP 漏斗</button>
+      <button onclick="switchTab('us')" id="dtab-us">2. 美台映射</button>
+      <button onclick="switchTab('risk')" id="dtab-risk">3. 倉位風控</button>
+      <button onclick="switchTab('backtest')" id="dtab-backtest">4. 一年半回測</button>
+    </nav>
+
+    <div class="top-actions">
+      <span id="modeBadge" class="pill-btn pill-mode-paper" onclick="switchTab('risk')">模擬練習倉 PAPER</span>
+      <button onclick="openSettingsModal()" class="pill-btn pill-light">🔑 輸入 PIN</button>
+      <button onclick="loadDashboard()" class="pill-btn pill-blue">🔄 更新</button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 pt-5 space-y-5">
+  <main class="container">
+    <!-- Scraper Health Strip -->
+    <div class="health-strip">
+      <div id="healthBar" class="health-pills">載入資料源狀態中...</div>
+      <div id="syncTimestamps"></div>
+    </div>
 
-    <!-- KPI Summary -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="card p-4">
-        <div class="text-xs text-slate-400">美股政商活躍買訊</div>
-        <div id="kpiUSSignals" class="text-2xl font-bold text-white mt-1">-</div>
-        <div class="text-xs text-slate-500 mt-1">單筆 &gt; 10 萬美元</div>
+    <!-- KPI Widgets -->
+    <section class="widget-grid">
+      <div class="widget w-blue">
+        <div class="w-head"><span>美股政商活躍買訊</span><span>US FLOW</span></div>
+        <div id="kpiUSSignals" class="w-val">-</div>
+        <div class="w-foot"><span>單筆 &gt; 10 萬美元</span><span>Capitol / Quiver</span></div>
       </div>
-      <div class="card p-4">
-        <div class="text-xs text-slate-400">階段三建倉／加碼區</div>
-        <div id="kpiStage3" class="text-2xl font-bold text-emerald-400 mt-1">-</div>
-        <div class="text-xs text-slate-500 mt-1">量縮支撐或營收創高</div>
+      <div class="widget w-green">
+        <div class="w-head"><span>階段三建倉／加碼區</span><span>STAGE 3</span></div>
+        <div id="kpiStage3" class="w-val">-</div>
+        <div class="w-foot"><span>量縮支撐／營收創高</span><span>20% 分批</span></div>
       </div>
-      <div class="card p-4">
-        <div class="text-xs text-slate-400">追高禁入 (乖離 &gt;15%)</div>
-        <div id="kpiForbidden" class="text-2xl font-bold text-amber-400 mt-1">-</div>
-        <div class="text-xs text-slate-500 mt-1">偏離 20MA 過大</div>
+      <div class="widget w-amber">
+        <div class="w-head"><span>追高禁入 (乖離 &gt;15%)</span><span>WARNING</span></div>
+        <div id="kpiForbidden" class="w-val">-</div>
+        <div class="w-foot"><span>偏離 20MA 過大</span><span>禁止追價</span></div>
       </div>
-      <div class="card p-4">
-        <div class="text-xs text-slate-400">風控鐵律警示</div>
-        <div id="kpiRiskAlerts" class="text-2xl font-bold text-rose-400 mt-1">-</div>
-        <div class="text-xs text-slate-500 mt-1">破季線 / -8% / 反向拋售</div>
+      <div class="widget w-red">
+        <div class="w-head"><span>風控鐵律警示</span><span>RISK</span></div>
+        <div id="kpiRiskAlerts" class="w-val">-</div>
+        <div class="w-foot"><span>破季線 / -8% / 拋售</span><span>無條件執行</span></div>
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
-    <div class="flex flex-wrap gap-2">
-      <button onclick="switchTab('sop')" id="tab-sop" class="tab-active px-4 py-2 rounded-lg text-sm font-medium transition">1. 4階段 SOP 漏斗</button>
-      <button onclick="switchTab('us')" id="tab-us" class="tab-idle px-4 py-2 rounded-lg text-sm font-medium transition">2. 美台映射矩陣 ＆ 美股訊號</button>
-      <button onclick="switchTab('risk')" id="tab-risk" class="tab-idle px-4 py-2 rounded-lg text-sm font-medium transition">3. 倉位管理與風控 (PIN)</button>
-    </div>
-
     <!-- TAB 1: SOP Funnel -->
-    <section id="panel-sop" class="space-y-4">
-      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-2" id="stageFilters">
-          <button onclick="setStageFilter('ALL')" class="px-3 py-1 rounded-full text-xs bg-blue-600 text-white">全部供應鏈</button>
-          <button onclick="setStageFilter('階段三')" class="px-3 py-1 rounded-full text-xs bg-slate-800 text-slate-300 hover:bg-slate-700">🟢 階段三：建倉/加碼</button>
-          <button onclick="setStageFilter('階段二')" class="px-3 py-1 rounded-full text-xs bg-slate-800 text-slate-300 hover:bg-slate-700">🟡 階段二：驗證/追高禁入</button>
-          <button onclick="setStageFilter('風險')" class="px-3 py-1 rounded-full text-xs bg-slate-800 text-slate-300 hover:bg-slate-700">🔴 風險警戒 (破季線)</button>
+    <section id="panel-sop">
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">📋 4 階段 SOP 操作漏斗</div>
+          <div class="filter-bar">
+            <button onclick="triggerRemoteAction('trigger_tw_scan')" class="pill-btn pill-scan">⚡ 掃描台股日線</button>
+            <button onclick="triggerRemoteAction('trigger_rev_sync')" class="pill-btn pill-light">📈 同步月營收</button>
+          </div>
         </div>
-        <div class="flex gap-2">
-          <button onclick="triggerRemoteAction('trigger_tw_scan')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">⚡ 立即掃描台股日線</button>
-          <button onclick="triggerRemoteAction('trigger_rev_sync')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">📈 同步月營收</button>
+        <div class="filter-bar" style="margin-bottom:12px;" id="stageFilters">
+          <button onclick="setStageFilter('ALL', this)" class="chip active">全部供應鏈</button>
+          <button onclick="setStageFilter('階段三', this)" class="chip">🟢 階段三：建倉/加碼</button>
+          <button onclick="setStageFilter('階段二', this)" class="chip">🟡 階段二：驗證/禁入</button>
+          <button onclick="setStageFilter('風險', this)" class="chip">🔴 風險警戒 (破季線)</button>
         </div>
-      </div>
-
-      <div class="card overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-900/80 text-slate-400 text-xs uppercase border-b border-slate-800">
-            <tr>
-              <th class="px-4 py-3">台股標的</th>
-              <th class="px-4 py-3">產業主題 / 美股映射</th>
-              <th class="px-4 py-3 text-right">收盤 (漲跌)</th>
-              <th class="px-4 py-3 text-right">20MA / 60MA</th>
-              <th class="px-4 py-3 text-right">20MA 乖離</th>
-              <th class="px-4 py-3 text-right">月營收 YoY / MoM</th>
-              <th class="px-4 py-3">SOP 階段與判讀</th>
-              <th class="px-4 py-3 text-center">操作</th>
-            </tr>
-          </thead>
-          <tbody id="sopTableBody" class="divide-y divide-slate-800/70">
-            <tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">資料載入中...</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>台股標的</th>
+                <th>產業主題 / 美股映射</th>
+                <th class="text-right">收盤 (漲跌)</th>
+                <th class="text-right">20MA / 60MA</th>
+                <th class="text-right">20MA 乖離</th>
+                <th class="text-right">月營收 YoY / MoM</th>
+                <th>SOP 階段與判讀</th>
+                <th class="text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="sopTableBody">
+              <tr><td colspan="8" class="text-center" style="padding:28px;color:#64748b;">資料載入中...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- TAB 2: US Signals & Mapping Matrix -->
-    <section id="panel-us" class="hidden space-y-5">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="mappingCards"></div>
-
-      <div class="card overflow-x-auto">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-white">美股政商與機構流向最新訊號 (Capitol / Quiver / 期權替代)</h2>
+    <section id="panel-us" class="hidden">
+      <div class="grid-2" id="mappingCards"></div>
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">🇺🇸 美股政商與機構流向最新訊號</div>
+          <span style="font-size:11px;color:#64748b;">Quiver 40% ＋ 期權替代 35% ＋ Capitol 25%</span>
         </div>
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-900/80 text-slate-400 text-xs uppercase border-b border-slate-800">
-            <tr>
-              <th class="px-4 py-3">來源</th>
-              <th class="px-4 py-3">美股</th>
-              <th class="px-4 py-3">議員 / 委員會</th>
-              <th class="px-4 py-3">方向 / 金額</th>
-              <th class="px-4 py-3">交易日 ➔ 揭露日 (延遲)</th>
-              <th class="px-4 py-3">機構驗證</th>
-              <th class="px-4 py-3 text-right">加權分</th>
-            </tr>
-          </thead>
-          <tbody id="usSignalsBody" class="divide-y divide-slate-800/70"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>來源</th>
+                <th>美股</th>
+                <th>議員 / 委員會</th>
+                <th>方向 / 金額</th>
+                <th>交易日 ➔ 揭露日</th>
+                <th>機構驗證</th>
+                <th class="text-right">加權分</th>
+              </tr>
+            </thead>
+            <tbody id="usSignalsBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- TAB 3: Positions & Risk Governance -->
-    <section id="panel-risk" class="hidden space-y-5">
-      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="text-sm text-slate-300">目前倉位模式：</span>
-          <button onclick="switchTradingMode('PAPER')" id="btnModePaper" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white">模擬練習倉 PAPER</button>
-          <button onclick="switchTradingMode('REAL')" id="btnModeReal" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">實戰倉 REAL</button>
-        </div>
-        <button onclick="openTradeModal()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">+ 新增建倉紀錄</button>
-      </div>
-
-      <!-- Exposure Limits -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="card p-4 space-y-3">
-          <div class="flex justify-between items-center">
-            <h3 class="text-sm font-semibold text-white">產業主題曝險上限 (鐵律 ≤ 15%)</h3>
-            <span id="totalInvestedText" class="text-xs text-slate-400"></span>
+    <section id="panel-risk" class="hidden">
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">🛡️ 倉位管理與風控鐵律 (PIN 保護)</div>
+          <div class="filter-bar">
+            <button onclick="switchTradingMode('PAPER')" id="btnModePaper" class="pill-btn pill-mode-paper">模擬練習倉 PAPER</button>
+            <button onclick="switchTradingMode('REAL')" id="btnModeReal" class="pill-btn pill-light">實戰倉 REAL</button>
+            <button onclick="openTradeModal()" class="pill-btn pill-scan">+ 新增建倉</button>
           </div>
-          <div id="industryExposureBars" class="space-y-2 text-xs"></div>
         </div>
-        <div class="card p-4 space-y-3">
-          <h3 class="text-sm font-semibold text-white">單一個股曝險上限 (鐵律 ≤ 10%)</h3>
-          <div id="stockExposureBars" class="space-y-2 text-xs"></div>
+        <div class="grid-2">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px;">
+              <span>單一產業主題上限 (鐵律 ≤ 15%)</span>
+              <span id="totalInvestedText" style="color:#475569;"></span>
+            </div>
+            <div id="industryExposureBars" style="font-size:12px;display:grid;gap:8px;"></div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">單一個股上限 (鐵律 ≤ 10%)</div>
+            <div id="stockExposureBars" style="font-size:12px;display:grid;gap:8px;"></div>
+          </div>
         </div>
       </div>
 
-      <!-- Open Positions -->
-      <div class="card overflow-x-auto">
-        <div class="px-4 py-3 border-b border-slate-800">
-          <h3 class="text-sm font-semibold text-white">活躍持倉與風控監控</h3>
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">📌 活躍持倉與停損監控</div>
         </div>
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-900/80 text-slate-400 text-xs uppercase border-b border-slate-800">
-            <tr>
-              <th class="px-4 py-3">標的</th>
-              <th class="px-4 py-3">階段 / 進場日</th>
-              <th class="px-4 py-3 text-right">股數 / 均價</th>
-              <th class="px-4 py-3 text-right">現價 / 季線(60MA)</th>
-              <th class="px-4 py-3 text-right">資金占比</th>
-              <th class="px-4 py-3 text-right">未實現損益</th>
-              <th class="px-4 py-3">風控狀態</th>
-              <th class="px-4 py-3 text-center">結算</th>
-            </tr>
-          </thead>
-          <tbody id="positionsBody" class="divide-y divide-slate-800/70"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>標的</th>
+                <th>階段 / 進場日</th>
+                <th class="text-right">股數 / 均價</th>
+                <th class="text-right">現價 / 季線(60MA)</th>
+                <th class="text-right">資金占比</th>
+                <th class="text-right">未實現損益</th>
+                <th>風控狀態</th>
+                <th class="text-center">結算</th>
+              </tr>
+            </thead>
+            <tbody id="positionsBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-  </main>
+    <!-- TAB 4: 18-Month Backtest -->
+    <section id="panel-backtest" class="hidden">
+      <div class="card-dark">
+        <div class="card-title-row">
+          <div class="card-title">📊 一年半（6 季度）真實歷史回測淨值曲線</div>
+          <span id="btWindowLabel" style="font-size:11px;color:#94a3b8;"></span>
+        </div>
+        <div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">
+          起始資金 <b>$1,000,000</b> 連續滾動複利，嚴格執行「單股 ≤ 10%、單產業 ≤ 15%、乖離 &gt; 15% 禁入、跌破 60MA 或 -8% 停損」（藍線：策略淨值｜灰線：加權指數基準）。
+        </div>
+        <div id="btChart"></div>
+      </div>
 
-  <!-- Settings Modal -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-    <div class="card w-full max-w-sm p-5 space-y-4">
-      <h2 class="text-base font-bold text-white">存取 PIN 碼設定</h2>
-      <div class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">請輸入 PIN 碼</label>
-          <input id="inputPin" type="password" placeholder="0" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+      <section class="widget-grid">
+        <div class="widget w-blue">
+          <div class="w-head"><span>18 個月策略總報酬</span><span>STRATEGY</span></div>
+          <div id="btTotalRet" class="w-val">-</div>
+          <div class="w-foot"><span>期末淨值</span><span id="btFinalEq">-</span></div>
+        </div>
+        <div class="widget w-black">
+          <div class="w-head"><span>同期加權指數 (^TWII)</span><span>BENCHMARK</span></div>
+          <div id="btBenchRet" class="w-val">-</div>
+          <div class="w-foot"><span>純大盤買入持有</span><span>100% 曝險</span></div>
+        </div>
+        <div class="widget w-green">
+          <div class="w-head"><span>已結算總勝率</span><span>WIN RATE</span></div>
+          <div id="btWinRate" class="w-val">-</div>
+          <div class="w-foot"><span>總平倉筆數</span><span id="btTradeCount">-</span></div>
+        </div>
+        <div class="widget w-red">
+          <div class="w-head"><span>最大回撤 (MDD)</span><span>DRAWDOWN</span></div>
+          <div id="btMDD" class="w-val">-</div>
+          <div class="w-foot"><span>風控防線保護</span><span>保留現金水位</span></div>
+        </div>
+      </section>
+
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">🗓️ 每三個月一次操作績效參考 (Q1 ~ Q6)</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>季別</th>
+                <th>統計期間 (3 個月)</th>
+                <th class="text-right">期初淨值</th>
+                <th class="text-right">期末淨值</th>
+                <th class="text-right">單季報酬</th>
+                <th class="text-right">累計報酬</th>
+                <th class="text-right">季勝率 / 停損</th>
+                <th>該季系統選入標的</th>
+              </tr>
+            </thead>
+            <tbody id="btQuartersBody"></tbody>
+          </table>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('settingsModal')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300">取消</button>
-        <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg text-xs bg-blue-600 text-white font-semibold">確認儲存</button>
+
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">🧾 回測平倉交易明細 (依真實日 K 模擬)</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>季別</th>
+                <th>標的</th>
+                <th>進場日 ➔ 出場日</th>
+                <th class="text-right">持有天數</th>
+                <th class="text-right">進場 ➔ 出場價</th>
+                <th class="text-right">損益金額</th>
+                <th class="text-right">報酬率</th>
+                <th>出場原因</th>
+              </tr>
+            </thead>
+            <tbody id="btTradesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav">
+    <button onclick="switchTab('sop')" id="btab-sop" class="active"><span>📋</span><span>SOP漏斗</span></button>
+    <button onclick="switchTab('us')" id="btab-us"><span>🇺🇸</span><span>美台映射</span></button>
+    <button onclick="switchTab('risk')" id="btab-risk"><span>🛡️</span><span>倉位風控</span></button>
+    <button onclick="switchTab('backtest')" id="btab-backtest"><span>📊</span><span>一年半回測</span></button>
+  </nav>
+
+  <!-- PIN Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>🔑 存取 PIN 碼設定</h3>
+      <div class="field">
+        <label>請輸入 PIN 碼 (預設 0)</label>
+        <input id="inputPin" type="password" placeholder="0" />
+      </div>
+      <div class="modal-actions">
+        <button onclick="closeModal('settingsModal')" class="pill-btn pill-light">取消</button>
+        <button onclick="saveSettings()" class="pill-btn pill-blue">確認儲存</button>
       </div>
     </div>
   </div>
 
   <!-- Trade Modal -->
-  <div id="tradeModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-    <div class="card w-full max-w-md p-5 space-y-4">
-      <h2 class="text-base font-bold text-white">新增波段建倉紀錄</h2>
-      <div class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">台股代號</label>
-          <input id="tradeSymbol" type="text" placeholder="2330" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+  <div id="tradeModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>新增波段建倉紀錄</h3>
+      <div class="field">
+        <label>台股代號</label>
+        <input id="tradeSymbol" type="text" placeholder="2330" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field">
+          <label>股數 (零股/整張)</label>
+          <input id="tradeShares" type="number" placeholder="100" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">股數 (零股/整張皆可)</label>
-            <input id="tradeShares" type="number" placeholder="100" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">成交價格</label>
-            <input id="tradePrice" type="number" step="0.01" placeholder="950" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">建倉批次</label>
-          <select id="tradeTranche" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs">
-            <option value="第一筆 20% (量縮支撐)">第一筆 20% (量縮支撐)</option>
-            <option value="第二筆 20% (營收擴張)">第二筆 20% (營收擴張)</option>
-          </select>
+        <div class="field">
+          <label>成交價格</label>
+          <input id="tradePrice" type="number" step="0.01" placeholder="950" />
         </div>
       </div>
-      <div id="tradeError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800 rounded p-2"></div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('tradeModal')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300">取消</button>
-        <button onclick="submitTrade()" class="px-4 py-1.5 rounded-lg text-xs bg-emerald-600 text-white font-semibold">確認送出 (含風控檢核)</button>
+      <div class="field">
+        <label>建倉批次</label>
+        <select id="tradeTranche">
+          <option value="第一筆 20% (量縮支撐)">第一筆 20% (量縮支撐)</option>
+          <option value="第二筆 20% (營收擴張)">第二筆 20% (營收擴張)</option>
+        </select>
+      </div>
+      <div id="tradeError" class="err-box hidden"></div>
+      <div class="modal-actions">
+        <button onclick="closeModal('tradeModal')" class="pill-btn pill-light">取消</button>
+        <button onclick="submitTrade()" class="pill-btn pill-scan">確認送出 (含風控)</button>
       </div>
     </div>
   </div>
@@ -249,7 +520,9 @@
       mode: localStorage.getItem('ustw_mode') || 'PAPER',
       stageFilter: 'ALL',
       publicData: null,
-      privateData: null
+      privateData: null,
+      backtestData: null,
+      btChartInstance: null
     };
 
     function openSettingsModal() {
@@ -276,23 +549,23 @@
     }
 
     function switchTab(tab) {
-      ['sop', 'us', 'risk'].forEach(t => {
+      ['sop', 'us', 'risk', 'backtest'].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`tab-${t}`);
-        btn.className = t === tab
-          ? 'tab-active px-4 py-2 rounded-lg text-sm font-medium transition'
-          : 'tab-idle px-4 py-2 rounded-lg text-sm font-medium transition';
+        document.getElementById(`dtab-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`btab-${t}`).classList.toggle('active', t === tab);
       });
       if (tab === 'risk') loadPrivateData();
+      if (tab === 'backtest') loadBacktest();
     }
 
-    function setStageFilter(filter) {
+    function setStageFilter(filter, btn) {
       state.stageFilter = filter;
+      document.querySelectorAll('#stageFilters .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
       renderSOPTable();
     }
 
     async function loadDashboard() {
-      if (!state.gasUrl) return;
       try {
         const res = await fetch(`${state.gasUrl}?action=get_public_dashboard`);
         const data = await res.json();
@@ -302,14 +575,13 @@
         renderKPIs();
         renderSOPTable();
         renderMappingAndSignals();
-        if (state.pin) loadPrivateData();
+        loadPrivateData();
       } catch (err) {
         alert('連線 GAS 失敗：' + err.message);
       }
     }
 
     async function loadPrivateData() {
-      if (!state.gasUrl || !state.pin) return;
       try {
         const res = await fetch(`${state.gasUrl}?action=get_private_data&pin=${encodeURIComponent(state.pin)}&mode=${state.mode}`);
         const data = await res.json();
@@ -321,13 +593,26 @@
       }
     }
 
+    async function loadBacktest() {
+      if (state.backtestData) {
+        renderBacktest();
+        return;
+      }
+      try {
+        const res = await fetch('./data/backtest_18m.json');
+        state.backtestData = await res.json();
+        renderBacktest();
+      } catch (err) {
+        console.error('載入回測失敗', err);
+      }
+    }
+
     function renderHealthBar() {
       const health = state.publicData.health || [];
       const cfg = state.publicData.config || {};
-      const bar = document.getElementById('healthBar');
-      bar.innerHTML = health.map(h => {
-        const color = h.Status === 'OK' ? 'text-emerald-400' : (h.Status === 'DEGRADED' ? 'text-amber-400' : 'text-slate-400');
-        return `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 ${color}">${h.Source}: ${h.Status} (${h.RecordsFetched || 0})</span>`;
+      document.getElementById('healthBar').innerHTML = health.map(h => {
+        const cls = h.Status === 'OK' ? 'ok' : (h.Status === 'DEGRADED' ? 'deg' : 'err');
+        return `<span class="hpill ${cls}">${h.Source}: ${h.Status} (${h.RecordsFetched || 0})</span>`;
       }).join('');
       document.getElementById('syncTimestamps').textContent =
         `美股同步: ${cfg.LAST_US_SYNC || '-'} ｜ 台股掃描: ${cfg.LAST_TW_SYNC || '-'}`;
@@ -354,24 +639,24 @@
         rows = rows.filter(r => String(r.SOPStage || '').includes(state.stageFilter));
       }
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">目前無符合條件的台股標的（請確認已完成首次台股掃描）</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center" style="padding:24px;color:#64748b;">目前無符合條件的台股標的</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(r => {
         const chg = Number(r.ChangePct || 0);
-        const chgCls = chg >= 0 ? 'text-rose-400' : 'text-emerald-400';
+        const chgCls = chg >= 0 ? 'up' : 'down';
         const bias = Number(r.Bias20Pct || 0);
-        const biasCls = bias > 15 ? 'text-amber-400 font-bold' : 'text-slate-300';
+        const biasBadge = bias > 15 ? 'badge-amber' : 'badge-slate';
         return `
-          <tr class="hover:bg-slate-900/40">
-            <td class="px-4 py-3 font-semibold text-white">${r.TWSymbol} ${r.TWName}</td>
-            <td class="px-4 py-3 text-xs"><div class="text-slate-200">${r.ThemeName}</div><div class="text-blue-400">${r.USSymbols}</div></td>
-            <td class="px-4 py-3 text-right"><div class="text-white font-medium">${r.ClosePrice}</div><div class="text-xs ${chgCls}">${chg >= 0 ? '+' : ''}${chg}%</div></td>
-            <td class="px-4 py-3 text-right text-xs text-slate-300"><div>20MA: ${r.MA20}</div><div>60MA: ${r.MA60}</div></td>
-            <td class="px-4 py-3 text-right text-xs ${biasCls}">${bias >= 0 ? '+' : ''}${bias}%</td>
-            <td class="px-4 py-3 text-right text-xs text-slate-300"><div>YoY: ${r.RevYoY || '-'}%</div><div>MoM: ${r.RevMoM || '-'}%</div></td>
-            <td class="px-4 py-3 text-xs"><div class="font-semibold text-white">${r.SOPStage}</div><div class="text-slate-400">${r.SignalNote}</div></td>
-            <td class="px-4 py-3 text-center"><button onclick="openTradeModal('${r.TWSymbol}', '${r.ClosePrice}')" class="px-2.5 py-1 rounded bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-xs border border-blue-500/30">建倉</button></td>
+          <tr>
+            <td><b>${r.TWSymbol} ${r.TWName}</b></td>
+            <td><div style="font-weight:700;">${r.ThemeName}</div><div style="font-size:11px;color:#1d6bf3;">${r.USSymbols}</div></td>
+            <td class="text-right"><b>${r.ClosePrice}</b><div class="${chgCls}" style="font-size:11px;">${chg >= 0 ? '+' : ''}${chg}%</div></td>
+            <td class="text-right" style="font-size:11px;color:#475569;"><div>20MA: ${r.MA20}</div><div>60MA: ${r.MA60}</div></td>
+            <td class="text-right"><span class="badge ${biasBadge}">${bias >= 0 ? '+' : ''}${bias}%</span></td>
+            <td class="text-right" style="font-size:11px;"><div>YoY: ${r.RevYoY || '-'}%</div><div>MoM: ${r.RevMoM || '-'}%</div></td>
+            <td><div style="font-weight:700;font-size:12px;">${r.SOPStage}</div><div style="font-size:11px;color:#64748b;">${r.SignalNote}</div></td>
+            <td class="text-center"><button onclick="openTradeModal('${r.TWSymbol}', '${r.ClosePrice}')" class="pill-btn pill-blue">建倉</button></td>
           </tr>`;
       }).join('');
     }
@@ -386,47 +671,43 @@
         modules[m.ModuleId].stocks.push(`${m.TWName}(${m.TWSymbol})`);
       });
       document.getElementById('mappingCards').innerHTML = Object.entries(modules).map(([id, m]) => `
-        <div class="card p-4 space-y-2">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">${id}｜${m.us}</span>
-            <span class="text-sm font-semibold text-white">${m.theme}</span>
+        <div class="card-light" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="badge badge-blue">${id}｜${m.us}</span>
+            <b style="font-size:14px;">${m.theme}</b>
           </div>
-          <p class="text-xs text-slate-400">政商焦點：${m.focus}</p>
-          <p class="text-xs text-slate-400">基本面指標：${m.ind}</p>
-          <div class="text-xs text-emerald-300 pt-1">受惠台廠：${m.stocks.join('、')}</div>
+          <div style="font-size:12px;color:#475569;margin-bottom:4px;">政商焦點：${m.focus}</div>
+          <div style="font-size:12px;color:#475569;margin-bottom:6px;">基本面指標：${m.ind}</div>
+          <div style="font-size:12px;font-weight:700;color:#15803d;">受惠台廠：${m.stocks.join('、')}</div>
         </div>`).join('');
 
       const signals = (state.publicData.usSignals || []).slice().reverse().slice(0, 40);
       document.getElementById('usSignalsBody').innerHTML = signals.length === 0
-        ? '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">尚無美股政商訊號（請先執行 GitHub Actions 爬蟲）</td></tr>'
-        : signals.map(s => {
-            const txCls = s.TxType === 'BUY' ? 'text-emerald-400' : 'text-rose-400';
-            return `
-              <tr class="hover:bg-slate-900/40 text-xs">
-                <td class="px-4 py-2.5 text-slate-400">${s.Source}</td>
-                <td class="px-4 py-2.5 font-bold text-white">${s.USSymbol}</td>
-                <td class="px-4 py-2.5"><div class="text-slate-200">${s.Politician}</div><div class="text-slate-500">${s.Committee}</div></td>
-                <td class="px-4 py-2.5"><span class="font-semibold ${txCls}">${s.TxType}</span>｜${s.AmountRange}</td>
-                <td class="px-4 py-2.5 text-slate-300">${s.TxDate} ➔ ${s.DisclosureDate} <span class="text-slate-500">(+${s.LagDays}天)</span></td>
-                <td class="px-4 py-2.5 text-slate-300">分:${s.InstFlowScore}｜${s.InstFlowNote}</td>
-                <td class="px-4 py-2.5 text-right font-bold text-blue-400">${s.WeightedScore}</td>
-              </tr>`;
-          }).join('');
+        ? '<tr><td colspan="7" class="text-center" style="padding:20px;color:#64748b;">尚無美股政商訊號</td></tr>'
+        : signals.map(s => `
+          <tr>
+            <td><span class="badge badge-slate">${s.Source}</span></td>
+            <td><b>${s.USSymbol}</b></td>
+            <td><div style="font-weight:700;">${s.Politician}</div><div style="font-size:11px;color:#64748b;">${s.Committee}</div></td>
+            <td><span class="badge ${s.TxType === 'BUY' ? 'badge-green' : 'badge-red'}">${s.TxType}</span> ${s.AmountRange}</td>
+            <td style="font-size:12px;">${s.TxDate} ➔ ${s.DisclosureDate} <span style="color:#64748b;">(+${s.LagDays}天)</span></td>
+            <td style="font-size:12px;">分:${s.InstFlowScore}｜${s.InstFlowNote}</td>
+            <td class="text-right"><b style="color:#1d6bf3;">${s.WeightedScore}</b></td>
+          </tr>`).join('');
     }
 
     function renderRiskPanel() {
       const p = state.privateData;
       if (!p) return;
-      document.getElementById('totalInvestedText').textContent = `已投入 ${Number(p.totalInvested).toLocaleString()} / ${Number(p.totalCapital).toLocaleString()} 元`;
+      document.getElementById('totalInvestedText').textContent = `已投入 $${Number(p.totalInvested).toLocaleString()} / $${Number(p.totalCapital).toLocaleString()}`;
 
       const renderBars = (map, limitPct) => {
         const entries = Object.entries(map || {});
-        if (entries.length === 0) return '<div class="text-slate-500">目前無持倉部位</div>';
+        if (entries.length === 0) return '<div style="color:#64748b;">目前無持倉部位</div>';
         return entries.map(([k, v]) => {
           const pct = (v * 100).toFixed(1);
           const ratio = Math.min(100, (v / limitPct) * 100);
-          const barCls = v > limitPct * 0.9 ? 'bg-rose-500' : 'bg-blue-500';
-          return `<div><div class="flex justify-between mb-1"><span>${k}</span><span>${pct}% / ${(limitPct*100).toFixed(0)}%</span></div><div class="w-full h-2 bg-slate-800 rounded"><div class="h-2 rounded ${barCls}" style="width:${ratio}%"></div></div></div>`;
+          return `<div><div style="display:flex;justify-content:space-between;"><b>${k}</b><span>${pct}% / ${(limitPct*100).toFixed(0)}%</span></div><div class="bar-bg"><div class="bar-fill ${v > limitPct*0.9 ? 'warn' : ''}" style="width:${ratio}%"></div></div></div>`;
         }).join('');
       };
 
@@ -435,18 +716,70 @@
 
       const pos = p.positions || [];
       document.getElementById('positionsBody').innerHTML = pos.length === 0
-        ? '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">目前無持有部位</td></tr>'
+        ? '<tr><td colspan="8" class="text-center" style="padding:20px;color:#64748b;">目前無持有部位</td></tr>'
         : pos.map(item => `
-          <tr class="text-xs">
-            <td class="px-4 py-3 font-semibold text-white">${item.TWSymbol} ${item.TWName}</td>
-            <td class="px-4 py-3 text-slate-300">${item.Tranche}<div class="text-slate-500">${item.EntryDate}</div></td>
-            <td class="px-4 py-3 text-right">${item.Shares} 股<div class="text-slate-400">@${item.AvgCost}</div></td>
-            <td class="px-4 py-3 text-right">${item.CurrentPrice}<div class="text-slate-400">60MA: ${item.MA60}</div></td>
-            <td class="px-4 py-3 text-right">${item.WeightPct}%</td>
-            <td class="px-4 py-3 text-right font-semibold ${Number(item.UnrealizedPct) >= 0 ? 'text-rose-400' : 'text-emerald-400'}">${item.UnrealizedPct}%</td>
-            <td class="px-4 py-3 font-medium text-amber-300">${item.RiskStatus}</td>
-            <td class="px-4 py-3 text-center"><button onclick="closePosition('${item.TWSymbol}', '${item.Shares}', '${item.CurrentPrice}')" class="px-2 py-1 rounded bg-rose-600/20 text-rose-300 border border-rose-500/30">賣出</button></td>
+          <tr>
+            <td><b>${item.TWSymbol} ${item.TWName}</b></td>
+            <td style="font-size:12px;">${item.Tranche}<div style="color:#64748b;">${item.EntryDate}</div></td>
+            <td class="text-right">${item.Shares} 股<div style="font-size:11px;color:#64748b;">@${item.AvgCost}</div></td>
+            <td class="text-right">${item.CurrentPrice}<div style="font-size:11px;color:#64748b;">60MA: ${item.MA60}</div></td>
+            <td class="text-right">${item.WeightPct}%</td>
+            <td class="text-right ${Number(item.UnrealizedPct) >= 0 ? 'up' : 'down'}">${item.UnrealizedPct}%</td>
+            <td><span class="badge badge-amber">${item.RiskStatus}</span></td>
+            <td class="text-center"><button onclick="closePosition('${item.TWSymbol}', '${item.Shares}', '${item.CurrentPrice}')" class="pill-btn pill-mode-real">賣出</button></td>
           </tr>`).join('');
+    }
+
+    function renderBacktest() {
+      const bt = state.backtestData;
+      if (!bt) return;
+      document.getElementById('btWindowLabel').textContent = `回測區間：${bt.window}`;
+      document.getElementById('btTotalRet').textContent = `${bt.totalReturnPct >= 0 ? '+' : ''}${bt.totalReturnPct}%`;
+      document.getElementById('btFinalEq').textContent = `$${Number(bt.finalEquity).toLocaleString()}`;
+      document.getElementById('btBenchRet').textContent = `${bt.benchmarkReturnPct >= 0 ? '+' : ''}${bt.benchmarkReturnPct}%`;
+      document.getElementById('btWinRate').textContent = `${bt.overallWinRatePct}%`;
+      document.getElementById('btTradeCount').textContent = `${bt.totalClosedTrades} 筆`;
+      document.getElementById('btMDD').textContent = `${bt.maxDrawdownPct}%`;
+
+      document.getElementById('btQuartersBody').innerHTML = (bt.quarters || []).map(q => `
+        <tr>
+          <td><span class="badge badge-blue">${q.quarter}</span></td>
+          <td style="font-size:12px;">${q.period}</td>
+          <td class="text-right">$${Number(q.startEquity).toLocaleString()}</td>
+          <td class="text-right"><b>$${Number(q.endEquity).toLocaleString()}</b></td>
+          <td class="text-right ${q.quarterReturnPct >= 0 ? 'up' : 'down'}">${q.quarterReturnPct >= 0 ? '+' : ''}${q.quarterReturnPct}%</td>
+          <td class="text-right ${q.cumReturnPct >= 0 ? 'up' : 'down'}">${q.cumReturnPct >= 0 ? '+' : ''}${q.cumReturnPct}%</td>
+          <td class="text-right" style="font-size:12px;">${q.winRatePct}% (${q.closedCount}筆) / 停損 ${q.stopLossCount}</td>
+          <td style="font-size:12px;">${(q.selectedStocks || []).join('、') || '維持既有部位'}</td>
+        </tr>`).join('');
+
+      document.getElementById('btTradesBody').innerHTML = (bt.closedTrades || []).slice().reverse().map(t => `
+        <tr>
+          <td><span class="badge badge-slate">${t.quarter}</span></td>
+          <td><b>${t.sym} ${t.name}</b><div style="font-size:11px;color:#64748b;">${t.theme}</div></td>
+          <td style="font-size:12px;">${t.entryDate} ➔ ${t.exitDate}</td>
+          <td class="text-right">${t.holdDays} 天</td>
+          <td class="text-right" style="font-size:12px;">${t.entryPrice} ➔ ${t.exitPrice}</td>
+          <td class="text-right ${t.pnlAmount >= 0 ? 'up' : 'down'}">$${Number(t.pnlAmount).toLocaleString()}</td>
+          <td class="text-right ${t.pnlPct >= 0 ? 'up' : 'down'}">${t.pnlPct >= 0 ? '+' : ''}${t.pnlPct}%</td>
+          <td style="font-size:12px;">${t.reason}</td>
+        </tr>`).join('');
+
+      const container = document.getElementById('btChart');
+      container.innerHTML = '';
+      if (window.LightweightCharts && bt.equityCurve) {
+        const chart = LightweightCharts.createChart(container, {
+          layout: { background: { color: 'transparent' }, textColor: '#cbd5e1' },
+          grid: { vertLines: { color: 'rgba(148,163,184,0.12)' }, horzLines: { color: 'rgba(148,163,184,0.12)' } },
+          rightPriceScale: { borderColor: 'rgba(148,163,184,0.2)' },
+          timeScale: { borderColor: 'rgba(148,163,184,0.2)' }
+        });
+        const eqSeries = chart.addLineSeries({ color: '#3b82f6', lineWidth: 3, title: '策略淨值' });
+        const bmSeries = chart.addLineSeries({ color: '#94a3b8', lineWidth: 2, lineStyle: 2, title: '大盤基準' });
+        eqSeries.setData(bt.equityCurve.map(p => ({ time: p.date, value: p.equity })));
+        bmSeries.setData(bt.equityCurve.map(p => ({ time: p.date, value: p.benchmark })));
+        chart.timeScale().fitContent();
+      }
     }
 
     function switchTradingMode(mode) {
@@ -454,6 +787,9 @@
       localStorage.setItem('ustw_mode', mode);
       const badge = document.getElementById('modeBadge');
       badge.textContent = mode === 'PAPER' ? '模擬練習倉 PAPER' : '實戰倉 REAL';
+      badge.className = mode === 'PAPER' ? 'pill-btn pill-mode-paper' : 'pill-btn pill-mode-real';
+      document.getElementById('btnModePaper').className = mode === 'PAPER' ? 'pill-btn pill-mode-paper' : 'pill-btn pill-light';
+      document.getElementById('btnModeReal').className = mode === 'REAL' ? 'pill-btn pill-mode-real' : 'pill-btn pill-light';
       loadPrivateData();
     }
 
@@ -493,7 +829,6 @@
     }
 
     async function triggerRemoteAction(action) {
-      if (!state.gasUrl || !state.pin) return alert('請先設定 GAS 網址與 PIN 碼');
       const res = await fetch(state.gasUrl, { method: 'POST', body: JSON.stringify({ action, pin: state.pin }) });
       const data = await res.json();
       if (!data.ok) return alert(data.error);
@@ -501,7 +836,7 @@
       loadDashboard();
     }
 
-    if (state.gasUrl) loadDashboard();
+    loadDashboard();
   </script>
 </body>
 </html>
