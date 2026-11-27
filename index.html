@@ -217,7 +217,8 @@
       <button onclick="switchTab('us')" id="dtab-us">2. 美台映射</button>
       <button onclick="switchTab('risk')" id="dtab-risk">3. 倉位風控</button>
       <button onclick="switchTab('backtest')" id="dtab-backtest">4. 五年回測</button>
-      <button onclick="switchTab('rules')" id="dtab-rules">5. 操作規則</button>
+      <button onclick="switchTab('cohorts')" id="dtab-cohorts">5. 3M／6M 實測</button>
+      <button onclick="switchTab('rules')" id="dtab-rules">6. 操作規則</button>
     </nav>
 
     <div class="top-actions">
@@ -411,14 +412,8 @@
 
       <div class="card-light">
         <div class="card-title-row">
-          <div class="card-title">🗓️ 五年回測統計視角切換</div>
-          <div class="filter-bar" id="btModeBar">
-            <button onclick="setBacktestView('compound', this)" class="chip active">📈 5 年連續複利 (20 季)</button>
-            <button onclick="setBacktestView('ind3m', this)" class="chip">🔄 獨立起點：每 3 個月 (20 期)</button>
-            <button onclick="setBacktestView('ind6m', this)" class="chip">⏳ 獨立起點：每 6 個月 (10 期)</button>
-          </div>
+          <div class="card-title">🗓️ 五年連續複利每季績效 (Q1 ~ Q20)</div>
         </div>
-        <div id="btCohortSummary" class="hidden" style="margin-bottom:12px;padding:12px;border-radius:14px;background:rgba(29,107,243,0.08);font-size:13px;font-weight:600;color:#1e293b;"></div>
         <div class="table-wrap" id="btCompoundTableWrap">
           <table>
             <thead>
@@ -434,24 +429,6 @@
               </tr>
             </thead>
             <tbody id="btQuartersBody"></tbody>
-          </table>
-        </div>
-        <div class="table-wrap hidden" id="btCohortTableWrap">
-          <table>
-            <thead>
-              <tr>
-                <th>期別</th>
-                <th>獨立起點區間</th>
-                <th class="text-right">起始資金</th>
-                <th class="text-right">期末淨值</th>
-                <th class="text-right">策略報酬</th>
-                <th class="text-right">同期大盤</th>
-                <th class="text-right">期內 MDD</th>
-                <th class="text-right">勝率 / 停損</th>
-                <th>期間選入標的</th>
-              </tr>
-            </thead>
-            <tbody id="btCohortBody"></tbody>
           </table>
         </div>
       </div>
@@ -480,7 +457,83 @@
       </div>
     </section>
 
-    <!-- TAB 5: Operation SOP & Risk Rules -->
+    <!-- TAB 5: 3M & 6M Independent Start Cohorts -->
+    <section id="panel-cohorts" class="hidden">
+      <section class="widget-grid">
+        <div class="widget w-blue">
+          <div class="w-head"><span>3 個月獨立平均報酬</span><span>3M AVG</span></div>
+          <div id="c3mAvg" class="w-val">-</div>
+          <div class="w-foot"><span>每期全新 100 萬</span><span id="c3mBestWorst">-</span></div>
+        </div>
+        <div class="widget w-green">
+          <div class="w-head"><span>3 個月正報酬期數</span><span>20 期實測</span></div>
+          <div id="c3mWin" class="w-val">-</div>
+          <div class="w-foot"><span>平均 MDD</span><span id="c3mMdd">-</span></div>
+        </div>
+        <div class="widget w-amber">
+          <div class="w-head"><span>6 個月獨立平均報酬</span><span>6M AVG</span></div>
+          <div id="c6mAvg" class="w-val">-</div>
+          <div class="w-foot"><span>貼合 3-6 月波段</span><span id="c6mBestWorst">-</span></div>
+        </div>
+        <div class="widget w-black">
+          <div class="w-head"><span>6 個月正報酬期數</span><span>10 期實測</span></div>
+          <div id="c6mWin" class="w-val">-</div>
+          <div class="w-foot"><span>平均 MDD</span><span id="c6mMdd">-</span></div>
+        </div>
+      </section>
+
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">⏳ 每 6 個月獨立起點實測（10 期，每期重開 $1,000,000）</div>
+        </div>
+        <div id="c6mSummaryBar" style="margin-bottom:10px;font-size:12px;font-weight:600;color:#334155;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>期別</th>
+                <th>獨立 6 個月區間</th>
+                <th class="text-right">起始資金</th>
+                <th class="text-right">期末淨值</th>
+                <th class="text-right">策略報酬</th>
+                <th class="text-right">同期大盤</th>
+                <th class="text-right">期內 MDD</th>
+                <th class="text-right">勝率 / 停損</th>
+                <th>期間選入標的</th>
+              </tr>
+            </thead>
+            <tbody id="c6mBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">🔄 每 3 個月獨立起點實測（20 期，每期重開 $1,000,000）</div>
+        </div>
+        <div id="c3mSummaryBar" style="margin-bottom:10px;font-size:12px;font-weight:600;color:#334155;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>期別</th>
+                <th>獨立 3 個月區間</th>
+                <th class="text-right">起始資金</th>
+                <th class="text-right">期末淨值</th>
+                <th class="text-right">策略報酬</th>
+                <th class="text-right">同期大盤</th>
+                <th class="text-right">期內 MDD</th>
+                <th class="text-right">勝率 / 停損</th>
+                <th>期間選入標的</th>
+              </tr>
+            </thead>
+            <tbody id="c3mBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Operation SOP & Risk Rules -->
     <section id="panel-rules" class="hidden">
       <section class="widget-grid">
         <div class="widget w-blue">
@@ -567,11 +620,12 @@
 
   <!-- Mobile Bottom Nav -->
   <nav class="bottom-nav">
-    <button onclick="switchTab('sop')" id="btab-sop" class="active"><span>📋</span><span>SOP漏斗</span></button>
-    <button onclick="switchTab('us')" id="btab-us"><span>🇺🇸</span><span>美台映射</span></button>
-    <button onclick="switchTab('risk')" id="btab-risk"><span>🛡️</span><span>倉位風控</span></button>
-    <button onclick="switchTab('backtest')" id="btab-backtest"><span>📊</span><span>回測</span></button>
-    <button onclick="switchTab('rules')" id="btab-rules"><span>📖</span><span>規則SOP</span></button>
+    <button onclick="switchTab('sop')" id="btab-sop" class="active"><span>📋</span><span>漏斗</span></button>
+    <button onclick="switchTab('us')" id="btab-us"><span>🇺🇸</span><span>映射</span></button>
+    <button onclick="switchTab('risk')" id="btab-risk"><span>🛡️</span><span>風控</span></button>
+    <button onclick="switchTab('backtest')" id="btab-backtest"><span>📊</span><span>五年</span></button>
+    <button onclick="switchTab('cohorts')" id="btab-cohorts"><span>🔄</span><span>3/6月</span></button>
+    <button onclick="switchTab('rules')" id="btab-rules"><span>📖</span><span>規則</span></button>
   </nav>
 
   <!-- PIN Modal -->
@@ -660,13 +714,13 @@
     }
 
     function switchTab(tab) {
-      ['sop', 'us', 'risk', 'backtest', 'rules'].forEach(t => {
+      ['sop', 'us', 'risk', 'backtest', 'cohorts', 'rules'].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`dtab-${t}`).classList.toggle('active', t === tab);
         document.getElementById(`btab-${t}`).classList.toggle('active', t === tab);
       });
       if (tab === 'risk') loadPrivateData();
-      if (tab === 'backtest') loadBacktest();
+      if (tab === 'backtest' || tab === 'cohorts') loadBacktest();
     }
 
     function setStageFilter(filter, btn) {
@@ -707,12 +761,14 @@
     async function loadBacktest() {
       if (state.backtestData) {
         renderBacktest();
+        renderCohortsPage();
         return;
       }
       try {
         const res = await fetch('./data/backtest_5y.json');
         state.backtestData = await res.json();
         renderBacktest();
+        renderCohortsPage();
       } catch (err) {
         console.error('載入回測失敗', err);
       }
@@ -841,29 +897,29 @@
           </tr>`).join('');
     }
 
-    function setBacktestView(view, btn) {
-      state.backtestView = view;
-      document.querySelectorAll('#btModeBar .chip').forEach(c => c.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderBacktestCohort();
-    }
-
-    function renderBacktestCohort() {
+    function renderCohortsPage() {
       const bt = state.backtestData;
-      if (!bt) return;
-      const isCompound = state.backtestView === 'compound';
-      document.getElementById('btCompoundTableWrap').classList.toggle('hidden', !isCompound);
-      document.getElementById('btCohortTableWrap').classList.toggle('hidden', isCompound);
-      document.getElementById('btCohortSummary').classList.toggle('hidden', isCompound);
-      if (isCompound) return;
+      if (!bt || !bt.independent3M || !bt.independent6M) return;
 
-      const pack = state.backtestView === 'ind3m' ? bt.independent3M : bt.independent6M;
-      if (!pack) return;
-      const s = pack.summary;
-      document.getElementById('btCohortSummary').innerHTML =
-        `每期皆以 <b>$1,000,000</b> 全新起跑｜共 <b>${s.totalPeriods}</b> 期｜正報酬期數：<b>${s.positivePeriods}/${s.totalPeriods} (${s.positiveRatePct}%)</b>｜平均報酬：<b class="${s.avgReturnPct>=0?'up':'down'}">${s.avgReturnPct>=0?'+':''}${s.avgReturnPct}%</b>（中位數 ${s.medianReturnPct>=0?'+':''}${s.medianReturnPct}%）｜同期大盤平均：<b>${s.avgBenchmarkPct>=0?'+':''}${s.avgBenchmarkPct}%</b>｜最佳 <b>+${s.bestReturnPct}%</b> / 最差 <b>${s.worstReturnPct}%</b>｜平均 MDD：<b>${s.avgMddPct}%</b>`;
+      const s3 = bt.independent3M.summary;
+      const s6 = bt.independent6M.summary;
 
-      document.getElementById('btCohortBody').innerHTML = (pack.cohorts || []).map(c => `
+      document.getElementById('c3mAvg').textContent = `${s3.avgReturnPct >= 0 ? '+' : ''}${s3.avgReturnPct}%`;
+      document.getElementById('c3mBestWorst').textContent = `+${s3.bestReturnPct}% / ${s3.worstReturnPct}%`;
+      document.getElementById('c3mWin').textContent = `${s3.positivePeriods}/${s3.totalPeriods} (${s3.positiveRatePct}%)`;
+      document.getElementById('c3mMdd').textContent = `${s3.avgMddPct}%`;
+
+      document.getElementById('c6mAvg').textContent = `${s6.avgReturnPct >= 0 ? '+' : ''}${s6.avgReturnPct}%`;
+      document.getElementById('c6mBestWorst').textContent = `+${s6.bestReturnPct}% / ${s6.worstReturnPct}%`;
+      document.getElementById('c6mWin').textContent = `${s6.positivePeriods}/${s6.totalPeriods} (${s6.positiveRatePct}%)`;
+      document.getElementById('c6mMdd').textContent = `${s6.avgMddPct}%`;
+
+      document.getElementById('c6mSummaryBar').innerHTML =
+        `中位數報酬：<b>${s6.medianReturnPct >= 0 ? '+' : ''}${s6.medianReturnPct}%</b> ｜ 同期大盤平均：<b>${s6.avgBenchmarkPct >= 0 ? '+' : ''}${s6.avgBenchmarkPct}%</b> ｜ 贏過大盤期數：<b>${s6.beatBenchmarkCount}/${s6.totalPeriods}</b>`;
+      document.getElementById('c3mSummaryBar').innerHTML =
+        `中位數報酬：<b>${s3.medianReturnPct >= 0 ? '+' : ''}${s3.medianReturnPct}%</b> ｜ 同期大盤平均：<b>${s3.avgBenchmarkPct >= 0 ? '+' : ''}${s3.avgBenchmarkPct}%</b> ｜ 贏過大盤期數：<b>${s3.beatBenchmarkCount}/${s3.totalPeriods}</b>`;
+
+      const rowHtml = c => `
         <tr>
           <td><span class="badge badge-blue">${c.label}</span></td>
           <td style="font-size:12px;">${c.period}</td>
@@ -874,13 +930,15 @@
           <td class="text-right down">${c.mddPct}%</td>
           <td class="text-right" style="font-size:12px;">${c.winRatePct}% (${c.tradesCount}筆) / 停損 ${c.stopLossCount}</td>
           <td style="font-size:12px;">${(c.selectedStocks || []).join('、') || '無進場'}</td>
-        </tr>`).join('');
+        </tr>`;
+
+      document.getElementById('c6mBody').innerHTML = (bt.independent6M.cohorts || []).map(rowHtml).join('');
+      document.getElementById('c3mBody').innerHTML = (bt.independent3M.cohorts || []).map(rowHtml).join('');
     }
 
     function renderBacktest() {
       const bt = state.backtestData;
       if (!bt) return;
-      renderBacktestCohort();
       document.getElementById('btWindowLabel').textContent = `回測區間：${bt.window}`;
       document.getElementById('btTotalRet').textContent = `${bt.totalReturnPct >= 0 ? '+' : ''}${bt.totalReturnPct}%`;
       document.getElementById('btFinalEq').textContent = `$${Number(bt.finalEquity).toLocaleString()}`;
