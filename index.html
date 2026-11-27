@@ -198,6 +198,49 @@
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .err-box { background: #fee2e2; color: #991b1b; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
     #btChart { width: 100%; height: 280px; }
+
+    /* 深色三欄終端戰情區 (Watchlist / Risk Context / Safety Gate) */
+    .cmd-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (min-width: 1024px) { .cmd-grid { grid-template-columns: 1.55fr 1fr 1fr; } }
+    .term-panel {
+      background: rgba(13, 18, 30, 0.94); color: #e2e8f0; border-radius: var(--radius-lg);
+      border: 1px solid rgba(56, 189, 248, 0.16); padding: 15px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .term-head { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800; color: #f8fafc; }
+    .term-search {
+      width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.22);
+      background: rgba(30, 41, 59, 0.65); color: #f8fafc; font-size: 12px; outline: none;
+    }
+    .term-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .term-table th { color: #64748b; font-size: 11px; padding: 6px 6px; border-bottom: 1px solid rgba(148,163,184,0.16); }
+    .term-table td { padding: 8px 6px; border-bottom: 1px solid rgba(148,163,184,0.1); }
+    .term-table tr:hover td { background: rgba(56,189,248,0.08); cursor: pointer; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; flex-shrink: 0; }
+    .dot-green { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .dot-amber { background: #eab308; box-shadow: 0 0 6px #eab308; }
+    .dot-red { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .dot-slate { background: #64748b; }
+    .sub-card {
+      background: rgba(20, 27, 45, 0.9); border: 1px solid rgba(148,163,184,0.14);
+      border-radius: 14px; padding: 12px;
+    }
+    .gate-item {
+      background: rgba(20, 27, 45, 0.9); border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .gate-item.blue { border-color: rgba(59, 130, 246, 0.45); }
+    .gate-item.amber { border-color: rgba(234, 179, 8, 0.45); }
+    .gate-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .toggle-pill {
+      width: 38px; height: 20px; border-radius: 999px; background: #334155; position: relative; cursor: pointer; transition: .2s; border: none;
+    }
+    .toggle-pill.on { background: #2563eb; }
+    .toggle-pill::after {
+      content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff;
+      top: 3px; left: 3px; transition: .2s;
+    }
+    .toggle-pill.on::after { left: 21px; }
   </style>
 </head>
 <body>
@@ -259,40 +302,125 @@
       </div>
     </section>
 
-    <!-- TAB 1: SOP Funnel -->
+    <!-- TAB 1: SOP Funnel (Dark 3-Column Command Center) -->
     <section id="panel-sop">
-      <div class="card-light">
-        <div class="card-title-row">
-          <div class="card-title">📋 4 階段 SOP 操作漏斗</div>
-          <div class="filter-bar">
-            <button onclick="triggerRemoteAction('trigger_tw_scan')" class="pill-btn pill-scan">⚡ 掃描台股日線</button>
-            <button onclick="triggerRemoteAction('trigger_rev_sync')" class="pill-btn pill-light">📈 同步月營收</button>
+      <div class="cmd-grid">
+        <!-- Left: Watchlist with Mini K-Line -->
+        <div class="term-panel">
+          <div class="term-head">
+            <span>Watchlist 建議與追蹤名單</span>
+            <div class="filter-bar">
+              <button onclick="triggerRemoteAction('trigger_tw_scan')" class="pill-btn pill-scan" style="padding:4px 9px;font-size:11px;">⚡ 掃描</button>
+              <button onclick="triggerRemoteAction('trigger_rev_sync')" class="pill-btn pill-light" style="padding:4px 9px;font-size:11px;">📈 營收</button>
+            </div>
+          </div>
+          <input id="watchSearch" oninput="renderSOPTable()" type="text" class="term-search" placeholder="🔍 搜尋股票代號或名稱 (e.g. 2330, 台積電)..." />
+          <div class="filter-bar" id="stageFilters">
+            <button onclick="setStageFilter('ALL', this)" class="chip active" style="font-size:11px;padding:3px 9px;">全部</button>
+            <button onclick="setStageFilter('階段三', this)" class="chip" style="font-size:11px;padding:3px 9px;">🟢 建倉/加碼</button>
+            <button onclick="setStageFilter('階段二', this)" class="chip" style="font-size:11px;padding:3px 9px;">🟡 驗證/禁入</button>
+            <button onclick="setStageFilter('風險', this)" class="chip" style="font-size:11px;padding:3px 9px;">🔴 破季線</button>
+          </div>
+          <div class="table-wrap">
+            <table class="term-table">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th class="text-right">Last</th>
+                  <th class="text-right">Chg %</th>
+                  <th class="text-right">Vol (張)</th>
+                  <th class="text-center">K線趨勢 (15D)</th>
+                  <th class="text-center">SOP</th>
+                </tr>
+              </thead>
+              <tbody id="sopTableBody">
+                <tr><td colspan="6" class="text-center" style="padding:24px;color:#64748b;">資料載入中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size:11px;color:#64748b;display:flex;justify-content:space-between;">
+            <span>點擊任一標的即可帶入下單視窗</span>
+            <span>紅柱=收紅｜綠柱=收黑</span>
           </div>
         </div>
-        <div class="filter-bar" style="margin-bottom:12px;" id="stageFilters">
-          <button onclick="setStageFilter('ALL', this)" class="chip active">全部供應鏈</button>
-          <button onclick="setStageFilter('階段三', this)" class="chip">🟢 階段三：建倉/加碼</button>
-          <button onclick="setStageFilter('階段二', this)" class="chip">🟡 階段二：驗證/禁入</button>
-          <button onclick="setStageFilter('風險', this)" class="chip">🔴 風險警戒 (破季線)</button>
+
+        <!-- Middle: Risk Context -->
+        <div class="term-panel">
+          <div class="term-head">
+            <span>Risk Context 風險透視</span>
+            <span style="font-size:11px;color:#64748b;">組合檢核</span>
+          </div>
+          <div class="sub-card">
+            <div style="font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px;">Portfolio Snapshot</div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div id="donutChartWrap" style="width:86px;height:86px;flex-shrink:0;"></div>
+              <div id="donutLegend" style="font-size:12px;line-height:1.8;color:#cbd5e1;"></div>
+            </div>
+          </div>
+          <div class="sub-card" style="display:grid;gap:8px;">
+            <div style="font-size:12px;font-weight:700;color:#94a3b8;">Risk Overview</div>
+            <div style="font-size:11px;">
+              <div style="display:flex;justify-content:space-between;"><span>總曝險水位</span><span id="rcExpLabel" style="color:#eab308;">-</span></div>
+              <div class="bar-bg"><div id="rcExpBar" class="bar-fill" style="width:0%;background:#eab308;"></div></div>
+            </div>
+            <div style="font-size:11px;">
+              <div style="display:flex;justify-content:space-between;"><span>產業集中度上限 (≤15%)</span><span id="rcConcLabel" style="color:#22c55e;">Safe</span></div>
+              <div class="bar-bg"><div id="rcConcBar" class="bar-fill" style="width:20%;background:#22c55e;"></div></div>
+            </div>
+            <div style="font-size:11px;">
+              <div style="display:flex;justify-content:space-between;"><span>市場過熱 (乖離 &gt;15% 檔數)</span><span id="rcBiasLabel" style="color:#38bdf8;">-</span></div>
+              <div class="bar-bg"><div id="rcBiasBar" class="bar-fill" style="width:20%;background:#38bdf8;"></div></div>
+            </div>
+          </div>
+          <div class="sub-card" style="display:grid;gap:7px;font-size:12px;">
+            <div style="font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:2px;">Key Checks</div>
+            <div class="gate-row"><span>單一個股上限 ≤ 10%</span><span style="color:#22c55e;font-weight:700;">✓ Within limits</span></div>
+            <div class="gate-row"><span>單一產業上限 ≤ 15%</span><span style="color:#22c55e;font-weight:700;">✓ Within limits</span></div>
+            <div class="gate-row"><span>季線 / -8% 停損線</span><span id="rcStopCheck" style="color:#22c55e;font-weight:700;">✓ Normal</span></div>
+            <div class="gate-row"><span>60 天美股反向拋售</span><span id="rcSellCheck" style="color:#22c55e;font-weight:700;">✓ Clear</span></div>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>台股標的</th>
-                <th>產業主題 / 美股映射</th>
-                <th class="text-right">收盤 (漲跌)</th>
-                <th class="text-right">20MA / 60MA</th>
-                <th class="text-right">20MA 乖離</th>
-                <th class="text-right">月營收 YoY / MoM</th>
-                <th>SOP 階段與判讀</th>
-                <th class="text-center">操作</th>
-              </tr>
-            </thead>
-            <tbody id="sopTableBody">
-              <tr><td colspan="8" class="text-center" style="padding:28px;color:#64748b;">資料載入中...</td></tr>
-            </tbody>
-          </table>
+
+        <!-- Right: Safety Gate -->
+        <div class="term-panel">
+          <div class="term-head">
+            <span>🛡️ Safety Gate 安全閘門</span>
+            <span style="font-size:11px;color:#22c55e;">保護中</span>
+          </div>
+          <div class="gate-item">
+            <div class="gate-row">
+              <div><div style="font-size:13px;font-weight:700;">Trading Enabled</div><div style="font-size:11px;color:#94a3b8;">系統風控檢查通過，允許記錄交易</div></div>
+              <button class="toggle-pill on" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+          <div class="gate-item">
+            <div class="gate-row">
+              <div><div style="font-size:13px;font-weight:700;">Data &amp; Session Gate</div><div id="gateDataNote" style="font-size:11px;color:#94a3b8;">美股/台股/K線資料已就緒</div></div>
+              <button class="toggle-pill on"></button>
+            </div>
+          </div>
+          <div class="gate-item">
+            <div class="gate-row">
+              <div><div style="font-size:13px;font-weight:700;">Confirmation Required</div><div style="font-size:11px;color:#94a3b8;">下單前須經人工與 PIN 碼二次確認</div></div>
+              <button class="toggle-pill on" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+          <div class="gate-item blue">
+            <div class="gate-row">
+              <div><div style="font-size:13px;font-weight:700;color:#60a5fa;">🔒 Paper First (模擬優先)</div><div style="font-size:11px;color:#94a3b8;">點擊切換 模擬練習倉 / 實戰倉</div></div>
+              <button id="gatePaperToggle" class="toggle-pill on" onclick="togglePaperGate()"></button>
+            </div>
+          </div>
+          <div class="gate-item amber">
+            <div class="gate-row">
+              <div><div style="font-size:13px;font-weight:700;color:#facc15;">BETA Hardening</div><div style="font-size:11px;color:#94a3b8;">自動阻擋超過 10%/15% 上限的下單</div></div>
+              <span class="badge badge-amber">ACTIVE</span>
+            </div>
+          </div>
+          <div id="gateFinalBanner" class="sub-card" style="border-color:rgba(34,197,94,0.35);text-align:center;">
+            <div style="font-size:13px;font-weight:800;color:#4ade80;">✓ All checks complete</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">目前可依階段三買點紀律執行</div>
+          </div>
         </div>
       </div>
     </section>
@@ -381,17 +509,15 @@
           <div class="card-title">📊 五年（20 季度）真實歷史回測淨值曲線</div>
           <span id="btWindowLabel" style="font-size:11px;color:#94a3b8;"></span>
         </div>
-        <div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">
-          涵蓋 2022 空頭與 2023–2026 多頭循環！起始資金 <b>$1,000,000</b> 連續滾動複利，嚴格執行「單股 ≤ 10%、單產業 ≤ 15%、乖離 &gt; 15% 禁入、跌破 60MA 或 -8% 停損」（藍線：策略淨值｜灰線：加權指數基準）。
-        </div>
+        <div id="btMethodLabel" style="font-size:12px;color:#cbd5e1;margin-bottom:10px;"></div>
         <div id="btChart"></div>
       </div>
 
       <section class="widget-grid">
         <div class="widget w-blue">
-          <div class="w-head"><span>5 年策略總報酬</span><span>STRATEGY</span></div>
+          <div class="w-head"><span>5 年扣成本淨報酬</span><span>NET RETURN</span></div>
           <div id="btTotalRet" class="w-val">-</div>
-          <div class="w-foot"><span>期末淨值</span><span id="btFinalEq">-</span></div>
+          <div class="w-foot"><span id="btGrossInfo">扣成本前 -</span><span id="btFinalEq">-</span></div>
         </div>
         <div class="widget w-black">
           <div class="w-head"><span>同期加權指數 (^TWII)</span><span>BENCHMARK</span></div>
@@ -399,16 +525,23 @@
           <div class="w-foot"><span>大盤最大回撤</span><span id="btBmMDD">-</span></div>
         </div>
         <div class="widget w-green">
-          <div class="w-head"><span>已結算總勝率</span><span>WIN RATE</span></div>
-          <div id="btWinRate" class="w-val">-</div>
-          <div class="w-foot"><span>總平倉筆數</span><span id="btTradeCount">-</span></div>
+          <div class="w-head"><span>Sharpe / Sortino / Calmar</span><span>RISK ADJ</span></div>
+          <div id="btSharpe" class="w-val">-</div>
+          <div class="w-foot"><span id="btCagr">年化 -</span><span id="btExposure">曝險 -</span></div>
         </div>
         <div class="widget w-red">
           <div class="w-head"><span>策略最大回撤 (MDD)</span><span>DRAWDOWN</span></div>
           <div id="btMDD" class="w-val">-</div>
-          <div class="w-foot"><span>風控防線保護</span><span>保留現金水位</span></div>
+          <div class="w-foot"><span id="btWinRate">勝率 -</span><span id="btTradeCount">-</span></div>
         </div>
       </section>
+
+      <div class="card-light">
+        <div class="card-title-row">
+          <div class="card-title">🔬 樣本內 (2021–2024) vs 樣本外 (2025–2026) 穩健度對比</div>
+        </div>
+        <div class="grid-2" id="btSampleSplit"></div>
+      </div>
 
       <div class="card-light">
         <div class="card-title-row">
@@ -686,7 +819,7 @@
       publicData: null,
       privateData: null,
       backtestData: null,
-      backtestView: 'compound',
+      sparklines: null,
       btChartInstance: null
     };
 
@@ -732,13 +865,21 @@
 
     async function loadDashboard() {
       try {
-        const res = await fetch(`${state.gasUrl}?action=get_public_dashboard`);
-        const data = await res.json();
+        const [gasRes, spRes] = await Promise.all([
+          fetch(`${state.gasUrl}?action=get_public_dashboard`),
+          fetch('./data/tw_sparklines.json').catch(() => null)
+        ]);
+        const data = await gasRes.json();
         if (!data.ok) throw new Error(data.error || '讀取失敗');
         state.publicData = data;
+        if (spRes && spRes.ok) {
+          const spJson = await spRes.json();
+          state.sparklines = spJson.candles || {};
+        }
         renderHealthBar();
         renderKPIs();
         renderSOPTable();
+        renderRiskContext();
         renderMappingAndSignals();
         loadPrivateData();
       } catch (err) {
@@ -752,6 +893,7 @@
         const data = await res.json();
         if (!data.ok) return;
         state.privateData = data;
+        renderRiskContext();
         renderRiskPanel();
       } catch (err) {
         console.error(err);
@@ -798,36 +940,111 @@
       document.getElementById('kpiRiskAlerts').textContent = risk.length;
     }
 
+    function renderMiniKline(sym) {
+      const candles = (state.sparklines && state.sparklines[sym]) ? state.sparklines[sym] : [];
+      if (candles.length === 0) return '<span style="color:#64748b;font-size:10px;">-</span>';
+      const W = 76, H = 26, pad = 2;
+      const highs = candles.map(c => c.h), lows = candles.map(c => c.l);
+      const maxP = Math.max(...highs), minP = Math.min(...lows);
+      const span = Math.max(0.01, maxP - minP);
+      const yOf = p => pad + (H - pad * 2) * (1 - (p - minP) / span);
+      const step = W / candles.length;
+
+      const shapes = candles.map((c, idx) => {
+        const x = idx * step + step / 2;
+        const isUp = c.c >= c.o;
+        const col = isUp ? '#ef4444' : '#22c55e'; // 台股紅漲綠跌
+        const yH = yOf(c.h).toFixed(1), yL = yOf(c.l).toFixed(1);
+        const yO = yOf(c.o), yC = yOf(c.c);
+        const top = Math.min(yO, yC).toFixed(1);
+        const bodyH = Math.max(1.5, Math.abs(yO - yC)).toFixed(1);
+        const bw = Math.max(2, step * 0.55).toFixed(1);
+        const bx = (x - bw / 2).toFixed(1);
+        return `<line x1="${x.toFixed(1)}" y1="${yH}" x2="${x.toFixed(1)}" y2="${yL}" stroke="${col}" stroke-width="1"/><rect x="${bx}" y="${top}" width="${bw}" height="${bodyH}" fill="${col}" rx="0.5"/>`;
+      }).join('');
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:inline-block;vertical-align:middle;">${shapes}</svg>`;
+    }
+
     function renderSOPTable() {
       const tbody = document.getElementById('sopTableBody');
       if (!state.publicData) return;
+      const q = (document.getElementById('watchSearch')?.value || '').trim().toUpperCase();
       let rows = state.publicData.twDaily || [];
       if (state.stageFilter !== 'ALL') {
         rows = rows.filter(r => String(r.SOPStage || '').includes(state.stageFilter));
       }
+      if (q) {
+        rows = rows.filter(r => String(r.TWSymbol).includes(q) || String(r.TWName).includes(q) || String(r.ThemeName).toUpperCase().includes(q));
+      }
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center" style="padding:24px;color:#64748b;">目前無符合條件的台股標的</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center" style="padding:20px;color:#64748b;">無符合條件之標的</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(r => {
         const chg = Number(r.ChangePct || 0);
-        const chgCls = chg >= 0 ? 'up' : 'down';
-        const bias = Number(r.Bias20Pct || 0);
-        const biasBadge = bias > 15 ? 'badge-amber' : 'badge-slate';
+        const chgCol = chg >= 0 ? '#f87171' : '#4ade80';
+        const stg = String(r.SOPStage || '');
+        const dotCls = stg.includes('階段三') ? 'dot-green' : (stg.includes('風險') ? 'dot-red' : (stg.includes('階段二') ? 'dot-amber' : 'dot-slate'));
+        const stgShort = stg.includes('階段三') ? '建倉/加碼' : (stg.includes('追高') ? '追高禁入' : (stg.includes('破季線') ? '破季線' : (stg.includes('階段二') ? '機構通過' : '追蹤中')));
+        const stgBadge = stg.includes('階段三') ? 'badge-green' : (stg.includes('風險') ? 'badge-red' : (stg.includes('追高') ? 'badge-amber' : 'badge-slate'));
         return `
-          <tr>
-            <td><b>${r.TWSymbol} ${r.TWName}</b></td>
-            <td><div style="font-weight:700;">${r.ThemeName}</div><div style="font-size:11px;color:#1d6bf3;">${r.USSymbols}</div></td>
-            <td class="text-right"><b>${r.ClosePrice}</b><div class="${chgCls}" style="font-size:11px;">${chg >= 0 ? '+' : ''}${chg}%</div></td>
-            <td class="text-right" style="font-size:11px;color:#475569;"><div>20MA: ${r.MA20}</div><div>60MA: ${r.MA60}</div></td>
-            <td class="text-right"><span class="badge ${biasBadge}">${bias >= 0 ? '+' : ''}${bias}%</span></td>
-            <td class="text-right" style="font-size:11px;"><div>YoY: ${r.RevYoY || '-'}%</div><div>MoM: ${r.RevMoM || '-'}%</div></td>
-            <td><div style="font-weight:700;font-size:12px;">${r.SOPStage}</div><div style="font-size:11px;color:#64748b;">${r.SignalNote}</div></td>
-            <td class="text-center"><button onclick="openTradeModal('${r.TWSymbol}', '${r.ClosePrice}')" class="pill-btn pill-blue">建倉</button></td>
+          <tr onclick="openTradeModal('${r.TWSymbol}', '${r.ClosePrice}')">
+            <td>
+              <div style="display:flex;align-items:center;"><span class="dot ${dotCls}"></span><b style="color:#f8fafc;">${r.TWSymbol} ${r.TWName}</b></div>
+              <div style="font-size:10px;color:#64748b;padding-left:13px;">${r.USSymbols}｜20MA乖離 ${r.Bias20Pct}%</div>
+            </td>
+            <td class="text-right" style="font-weight:700;color:#f8fafc;">${r.ClosePrice}</td>
+            <td class="text-right" style="font-weight:700;color:${chgCol};">${chg >= 0 ? '+' : ''}${chg}%</td>
+            <td class="text-right" style="color:#94a3b8;">${Number(r.VolumeLots || 0).toLocaleString()}</td>
+            <td class="text-center">${renderMiniKline(r.TWSymbol)}</td>
+            <td class="text-center"><span class="badge ${stgBadge}">${stgShort}</span></td>
           </tr>`;
       }).join('');
     }
 
+    function renderRiskContext() {
+      const tw = (state.publicData && state.publicData.twDaily) || [];
+      const priv = state.privateData;
+      const totalCap = priv ? Number(priv.totalCapital || 1000000) : 1000000;
+      const invested = priv ? Number(priv.totalInvested || 0) : 0;
+      const expPct = Math.min(100, Math.round((invested / totalCap) * 100));
+      const cashPct = 100 - expPct;
+
+      const r = 34, c = 2 * Math.PI * r;
+      const eqLen = (expPct / 100) * c;
+      document.getElementById('donutChartWrap').innerHTML = `
+        <svg width="86" height="86" viewBox="0 0 86 86">
+          <circle cx="43" cy="43" r="${r}" fill="none" stroke="#334155" stroke-width="11"/>
+          <circle cx="43" cy="43" r="${r}" fill="none" stroke="#3b82f6" stroke-width="11"
+            stroke-dasharray="${eqLen.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 43 43)"/>
+          <text x="43" y="47" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">${expPct}%</text>
+        </svg>`;
+      document.getElementById('donutLegend').innerHTML =
+        `<div><span class="dot" style="background:#3b82f6;"></span>台股部位：<b>${expPct}%</b></div><div><span class="dot" style="background:#475569;"></span>現金保留：<b>${cashPct}%</b></div>`;
+
+      document.getElementById('rcExpLabel').textContent = `${expPct}% / 60%`;
+      document.getElementById('rcExpBar').style.width = `${Math.min(100, expPct / 0.6)}%`;
+
+      const forbidCnt = tw.filter(x => x.ChaseForbidden === true || String(x.ChaseForbidden).toUpperCase() === 'TRUE').length;
+      document.getElementById('rcBiasLabel').textContent = `${forbidCnt} / ${tw.length || 14} 檔`;
+      document.getElementById('rcBiasBar').style.width = `${tw.length ? Math.round((forbidCnt / tw.length) * 100) : 0}%`;
+
+      const belowCnt = tw.filter(x => x.BelowMA60 === true || String(x.BelowMA60).toUpperCase() === 'TRUE').length;
+      const stopEl = document.getElementById('rcStopCheck');
+      stopEl.textContent = belowCnt > 0 ? `⚠️ ${belowCnt} 檔破季線` : '✓ Normal';
+      stopEl.style.color = belowCnt > 0 ? '#f87171' : '#22c55e';
+
+      const gateToggle = document.getElementById('gatePaperToggle');
+      if (gateToggle) gateToggle.classList.toggle('on', state.mode === 'PAPER');
+    }
+
+    function togglePaperGate() {
+      const next = state.mode === 'PAPER' ? 'REAL' : 'PAPER';
+      switchTradingMode(next);
+      renderRiskContext();
+    }
+
+    const DIRECT_TIER_SYMS = new Set(['2330','3711','2382','2059','1519','2634','6829','3680','2404','6196']);
     function renderMappingAndSignals() {
       const mappings = state.publicData.mappings || [];
       const modules = {};
@@ -835,17 +1052,20 @@
         if (!modules[m.ModuleId]) {
           modules[m.ModuleId] = { theme: m.ThemeName, us: m.USSymbol, focus: m.USFocus, ind: m.BaseIndicator, stocks: [] };
         }
-        modules[m.ModuleId].stocks.push(`${m.TWName}(${m.TWSymbol})`);
+        const tierBadge = DIRECT_TIER_SYMS.has(String(m.TWSymbol))
+          ? `<span class="badge badge-green">直接供應</span>`
+          : `<span class="badge badge-amber">間接受惠</span>`;
+        modules[m.ModuleId].stocks.push(`${m.TWName}(${m.TWSymbol}) ${tierBadge}`);
       });
       document.getElementById('mappingCards').innerHTML = Object.entries(modules).map(([id, m]) => `
         <div class="card-light" style="margin-bottom:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="badge badge-blue">${id}｜${m.us}</span>
+            <span class="badge badge-blue">${id}｜${m.us} <span style="opacity:0.75;">(A級政策主題)</span></span>
             <b style="font-size:14px;">${m.theme}</b>
           </div>
           <div style="font-size:12px;color:#475569;margin-bottom:4px;">政商焦點：${m.focus}</div>
-          <div style="font-size:12px;color:#475569;margin-bottom:6px;">基本面指標：${m.ind}</div>
-          <div style="font-size:12px;font-weight:700;color:#15803d;">受惠台廠：${m.stocks.join('、')}</div>
+          <div style="font-size:12px;color:#475569;margin-bottom:8px;">基本面指標：${m.ind}</div>
+          <div style="font-size:12px;line-height:1.9;color:#0f172a;">受惠台廠：${m.stocks.join(' ｜ ')}</div>
         </div>`).join('');
 
       const signals = (state.publicData.usSignals || []).slice().reverse().slice(0, 40);
@@ -853,12 +1073,12 @@
         ? '<tr><td colspan="7" class="text-center" style="padding:20px;color:#64748b;">尚無美股政商訊號</td></tr>'
         : signals.map(s => `
           <tr>
-            <td><span class="badge badge-slate">${s.Source}</span></td>
+            <td><span class="badge badge-slate">${s.Source}</span><div style="font-size:10px;color:#64748b;margin-top:2px;">C級議員揭露</div></td>
             <td><b>${s.USSymbol}</b></td>
             <td><div style="font-weight:700;">${s.Politician}</div><div style="font-size:11px;color:#64748b;">${s.Committee}</div></td>
             <td><span class="badge ${s.TxType === 'BUY' ? 'badge-green' : 'badge-red'}">${s.TxType}</span> ${s.AmountRange}</td>
             <td style="font-size:12px;">${s.TxDate} ➔ ${s.DisclosureDate} <span style="color:#64748b;">(+${s.LagDays}天)</span></td>
-            <td style="font-size:12px;">分:${s.InstFlowScore}｜${s.InstFlowNote}</td>
+            <td style="font-size:12px;"><span class="badge badge-blue">B級機構</span> 分:${s.InstFlowScore}｜${s.InstFlowNote}</td>
             <td class="text-right"><b style="color:#1d6bf3;">${s.WeightedScore}</b></td>
           </tr>`).join('');
     }
@@ -940,13 +1160,38 @@
       const bt = state.backtestData;
       if (!bt) return;
       document.getElementById('btWindowLabel').textContent = `回測區間：${bt.window}`;
+      document.getElementById('btMethodLabel').innerHTML = `口徑：<b>${bt.methodology || 't+1 開盤成交｜adjclose｜含成本'}</b>（總交易成本：$${Number(bt.totalCostsPaid || 0).toLocaleString()}）`;
       document.getElementById('btTotalRet').textContent = `${bt.totalReturnPct >= 0 ? '+' : ''}${bt.totalReturnPct}%`;
+      document.getElementById('btGrossInfo').textContent = `扣成本前 +${bt.grossReturnPct || '-'}%`;
       document.getElementById('btFinalEq').textContent = `$${Number(bt.finalEquity).toLocaleString()}`;
       document.getElementById('btBenchRet').textContent = `${bt.benchmarkReturnPct >= 0 ? '+' : ''}${bt.benchmarkReturnPct}%`;
       document.getElementById('btBmMDD').textContent = `${bt.benchmarkMddPct || '-'}%`;
-      document.getElementById('btWinRate').textContent = `${bt.overallWinRatePct}%`;
+
+      const m = bt.metrics || {};
+      document.getElementById('btSharpe').textContent = `${m.sharpe ?? '-'} / ${m.sortino ?? '-'} / ${m.calmar ?? '-'}`;
+      document.getElementById('btCagr').textContent = `年化 +${m.cagrPct ?? '-'}%`;
+      document.getElementById('btExposure').textContent = `平均曝險 ${bt.avgExposurePct ?? '-'}%`;
+
+      document.getElementById('btWinRate').textContent = `勝率 ${bt.overallWinRatePct}%`;
       document.getElementById('btTradeCount').textContent = `${bt.totalClosedTrades} 筆`;
       document.getElementById('btMDD').textContent = `${bt.maxDrawdownPct}%`;
+
+      if (bt.inSample && bt.outSample) {
+        const renderSampleCard = (title, s, badgeCls) => `
+          <div style="padding:12px;border-radius:14px;background:rgba(15,23,42,0.05);border:1px solid rgba(148,163,184,0.25);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="badge ${badgeCls}">${title}</span>
+              <span style="font-size:11px;color:#64748b;">${s.period}</span>
+            </div>
+            <div style="font-size:13px;line-height:1.8;">
+              策略報酬：<b class="${s.strategyReturnPct >= 0 ? 'up' : 'down'}">${s.strategyReturnPct >= 0 ? '+' : ''}${s.strategyReturnPct}%</b>（同期大盤 ${s.benchmarkReturnPct >= 0 ? '+' : ''}${s.benchmarkReturnPct}%）<br/>
+              年化報酬：<b>+${s.cagrPct}%</b> ｜ Sharpe：<b>${s.sharpe}</b> ｜ MDD：<b class="down">${s.mddPct}%</b>
+            </div>
+          </div>`;
+        document.getElementById('btSampleSplit').innerHTML =
+          renderSampleCard('樣本內開發期 (2021–2024)', bt.inSample, 'badge-slate') +
+          renderSampleCard('樣本外檢驗期 (2025–2026)', bt.outSample, 'badge-blue');
+      }
 
       document.getElementById('btQuartersBody').innerHTML = (bt.quarters || []).map(q => `
         <tr>

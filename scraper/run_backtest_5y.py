@@ -1,11 +1,14 @@
 """
-5 年真實歷史回測引擎 (v2)：
-1. 連續複利滾動 (20 季)：100 萬從 5 年前連續運作至今
-2. 獨立起點：每 3 個月重開 100 萬操作 3 個月 (共 20 期)
-3. 獨立起點：每 6 個月重開 100 萬操作 6 個月 (共 10 期，貼合 3-6 個月波段週期)
+5 年真實歷史回測引擎 (v3 - 依評估報告書第一/二階段升級)：
+1. 採用 adjclose 還原除權息價格計算指標與報酬（等比例還原 open/high/low）
+2. 消除前視偏誤：t 日收盤產生訊號，t+1 日開盤價成交（vol=0 跳過）
+3. 逐筆台股交易成本模型：28折手續費 (0.04%, 最低20元) + 賣出證交稅 (0.3%) + 單邊滑價 (0.1%)
+4. 進階風險指標：CAGR、年化波動、Sharpe、Sortino、Calmar、平均曝險、樣本內(2021-2024) vs 樣本外(2025-2026)
+5. 同步產出 data/tw_sparklines.json (近 15 日 K 線 O/H/L/C) 供前端 Watchlist 繪製迷你 K 線
 """
 
 import json
+import math
 import os
 import statistics
 import urllib.request
@@ -17,21 +20,29 @@ HEADERS = {
 }
 
 UNIVERSE = [
-    {"sym": "2330", "name": "台積電", "market": "TWSE", "mod": "M1", "theme": "AI 算力與先進封裝"},
-    {"sym": "3711", "name": "日月光投控", "market": "TWSE", "mod": "M1", "theme": "AI 算力與先進封裝"},
-    {"sym": "2382", "name": "廣達", "market": "TWSE", "mod": "M1", "theme": "AI 算力與先進封裝"},
-    {"sym": "2059", "name": "川湖", "market": "TWSE", "mod": "M1", "theme": "AI 算力與先進封裝"},
-    {"sym": "1519", "name": "華城", "market": "TWSE", "mod": "M2", "theme": "美國電網與 AI 供電"},
-    {"sym": "1503", "name": "士電", "market": "TWSE", "mod": "M2", "theme": "美國電網與 AI 供電"},
-    {"sym": "1513", "name": "中興電", "market": "TWSE", "mod": "M2", "theme": "美國電網與 AI 供電"},
-    {"sym": "1514", "name": "亞力", "market": "TWSE", "mod": "M2", "theme": "美國電網與 AI 供電"},
-    {"sym": "2634", "name": "漢翔", "market": "TWSE", "mod": "M3", "theme": "國防航太與軍售"},
-    {"sym": "6829", "name": "千附精密", "market": "TPEX", "mod": "M3", "theme": "國防航太與軍售"},
-    {"sym": "8033", "name": "雷虎", "market": "TWSE", "mod": "M3", "theme": "國防航太與軍售"},
-    {"sym": "3680", "name": "家登", "market": "TPEX", "mod": "M4", "theme": "美國本土晶圓廠與設備"},
-    {"sym": "2404", "name": "漢唐", "market": "TWSE", "mod": "M4", "theme": "美國本土晶圓廠與設備"},
-    {"sym": "6196", "name": "帆宣", "market": "TWSE", "mod": "M4", "theme": "美國本土晶圓廠與設備"},
+    {"sym": "2330", "name": "台積電", "market": "TWSE", "mod": "M1", "theme": "AI 算力與先進封裝", "tier": "直接供應"},
+    {"sym": "3711", "name": "日月光投控", "market": "TWSE", "mod": "M1", "theme": "AI 算力與先進封裝", "tier": "直接供應"},
+    {"sym": "2382", "name": "廣達", "market": "TWSE", "mod": "M1", "theme": "AI 算力與先進封裝", "tier": "直接供應"},
+    {"sym": "2059", "name": "川湖", "market": "TWSE", "mod": "M1", "theme": "AI 算力與先進封裝", "tier": "直接供應"},
+    {"sym": "1519", "name": "華城", "market": "TWSE", "mod": "M2", "theme": "美國電網與 AI 供電", "tier": "直接供應"},
+    {"sym": "1503", "name": "士電", "market": "TWSE", "mod": "M2", "theme": "美國電網與 AI 供電", "tier": "間接受惠"},
+    {"sym": "1513", "name": "中興電", "market": "TWSE", "mod": "M2", "theme": "美國電網與 AI 供電", "tier": "間接受惠"},
+    {"sym": "1514", "name": "亞力", "market": "TWSE", "mod": "M2", "theme": "美國電網與 AI 供電", "tier": "間接受惠"},
+    {"sym": "2634", "name": "漢翔", "market": "TWSE", "mod": "M3", "theme": "國防航太與軍售", "tier": "直接供應"},
+    {"sym": "6829", "name": "千附精密", "market": "TPEX", "mod": "M3", "theme": "國防航太與軍售", "tier": "直接供應"},
+    {"sym": "8033", "name": "雷虎", "market": "TWSE", "mod": "M3", "theme": "國防航太與軍售", "tier": "間接受惠"},
+    {"sym": "3680", "name": "家登", "market": "TPEX", "mod": "M4", "theme": "美國本土晶圓廠與設備", "tier": "直接供應"},
+    {"sym": "2404", "name": "漢唐", "market": "TWSE", "mod": "M4", "theme": "美國本土晶圓廠與設備", "tier": "直接供應"},
+    {"sym": "6196", "name": "帆宣", "market": "TWSE", "mod": "M4", "theme": "美國本土晶圓廠與設備", "tier": "直接供應"},
 ]
+
+FEE_RATE = 0.001425 * 0.28  # 28折電子下單手續費 (~0.0399%)
+TAX_RATE = 0.003            # 賣出證交稅 0.3%
+SLIPPAGE = 0.001            # 單邊滑價 0.1%
+
+
+def calc_fee(amount: float) -> float:
+    return max(20.0, round(amount * FEE_RATE))
 
 
 def fetch_yahoo_history(yahoo_sym: str) -> List[Dict[str, Any]]:
@@ -43,26 +54,77 @@ def fetch_yahoo_history(yahoo_sym: str) -> List[Dict[str, Any]]:
     res = data["chart"]["result"][0]
     ts_list = res["timestamp"]
     quote = res["indicators"]["quote"][0]
+    adj_list = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose") or quote["close"]
+
     bars = []
     for i, ts in enumerate(ts_list):
         c = quote["close"][i]
+        o = quote["open"][i]
+        h = quote["high"][i]
+        l = quote["low"][i]
         v = quote["volume"][i]
-        if c is None or v is None:
+        adj = adj_list[i] if i < len(adj_list) and adj_list[i] is not None else c
+        if c is None or o is None or h is None or l is None or v is None or c <= 0:
             continue
+        ratio = float(adj) / float(c)
         dt = datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
-        bars.append({"date": dt, "close": float(c), "vol": float(v)})
+        bars.append({
+            "date": dt,
+            "raw_close": float(c),
+            "open": float(o) * ratio,
+            "high": float(h) * ratio,
+            "low": float(l) * ratio,
+            "close": float(adj),
+            "vol": float(v),
+        })
 
     for i in range(len(bars)):
-        bars[i]["ma20"] = (
-            sum(b["close"] for b in bars[i - 19 : i + 1]) / 20.0 if i >= 19 else None
-        )
-        bars[i]["ma60"] = (
-            sum(b["close"] for b in bars[i - 59 : i + 1]) / 60.0 if i >= 59 else None
-        )
-        bars[i]["vol_ma5"] = (
-            sum(b["vol"] for b in bars[i - 4 : i + 1]) / 5.0 if i >= 4 else None
-        )
+        bars[i]["ma20"] = sum(b["close"] for b in bars[i - 19 : i + 1]) / 20.0 if i >= 19 else None
+        bars[i]["ma60"] = sum(b["close"] for b in bars[i - 59 : i + 1]) / 60.0 if i >= 59 else None
+        bars[i]["vol_ma5"] = sum(b["vol"] for b in bars[i - 4 : i + 1]) / 5.0 if i >= 4 else None
     return bars
+
+
+def compute_risk_metrics(equity_series: List[float], trading_days: int) -> Dict[str, float]:
+    if len(equity_series) < 2:
+        return {"cagrPct": 0.0, "volPct": 0.0, "sharpe": 0.0, "sortino": 0.0, "calmar": 0.0, "mddPct": 0.0}
+    daily_rets = [
+        (equity_series[i] - equity_series[i - 1]) / equity_series[i - 1]
+        for i in range(1, len(equity_series))
+        if equity_series[i - 1] > 0
+    ]
+    years = max(0.25, trading_days / 252.0)
+    total_mult = equity_series[-1] / equity_series[0]
+    cagr = (total_mult ** (1.0 / years) - 1.0) * 100.0 if total_mult > 0 else -100.0
+
+    mean_d = statistics.mean(daily_rets)
+    std_d = statistics.stdev(daily_rets) if len(daily_rets) > 1 else 0.0
+    vol_ann = std_d * math.sqrt(252.0) * 100.0
+    rf_daily = 0.015 / 252.0
+    sharpe = ((mean_d - rf_daily) / std_d * math.sqrt(252.0)) if std_d > 0 else 0.0
+
+    downside = [min(0.0, r - rf_daily) for r in daily_rets]
+    down_dev = math.sqrt(sum(d * d for d in downside) / len(downside)) if downside else 0.0
+    sortino = ((mean_d - rf_daily) / down_dev * math.sqrt(252.0)) if down_dev > 0 else 0.0
+
+    peak = equity_series[0]
+    mdd = 0.0
+    for eq in equity_series:
+        if eq > peak:
+            peak = eq
+        dd = (eq - peak) / peak * 100.0
+        if dd < mdd:
+            mdd = dd
+
+    calmar = (cagr / abs(mdd)) if mdd < 0 else 0.0
+    return {
+        "cagrPct": round(cagr, 2),
+        "volPct": round(vol_ann, 2),
+        "sharpe": round(sharpe, 2),
+        "sortino": round(sortino, 2),
+        "calmar": round(calmar, 2),
+        "mddPct": round(mdd, 2),
+    }
 
 
 def simulate_window(
@@ -71,24 +133,62 @@ def simulate_window(
     twii_map: Dict[str, float],
     initial_capital: float = 1_000_000.0,
 ) -> Dict[str, Any]:
-    """對指定日期區間從 100 萬全新起跑並於期末結算。"""
     cash = initial_capital
     positions: Dict[str, Dict[str, Any]] = {}
+    pending_orders: List[Dict[str, Any]] = []
     selected = set()
-    stops = 0
-    wins = 0
-    losses = 0
-    peak = initial_capital
-    mdd_pct = 0.0
+    stops, wins, losses = 0, 0, 0
+    eq_series = []
     twii_start = twii_map[dates[0]]
 
     for d in dates:
+        # 1. t+1 開盤執行昨日排程下單
+        for order in pending_orders:
+            sym = order["sym"]
+            bar = price_db[sym].get(d)
+            if not bar or bar["vol"] <= 0:
+                continue
+            if order["side"] == "SELL" and sym in positions:
+                pos = positions.pop(sym)
+                exec_px = bar["open"] * (1.0 - SLIPPAGE)
+                gross = pos["shares"] * exec_px
+                cost = calc_fee(gross) + round(gross * TAX_RATE)
+                net = gross - cost
+                cash += net
+                pnl_pct = (net - pos["costBasis"]) / pos["costBasis"]
+                if pnl_pct >= 0:
+                    wins += 1
+                else:
+                    losses += 1
+            elif order["side"] == "BUY" and sym not in positions:
+                exec_px = bar["open"] * (1.0 + SLIPPAGE)
+                eq_now = cash + sum(p["shares"] * p["lastPrice"] for p in positions.values())
+                mod_exp = sum(p["shares"] * p["lastPrice"] for p in positions.values() if p["mod"] == order["mod"]) / eq_now
+                if mod_exp >= 0.145:
+                    continue
+                alloc = min(eq_now * 0.095, eq_now * (0.15 - mod_exp), cash * 0.99)
+                shares = int(alloc // exec_px)
+                if shares < 10 or alloc < 15_000:
+                    continue
+                gross = shares * exec_px
+                fee = calc_fee(gross)
+                if cash < gross + fee:
+                    continue
+                cash -= (gross + fee)
+                positions[sym] = {
+                    "sym": sym, "name": order["name"], "mod": order["mod"],
+                    "entryDate": d, "avgCost": exec_px, "lastPrice": bar["close"],
+                    "shares": shares, "costBasis": gross + fee,
+                }
+                selected.add(f"{sym} {order['name']}")
+        pending_orders = []
+
         for sym, pos in positions.items():
             bar = price_db[sym].get(d)
             if bar:
                 pos["lastPrice"] = bar["close"]
 
-        to_close = []
+        # 2. t 日收盤評估出場與進場訊號（掛單給 t+1 開盤）
         for sym, pos in positions.items():
             bar = price_db[sym].get(d)
             if not bar or bar["ma60"] is None:
@@ -96,34 +196,19 @@ def simulate_window(
             px = bar["close"]
             pnl_pct = (px - pos["avgCost"]) / pos["avgCost"]
             hold_days = (datetime.strptime(d, "%Y-%m-%d") - datetime.strptime(pos["entryDate"], "%Y-%m-%d")).days
-
-            reason = None
             if pnl_pct <= -0.08:
-                reason = "-8%停損"
                 stops += 1
+                pending_orders.append({"side": "SELL", "sym": sym})
             elif px < bar["ma60"] and hold_days >= 5:
-                reason = "破季線停損"
                 stops += 1
-            elif hold_days >= 90 and pnl_pct >= 0.15:
-                reason = "波段停利"
-            elif hold_days >= 150:
-                reason = "期滿結算"
+                pending_orders.append({"side": "SELL", "sym": sym})
+            elif (hold_days >= 90 and pnl_pct >= 0.15) or hold_days >= 150:
+                pending_orders.append({"side": "SELL", "sym": sym})
 
-            if reason:
-                to_close.append((sym, px, pnl_pct))
-
-        for sym, px, pnl_pct in to_close:
-            pos = positions.pop(sym)
-            cash += pos["shares"] * px
-            if pnl_pct >= 0:
-                wins += 1
-            else:
-                losses += 1
-
-        eq_now = cash + sum(p["shares"] * p["lastPrice"] for p in positions.values())
+        pending_sells = {o["sym"] for o in pending_orders if o["side"] == "SELL"}
         for item in UNIVERSE:
             sym = item["sym"]
-            if sym in positions:
+            if sym in positions or sym in pending_sells:
                 continue
             bar = price_db[sym].get(d)
             if not bar or bar["ma20"] is None or bar["ma60"] is None or bar["vol_ma5"] is None:
@@ -131,58 +216,26 @@ def simulate_window(
             px, ma20, ma60 = bar["close"], bar["ma20"], bar["ma60"]
             if (px - ma20) / ma20 > 0.15 or px < ma60:
                 continue
-            near_support = (px <= ma20 * 1.03) or (px <= ma60 * 1.04)
-            vol_shrink = bar["vol"] < bar["vol_ma5"] * 0.90
-            if not (near_support and vol_shrink):
-                continue
+            if ((px <= ma20 * 1.03) or (px <= ma60 * 1.04)) and (bar["vol"] < bar["vol_ma5"] * 0.90):
+                pending_orders.append({"side": "BUY", "sym": sym, "name": item["name"], "mod": item["mod"]})
 
-            mod_exp = sum(
-                p["shares"] * p["lastPrice"] for p in positions.values() if p["mod"] == item["mod"]
-            ) / eq_now
-            if mod_exp >= 0.145:
-                continue
+        eq_series.append(cash + sum(p["shares"] * p["lastPrice"] for p in positions.values()))
 
-            alloc = min(eq_now * 0.095, eq_now * (0.15 - mod_exp), cash)
-            shares = int(alloc // px)
-            if shares < 10 or alloc < 15_000:
-                continue
-            cash -= shares * px
-            positions[sym] = {
-                "sym": sym,
-                "name": item["name"],
-                "mod": item["mod"],
-                "entryDate": d,
-                "avgCost": px,
-                "lastPrice": px,
-                "shares": shares,
-            }
-            selected.add(f"{sym} {item['name']}")
-
-        day_eq = cash + sum(p["shares"] * p["lastPrice"] for p in positions.values())
-        if day_eq > peak:
-            peak = day_eq
-        dd = (day_eq - peak) / peak * 100
-        if dd < mdd_pct:
-            mdd_pct = dd
-
-    # 期末市值結算（含尚未平倉部位的浮動損益）
-    end_eq = cash + sum(p["shares"] * p["lastPrice"] for p in positions.values())
-    for sym, pos in positions.items():
+    end_eq = eq_series[-1]
+    for pos in positions.values():
         if pos["lastPrice"] >= pos["avgCost"]:
             wins += 1
         else:
             losses += 1
-
-    ret_pct = (end_eq - initial_capital) / initial_capital * 100
-    bm_ret_pct = (twii_map[dates[-1]] - twii_start) / twii_start * 100
+    metrics = compute_risk_metrics(eq_series, len(dates))
     total_trades = wins + losses
     return {
         "period": f"{dates[0]} ~ {dates[-1]}",
         "startEquity": int(initial_capital),
         "endEquity": round(end_eq),
-        "returnPct": round(ret_pct, 2),
-        "benchmarkPct": round(bm_ret_pct, 2),
-        "mddPct": round(mdd_pct, 2),
+        "returnPct": round((end_eq - initial_capital) / initial_capital * 100, 2),
+        "benchmarkPct": round((twii_map[dates[-1]] - twii_start) / twii_start * 100, 2),
+        "mddPct": metrics["mddPct"],
         "tradesCount": total_trades,
         "winRatePct": round((wins / total_trades) * 100, 1) if total_trades > 0 else 0.0,
         "stopLossCount": stops,
@@ -210,26 +263,39 @@ def summarize_cohorts(cohorts: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 
 def run_backtest() -> Dict[str, Any]:
-    print("[INFO] Fetching 6y historical bars for 14 TW stocks + ^TWII...")
+    print("[INFO] Fetching 6y adjusted historical bars for 14 TW stocks + ^TWII...")
     price_db: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    sparklines: Dict[str, List[Dict[str, Any]]] = {}
     all_dates_set = set()
 
     for item in UNIVERSE:
         suffix = ".TWO" if item["market"] == "TPEX" else ".TW"
         bars = fetch_yahoo_history(f"{item['sym']}{suffix}")
         price_db[item["sym"]] = {b["date"]: b for b in bars}
+        sparklines[item["sym"]] = [
+            {
+                "d": b["date"],
+                "o": round(b["open"], 2),
+                "h": round(b["high"], 2),
+                "l": round(b["low"], 2),
+                "c": round(b["close"], 2),
+            }
+            for b in bars[-15:]
+        ]
         for b in bars:
             all_dates_set.add(b["date"])
+
+    os.makedirs("data", exist_ok=True)
+    with open(os.path.join("data", "tw_sparklines.json"), "w", encoding="utf-8") as sf:
+        json.dump({"updatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "candles": sparklines}, sf, ensure_ascii=False)
 
     twii_bars = fetch_yahoo_history("^TWII")
     twii_map = {b["date"]: b["close"] for b in twii_bars}
 
     end_dt = datetime.strptime(max(all_dates_set), "%Y-%m-%d")
     start_dt = end_dt - timedelta(days=365 * 5 + 1)
-    start_str = start_dt.strftime("%Y-%m-%d")
-    sim_dates = sorted([d for d in all_dates_set if d >= start_str and d in twii_map])
+    sim_dates = sorted([d for d in all_dates_set if d >= start_dt.strftime("%Y-%m-%d") and d in twii_map])
 
-    # 1. 連續複利 (20 季)
     quarters = []
     q_start = start_dt
     for q_idx in range(1, 21):
@@ -241,30 +307,86 @@ def run_backtest() -> Dict[str, Any]:
 
     initial_capital = 1_000_000.0
     cash = initial_capital
+    gross_cash = initial_capital
     positions: Dict[str, Dict[str, Any]] = {}
+    gross_positions: Dict[str, Dict[str, Any]] = {}
+    pending_orders: List[Dict[str, Any]] = []
     closed_trades: List[Dict[str, Any]] = []
     equity_curve: List[Dict[str, Any]] = []
     quarter_reports: List[Dict[str, Any]] = []
+    total_costs_paid = 0.0
+    exposure_samples = []
+
     twii_base = twii_map[sim_dates[0]]
-    peak_equity = initial_capital
-    max_drawdown_pct = 0.0
-    bm_peak = initial_capital
-    bm_mdd_pct = 0.0
 
     for q in quarters:
-        q_start_equity = cash + sum(
-            p["shares"] * price_db[sym].get(q["dates"][0], {"close": p["lastPrice"]})["close"]
-            for sym, p in positions.items()
-        )
+        q_start_eq = cash + sum(p["shares"] * price_db[s].get(q["dates"][0], {"close": p["lastPrice"]})["close"] for s, p in positions.items())
         q_selected, q_stops, q_wins, q_losses = set(), 0, 0, 0
 
         for d in q["dates"]:
+            # 1. t+1 開盤執行昨日訊號
+            for order in pending_orders:
+                sym = order["sym"]
+                bar = price_db[sym].get(d)
+                if not bar or bar["vol"] <= 0:
+                    continue
+                if order["side"] == "SELL" and sym in positions:
+                    pos = positions.pop(sym)
+                    gpos = gross_positions.pop(sym)
+                    exec_px = bar["open"] * (1.0 - SLIPPAGE)
+                    gross_amt = pos["shares"] * exec_px
+                    cost = calc_fee(gross_amt) + round(gross_amt * TAX_RATE)
+                    total_costs_paid += cost
+                    net_amt = gross_amt - cost
+                    cash += net_amt
+                    gross_cash += gpos["shares"] * bar["open"]
+                    pnl_pct = (net_amt - pos["costBasis"]) / pos["costBasis"]
+                    if pnl_pct >= 0:
+                        q_wins += 1
+                    else:
+                        q_losses += 1
+                    hold_days = (datetime.strptime(d, "%Y-%m-%d") - datetime.strptime(pos["entryDate"], "%Y-%m-%d")).days
+                    closed_trades.append({
+                        "sym": sym, "name": pos["name"], "theme": pos["theme"], "quarter": q["quarter"],
+                        "entryDate": pos["entryDate"], "exitDate": d, "holdDays": hold_days,
+                        "entryPrice": round(pos["avgCost"], 2), "exitPrice": round(exec_px, 2),
+                        "shares": pos["shares"], "costPaid": round(cost + pos["entryFee"]),
+                        "pnlAmount": round(net_amt - pos["costBasis"]),
+                        "pnlPct": round(pnl_pct * 100, 2), "reason": order["reason"],
+                    })
+                elif order["side"] == "BUY" and sym not in positions:
+                    exec_px = bar["open"] * (1.0 + SLIPPAGE)
+                    eq_now = cash + sum(p["shares"] * p["lastPrice"] for p in positions.values())
+                    mod_exp = sum(p["shares"] * p["lastPrice"] for p in positions.values() if p["mod"] == order["mod"]) / eq_now
+                    if mod_exp >= 0.145:
+                        continue
+                    alloc = min(eq_now * 0.095, eq_now * (0.15 - mod_exp), cash * 0.99)
+                    shares = int(alloc // exec_px)
+                    if shares < 10 or alloc < 15_000:
+                        continue
+                    gross_amt = shares * exec_px
+                    fee = calc_fee(gross_amt)
+                    if cash < gross_amt + fee:
+                        continue
+                    total_costs_paid += fee
+                    cash -= (gross_amt + fee)
+                    gross_cash -= shares * bar["open"]
+                    positions[sym] = {
+                        "sym": sym, "name": order["name"], "mod": order["mod"], "theme": order["theme"],
+                        "entryDate": d, "avgCost": exec_px, "lastPrice": bar["close"],
+                        "shares": shares, "costBasis": gross_amt + fee, "entryFee": fee,
+                    }
+                    gross_positions[sym] = {"shares": shares, "lastPrice": bar["close"]}
+                    q_selected.add(f"{sym} {order['name']}")
+            pending_orders = []
+
             for sym, pos in positions.items():
                 bar = price_db[sym].get(d)
                 if bar:
                     pos["lastPrice"] = bar["close"]
+                    gross_positions[sym]["lastPrice"] = bar["close"]
 
-            to_close = []
+            # 2. t 日收盤產生明日開盤訊號
             for sym, pos in positions.items():
                 bar = price_db[sym].get(d)
                 if not bar or bar["ma60"] is None:
@@ -284,28 +406,12 @@ def run_backtest() -> Dict[str, Any]:
                 elif hold_days >= 150:
                     reason = "波段期滿結算 (150天)"
                 if reason:
-                    to_close.append((sym, px, pnl_pct, reason, hold_days))
+                    pending_orders.append({"side": "SELL", "sym": sym, "reason": reason})
 
-            for sym, px, pnl_pct, reason, hold_days in to_close:
-                pos = positions.pop(sym)
-                proceeds = pos["shares"] * px
-                cash += proceeds
-                if pnl_pct >= 0:
-                    q_wins += 1
-                else:
-                    q_losses += 1
-                closed_trades.append({
-                    "sym": sym, "name": pos["name"], "theme": pos["theme"], "quarter": q["quarter"],
-                    "entryDate": pos["entryDate"], "exitDate": d, "holdDays": hold_days,
-                    "entryPrice": round(pos["avgCost"], 2), "exitPrice": round(px, 2),
-                    "shares": pos["shares"], "pnlAmount": round(proceeds - pos["costBasis"]),
-                    "pnlPct": round(pnl_pct * 100, 2), "reason": reason,
-                })
-
-            total_equity_now = cash + sum(p["shares"] * p["lastPrice"] for p in positions.values())
+            pending_sells = {o["sym"] for o in pending_orders if o["side"] == "SELL"}
             for item in UNIVERSE:
                 sym = item["sym"]
-                if sym in positions:
+                if sym in positions or sym in pending_sells:
                     continue
                 bar = price_db[sym].get(d)
                 if not bar or bar["ma20"] is None or bar["ma60"] is None or bar["vol_ma5"] is None:
@@ -313,41 +419,24 @@ def run_backtest() -> Dict[str, Any]:
                 px, ma20, ma60 = bar["close"], bar["ma20"], bar["ma60"]
                 if (px - ma20) / ma20 > 0.15 or px < ma60:
                     continue
-                if not (((px <= ma20 * 1.03) or (px <= ma60 * 1.04)) and (bar["vol"] < bar["vol_ma5"] * 0.90)):
-                    continue
-                mod_exp = sum(p["shares"] * p["lastPrice"] for p in positions.values() if p["mod"] == item["mod"]) / total_equity_now
-                if mod_exp >= 0.145:
-                    continue
-                alloc = min(total_equity_now * 0.095, total_equity_now * (0.15 - mod_exp), cash)
-                shares = int(alloc // px)
-                if shares < 10 or alloc < 15_000:
-                    continue
-                cost = shares * px
-                cash -= cost
-                positions[sym] = {
-                    "sym": sym, "name": item["name"], "mod": item["mod"], "theme": item["theme"],
-                    "entryDate": d, "avgCost": px, "lastPrice": px, "shares": shares, "costBasis": cost,
-                }
-                q_selected.add(f"{sym} {item['name']}")
+                if ((px <= ma20 * 1.03) or (px <= ma60 * 1.04)) and (bar["vol"] < bar["vol_ma5"] * 0.90):
+                    pending_orders.append({"side": "BUY", "sym": sym, "name": item["name"], "mod": item["mod"], "theme": item["theme"]})
 
-            day_eq = cash + sum(p["shares"] * p["lastPrice"] for p in positions.values())
+            invested_val = sum(p["shares"] * p["lastPrice"] for p in positions.values())
+            day_eq = cash + invested_val
+            day_gross_eq = gross_cash + sum(p["shares"] * p["lastPrice"] for p in gross_positions.values())
             bm_eq = initial_capital * (twii_map[d] / twii_base)
-            if day_eq > peak_equity:
-                peak_equity = day_eq
-            max_drawdown_pct = min(max_drawdown_pct, (day_eq - peak_equity) / peak_equity * 100)
-            if bm_eq > bm_peak:
-                bm_peak = bm_eq
-            bm_mdd_pct = min(bm_mdd_pct, (bm_eq - bm_peak) / bm_peak * 100)
-            equity_curve.append({"date": d, "equity": round(day_eq), "benchmark": round(bm_eq)})
+            exposure_samples.append(invested_val / day_eq if day_eq > 0 else 0.0)
+            equity_curve.append({"date": d, "equity": round(day_eq), "grossEquity": round(day_gross_eq), "benchmark": round(bm_eq)})
 
         q_end_eq = equity_curve[-1]["equity"]
         total_q = q_wins + q_losses
         quarter_reports.append({
             "quarter": q["quarter"],
             "period": f"{q['startDate']} ~ {q['endDate']}",
-            "startEquity": round(q_start_equity),
+            "startEquity": round(q_start_eq),
             "endEquity": round(q_end_eq),
-            "quarterReturnPct": round(((q_end_eq - q_start_equity) / q_start_equity) * 100, 2),
+            "quarterReturnPct": round(((q_end_eq - q_start_eq) / q_start_eq) * 100, 2),
             "cumReturnPct": round(((q_end_eq - initial_capital) / initial_capital) * 100, 2),
             "selectedStocks": sorted(list(q_selected)),
             "closedCount": total_q,
@@ -355,14 +444,37 @@ def run_backtest() -> Dict[str, Any]:
             "stopLossCount": q_stops,
         })
 
-    # 2. 獨立起點：每 3 個月重開 100 萬操作 3 個月 (20 期)
+    # 進階風險指標 + 樣本內(2021-2024) / 樣本外(2025-2026)
+    eq_series = [p["equity"] for p in equity_curve]
+    bm_series = [p["benchmark"] for p in equity_curve]
+    strat_metrics = compute_risk_metrics(eq_series, len(sim_dates))
+    bm_metrics = compute_risk_metrics(bm_series, len(sim_dates))
+
+    split_idx = next((i for i, p in enumerate(equity_curve) if p["date"] >= "2025-01-01"), len(equity_curve) // 2)
+    is_eq = eq_series[:split_idx]
+    oos_eq = eq_series[split_idx:]
+    is_bm = bm_series[:split_idx]
+    oos_bm = bm_series[split_idx:]
+
+    in_sample = {
+        "period": f"{equity_curve[0]['date']} ~ {equity_curve[split_idx - 1]['date']}",
+        "strategyReturnPct": round((is_eq[-1] - is_eq[0]) / is_eq[0] * 100, 2),
+        "benchmarkReturnPct": round((is_bm[-1] - is_bm[0]) / is_bm[0] * 100, 2),
+        **compute_risk_metrics(is_eq, len(is_eq)),
+    }
+    out_sample = {
+        "period": f"{equity_curve[split_idx]['date']} ~ {equity_curve[-1]['date']}",
+        "strategyReturnPct": round((oos_eq[-1] - oos_eq[0]) / oos_eq[0] * 100, 2),
+        "benchmarkReturnPct": round((oos_bm[-1] - oos_bm[0]) / oos_bm[0] * 100, 2),
+        **compute_risk_metrics(oos_eq, len(oos_eq)),
+    }
+
     ind_3m = []
     for idx, q in enumerate(quarters, 1):
         res = simulate_window(q["dates"], price_db, twii_map, initial_capital)
         res["label"] = f"3M-{idx:02d}"
         ind_3m.append(res)
 
-    # 3. 獨立起點：每 6 個月重開 100 萬操作 6 個月 (10 期)
     ind_6m = []
     h_start = start_dt
     for h_idx in range(1, 11):
@@ -374,19 +486,29 @@ def run_backtest() -> Dict[str, Any]:
             ind_6m.append(res)
         h_start = h_end
 
-    final_equity = equity_curve[-1]["equity"]
+    final_eq = equity_curve[-1]["equity"]
+    final_gross_eq = equity_curve[-1]["grossEquity"]
     final_bm = equity_curve[-1]["benchmark"]
     total_wins = sum(1 for t in closed_trades if t["pnlPct"] >= 0)
 
     result = {
         "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "methodology": "t+1 開盤成交｜adjclose 還原除權息｜28折手續費+0.3%證交稅+0.1%滑價",
         "window": f"{sim_dates[0]} ~ {sim_dates[-1]}",
         "initialCapital": int(initial_capital),
-        "finalEquity": final_equity,
-        "totalReturnPct": round((final_equity - initial_capital) / initial_capital * 100, 2),
+        "finalEquity": final_eq,
+        "grossFinalEquity": final_gross_eq,
+        "totalReturnPct": round((final_eq - initial_capital) / initial_capital * 100, 2),
+        "grossReturnPct": round((final_gross_eq - initial_capital) / initial_capital * 100, 2),
+        "totalCostsPaid": round(total_costs_paid),
         "benchmarkReturnPct": round((final_bm - initial_capital) / initial_capital * 100, 2),
-        "maxDrawdownPct": round(max_drawdown_pct, 2),
-        "benchmarkMddPct": round(bm_mdd_pct, 2),
+        "maxDrawdownPct": strat_metrics["mddPct"],
+        "benchmarkMddPct": bm_metrics["mddPct"],
+        "avgExposurePct": round(statistics.mean(exposure_samples) * 100, 1),
+        "metrics": strat_metrics,
+        "benchmarkMetrics": bm_metrics,
+        "inSample": in_sample,
+        "outSample": out_sample,
         "totalClosedTrades": len(closed_trades),
         "overallWinRatePct": round((total_wins / len(closed_trades)) * 100, 1) if closed_trades else 0.0,
         "quarters": quarter_reports,
@@ -396,11 +518,10 @@ def run_backtest() -> Dict[str, Any]:
         "independent6M": {"summary": summarize_cohorts(ind_6m), "cohorts": ind_6m},
     }
 
-    os.makedirs("data", exist_ok=True)
     out_path = os.path.join("data", "backtest_5y.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
-    print(f"[DONE] 3M avg: {result['independent3M']['summary']['avgReturnPct']}% | 6M avg: {result['independent6M']['summary']['avgReturnPct']}%")
+    print(f"[DONE] Net: {result['totalReturnPct']}% (Gross: {result['grossReturnPct']}%) | Sharpe: {strat_metrics['sharpe']} | MDD: {result['maxDrawdownPct']}%")
     return result
 
 
