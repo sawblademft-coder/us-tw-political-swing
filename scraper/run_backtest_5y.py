@@ -46,11 +46,12 @@ def calc_fee(amount: float) -> float:
     return max(20.0, round(amount * FEE_RATE))
 
 
-def fetch_yahoo_history(yahoo_sym: str) -> List[Dict[str, Any]]:
+def fetch_yahoo_history(yahoo_sym: str) -> Dict[str, Any]:
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{yahoo_sym}?range=6y&interval=1d"
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=25) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+        raw_bytes = resp.read()
+        data = json.loads(raw_bytes.decode("utf-8"))
 
     res = data["chart"]["result"][0]
     ts_list = res["timestamp"]
@@ -69,6 +70,9 @@ def fetch_yahoo_history(yahoo_sym: str) -> List[Dict[str, Any]]:
             continue
         ratio = float(adj) / float(c)
         dt = datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
+        prev_raw = bars[-1]["raw_close"] if bars else float(c)
+        raw_chg_pct = (float(c) - prev_raw) / prev_raw if prev_raw > 0 else 0.0
+        is_limit_locked = (float(h) == float(l)) and (abs(raw_chg_pct) >= 0.095)
         bars.append({
             "date": dt,
             "raw_close": float(c),
@@ -77,13 +81,19 @@ def fetch_yahoo_history(yahoo_sym: str) -> List[Dict[str, Any]]:
             "low": float(l) * ratio,
             "close": float(adj),
             "vol": float(v),
+            "limit_up_locked": is_limit_locked and raw_chg_pct > 0,
+            "limit_down_locked": is_limit_locked and raw_chg_pct < 0,
         })
 
     for i in range(len(bars)):
         bars[i]["ma20"] = sum(b["close"] for b in bars[i - 19 : i + 1]) / 20.0 if i >= 19 else None
         bars[i]["ma60"] = sum(b["close"] for b in bars[i - 59 : i + 1]) / 60.0 if i >= 59 else None
         bars[i]["vol_ma5"] = sum(b["vol"] for b in bars[i - 4 : i + 1]) / 5.0 if i >= 4 else None
-    return bars
+    return {
+        "bars": bars,
+        "rawSha256": hashlib.sha256(raw_bytes).hexdigest(),
+        "rawBytes": len(raw_bytes),
+    }
 
 
 def compute_risk_metrics(equity_series: List[float], trading_days: int) -> Dict[str, float]:
@@ -143,11 +153,19 @@ def simulate_window(
     twii_start = twii_map[dates[0]]
 
     for d in dates:
-        # 1. t+1 開盤執行昨日排程下單
+        # 1. t+1 開盤執行昨日排程下單（漲跌停鎖死則順延）
+        deferred_orders = []
         for order in pending_orders:
             sym = order["sym"]
             bar = price_db[sym].get(d)
             if not bar or bar["vol"] <= 0:
+                deferred_orders.append(order)
+                continue
+            if order["side"] == "SELL" and bar.get("limit_down_locked"):
+                deferred_orders.append(order)
+                continue
+            if order["side"] == "BUY" and bar.get("limit_up_locked"):
+                deferred_orders.append(order)
                 continue
             if order["side"] == "SELL" and sym in positions:
                 pos = positions.pop(sym)
@@ -182,7 +200,7 @@ def simulate_window(
                     "shares": shares, "costBasis": gross + fee,
                 }
                 selected.add(f"{sym} {order['name']}")
-        pending_orders = []
+        pending_orders = deferred_orders
 
         for sym, pos in positions.items():
             bar = price_db[sym].get(d)
@@ -264,7 +282,7 @@ def summarize_cohorts(cohorts: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 
 def run_backtest() -> Dict[str, Any]:
-    print("[INFO] Fetching 6y adjusted historical bars for 14 TW stocks + ^TWII...")
+    print("[INFO] Fetching 6y adjusted historical bars for 14 TW stocks + 0050.TW + ^TWII...")
     price_db: Dict[str, Dict[str, Dict[str, Any]]] = {}
     sparklines: Dict[str, List[Dict[str, Any]]] = {}
     source_records: List[Dict[str, Any]] = []
@@ -274,7 +292,8 @@ def run_backtest() -> Dict[str, Any]:
         suffix = ".TWO" if item["market"] == "TPEX" else ".TW"
         y_sym = f"{item['sym']}{suffix}"
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{y_sym}?range=6y&interval=1d"
-        bars = fetch_yahoo_history(y_sym)
+        fetched = fetch_yahoo_history(y_sym)
+        bars = fetched["bars"]
         price_db[item["sym"]] = {b["date"]: b for b in bars}
         source_records.append({
             "twSymbol": item["sym"],
@@ -283,6 +302,8 @@ def run_backtest() -> Dict[str, Any]:
             "yahooSymbol": y_sym,
             "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
             "apiUrl": url,
+            "rawSha256": fetched["rawSha256"],
+            "rawBytes": fetched["rawBytes"],
             "barsCount": len(bars),
             "firstDate": bars[0]["date"] if bars else None,
             "lastDate": bars[-1]["date"] if bars else None,
@@ -311,12 +332,14 @@ def run_backtest() -> Dict[str, Any]:
     with open(os.path.join("data", "tw_sparklines.json"), "w", encoding="utf-8") as sf:
         json.dump({"updatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "candles": sparklines}, sf, ensure_ascii=False)
 
-    twii_bars = fetch_yahoo_history("^TWII")
-    twii_map = {b["date"]: b["close"] for b in twii_bars}
+    bm0050_fetched = fetch_yahoo_history("0050.TW")
+    bm0050_map = {b["date"]: b["close"] for b in bm0050_fetched["bars"]}
+    twii_fetched = fetch_yahoo_history("^TWII")
+    twii_map = {b["date"]: b["close"] for b in twii_fetched["bars"]}
 
     end_dt = datetime.strptime(max(all_dates_set), "%Y-%m-%d")
     start_dt = end_dt - timedelta(days=365 * 5 + 1)
-    sim_dates = sorted([d for d in all_dates_set if d >= start_dt.strftime("%Y-%m-%d") and d in twii_map])
+    sim_dates = sorted([d for d in all_dates_set if d >= start_dt.strftime("%Y-%m-%d") and d in bm0050_map and d in twii_map])
 
     quarters = []
     q_start = start_dt
@@ -339,6 +362,7 @@ def run_backtest() -> Dict[str, Any]:
     total_costs_paid = 0.0
     exposure_samples = []
 
+    bm_base = bm0050_map[sim_dates[0]]
     twii_base = twii_map[sim_dates[0]]
 
     for q in quarters:
@@ -346,11 +370,19 @@ def run_backtest() -> Dict[str, Any]:
         q_selected, q_stops, q_wins, q_losses = set(), 0, 0, 0
 
         for d in q["dates"]:
-            # 1. t+1 開盤執行昨日訊號
+            # 1. t+1 開盤執行昨日訊號（遇無量或漲跌停鎖死則順延）
+            deferred = []
             for order in pending_orders:
                 sym = order["sym"]
                 bar = price_db[sym].get(d)
                 if not bar or bar["vol"] <= 0:
+                    deferred.append(order)
+                    continue
+                if order["side"] == "SELL" and bar.get("limit_down_locked"):
+                    deferred.append(order)
+                    continue
+                if order["side"] == "BUY" and bar.get("limit_up_locked"):
+                    deferred.append(order)
                     continue
                 if order["side"] == "SELL" and sym in positions:
                     pos = positions.pop(sym)
@@ -400,7 +432,7 @@ def run_backtest() -> Dict[str, Any]:
                     }
                     gross_positions[sym] = {"shares": shares, "lastPrice": bar["close"]}
                     q_selected.add(f"{sym} {order['name']}")
-            pending_orders = []
+            pending_orders = deferred
 
             for sym, pos in positions.items():
                 bar = price_db[sym].get(d)
@@ -447,7 +479,7 @@ def run_backtest() -> Dict[str, Any]:
             invested_val = sum(p["shares"] * p["lastPrice"] for p in positions.values())
             day_eq = cash + invested_val
             day_gross_eq = gross_cash + sum(p["shares"] * p["lastPrice"] for p in gross_positions.values())
-            bm_eq = initial_capital * (twii_map[d] / twii_base)
+            bm_eq = initial_capital * (bm0050_map[d] / bm_base)
             exposure_samples.append(invested_val / day_eq if day_eq > 0 else 0.0)
             equity_curve.append({"date": d, "equity": round(day_eq), "grossEquity": round(day_gross_eq), "benchmark": round(bm_eq)})
 
@@ -493,7 +525,7 @@ def run_backtest() -> Dict[str, Any]:
 
     ind_3m = []
     for idx, q in enumerate(quarters, 1):
-        res = simulate_window(q["dates"], price_db, twii_map, initial_capital)
+        res = simulate_window(q["dates"], price_db, bm0050_map, initial_capital)
         res["label"] = f"3M-{idx:02d}"
         ind_3m.append(res)
 
@@ -503,7 +535,7 @@ def run_backtest() -> Dict[str, Any]:
         h_end = h_start + timedelta(days=182) if h_idx < 10 else end_dt + timedelta(days=1)
         h_dates = [d for d in sim_dates if h_start.strftime("%Y-%m-%d") <= d < h_end.strftime("%Y-%m-%d")]
         if h_dates:
-            res = simulate_window(h_dates, price_db, twii_map, initial_capital)
+            res = simulate_window(h_dates, price_db, bm0050_map, initial_capital)
             res["label"] = f"6M-{h_idx:02d}"
             ind_6m.append(res)
         h_start = h_end
@@ -511,13 +543,14 @@ def run_backtest() -> Dict[str, Any]:
     final_eq = equity_curve[-1]["equity"]
     final_gross_eq = equity_curve[-1]["grossEquity"]
     final_bm = equity_curve[-1]["benchmark"]
+    twii_ret_pct = round((twii_map[sim_dates[-1]] - twii_base) / twii_base * 100, 2)
     total_wins = sum(1 for t in closed_trades if t["pnlPct"] >= 0)
 
     result = {
         "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "dataSource": "Yahoo Finance Chart API v8 (非 TWSE 官方逐筆歷史檔)",
-        "benchmarkNote": "^TWII 為台灣加權股價指數（不含息價格指數），策略採 adjclose 還原除權息",
-        "methodology": "t+1 開盤成交｜adjclose 還原除權息｜28折手續費+0.3%證交稅+0.1%滑價",
+        "dataSource": "Yahoo Finance Chart API v8 (第三方行情，非 TWSE 官方逐筆歷史檔)",
+        "benchmarkNote": "基準採 0050.TW (adjclose 含息總報酬) 與策略同口徑；另附 ^TWII 價格指數僅供參考",
+        "methodology": "t+1 開盤成交｜adjclose 還原除權息｜28折手續費+0.3%證交稅+0.1%滑價｜漲跌停順延",
         "window": f"{sim_dates[0]} ~ {sim_dates[-1]}",
         "initialCapital": int(initial_capital),
         "finalEquity": final_eq,
@@ -526,6 +559,7 @@ def run_backtest() -> Dict[str, Any]:
         "grossReturnPct": round((final_gross_eq - initial_capital) / initial_capital * 100, 2),
         "totalCostsPaid": round(total_costs_paid),
         "benchmarkReturnPct": round((final_bm - initial_capital) / initial_capital * 100, 2),
+        "priceIndexReturnPct": twii_ret_pct,
         "maxDrawdownPct": strat_metrics["mddPct"],
         "benchmarkMddPct": bm_metrics["mddPct"],
         "avgExposurePct": round(statistics.mean(exposure_samples) * 100, 1),
@@ -563,9 +597,11 @@ def run_backtest() -> Dict[str, Any]:
         "tradingDaysInWindow": len(sim_dates),
         "primaryDataSource": "Yahoo Finance Chart API v8 (Non-TWSE)",
         "benchmarkSource": {
-            "symbol": "^TWII",
-            "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/^TWII?range=6y&interval=1d",
-            "note": "Price Return Index (excludes cash dividends)",
+            "primarySymbol": "0050.TW",
+            "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/0050.TW?range=6y&interval=1d",
+            "rawSha256": bm0050_fetched["rawSha256"],
+            "note": "Total Return ETF proxy (adjclose dividend-adjusted, fair comparison with strategy)",
+            "secondaryPriceIndex": "^TWII",
         },
         "adjustmentMethod": "Per-bar adjclose/close ratio applied to open/high/low/close",
         "symbols": source_records,

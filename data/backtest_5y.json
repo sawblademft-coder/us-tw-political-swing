@@ -1,39 +1,40 @@
 {
-  "generatedAt": "2026-11-30 10:58:11",
-  "dataSource": "Yahoo Finance Chart API v8 (非 TWSE 官方逐筆歷史檔)",
-  "benchmarkNote": "^TWII 為台灣加權股價指數（不含息價格指數），策略採 adjclose 還原除權息",
-  "methodology": "t+1 開盤成交｜adjclose 還原除權息｜28折手續費+0.3%證交稅+0.1%滑價",
+  "generatedAt": "2026-11-30 11:03:08",
+  "dataSource": "Yahoo Finance Chart API v8 (第三方行情，非 TWSE 官方逐筆歷史檔)",
+  "benchmarkNote": "基準採 0050.TW (adjclose 含息總報酬) 與策略同口徑；另附 ^TWII 價格指數僅供參考",
+  "methodology": "t+1 開盤成交｜adjclose 還原除權息｜28折手續費+0.3%證交稅+0.1%滑價｜漲跌停順延",
   "window": "2021-11-30 ~ 2026-11-30",
   "initialCapital": 1000000,
-  "finalEquity": 2233652,
-  "grossFinalEquity": 2457856,
-  "totalReturnPct": 123.37,
-  "grossReturnPct": 145.79,
-  "totalCostsPaid": 147696,
-  "benchmarkReturnPct": 131.2,
-  "maxDrawdownPct": -25.83,
-  "benchmarkMddPct": -31.63,
+  "finalEquity": 2221222,
+  "grossFinalEquity": 2444856,
+  "totalReturnPct": 122.12,
+  "grossReturnPct": 144.49,
+  "totalCostsPaid": 147318,
+  "benchmarkReturnPct": 218.03,
+  "priceIndexReturnPct": 131.1,
+  "maxDrawdownPct": -26.21,
+  "benchmarkMddPct": -33.83,
   "avgExposurePct": 41.4,
   "metrics": {
-    "cagrPct": 18.2,
-    "volPct": 13.98,
-    "sharpe": 1.16,
-    "sortino": 1.75,
-    "calmar": 0.7,
-    "mddPct": -25.83
+    "cagrPct": 18.07,
+    "volPct": 13.99,
+    "sharpe": 1.15,
+    "sortino": 1.74,
+    "calmar": 0.69,
+    "mddPct": -26.21
   },
   "benchmarkMetrics": {
-    "cagrPct": 19.05,
-    "volPct": 23.0,
-    "sharpe": 0.81,
-    "sortino": 1.15,
-    "calmar": 0.6,
-    "mddPct": -31.63
+    "cagrPct": 27.22,
+    "volPct": 24.96,
+    "sharpe": 1.03,
+    "sortino": 1.54,
+    "calmar": 0.8,
+    "mddPct": -33.83
   },
   "inSample": {
     "period": "2021-11-30 ~ 2024-12-31",
     "strategyReturnPct": 73.64,
-    "benchmarkReturnPct": 32.17,
+    "benchmarkReturnPct": 57.44,
     "cagrPct": 20.37,
     "volPct": 12.37,
     "sharpe": 1.44,
@@ -43,14 +44,14 @@
   },
   "outSample": {
     "period": "2025-01-02 ~ 2026-11-30",
-    "strategyReturnPct": 29.62,
-    "benchmarkReturnPct": 76.48,
-    "cagrPct": 15.24,
-    "volPct": 16.27,
-    "sharpe": 0.86,
-    "sortino": 1.26,
-    "calmar": 1.06,
-    "mddPct": -14.39
+    "strategyReturnPct": 28.9,
+    "benchmarkReturnPct": 103.77,
+    "cagrPct": 14.88,
+    "volPct": 16.29,
+    "sharpe": 0.84,
+    "sortino": 1.23,
+    "calmar": 1.04,
+    "mddPct": -14.38
   },
   "totalClosedTrades": 312,
   "overallWinRatePct": 28.5,
@@ -293,7 +294,7 @@
       "quarter": "Q11",
       "period": "2024-05-28 ~ 2024-08-26",
       "startEquity": 1901428,
-      "endEquity": 1816893,
+      "endEquity": 1816892,
       "quarterReturnPct": -4.45,
       "cumReturnPct": 81.69,
       "selectedStocks": [
@@ -316,7 +317,7 @@
       "quarter": "Q12",
       "period": "2024-08-27 ~ 2024-11-25",
       "startEquity": 1833094,
-      "endEquity": 1731105,
+      "endEquity": 1731104,
       "quarterReturnPct": -5.56,
       "cumReturnPct": 73.11,
       "selectedStocks": [
@@ -338,7 +339,7 @@
     {
       "quarter": "Q13",
       "period": "2024-11-26 ~ 2025-02-24",
-      "startEquity": 1727313,
+      "startEquity": 1727312,
       "endEquity": 1703466,
       "quarterReturnPct": -1.38,
       "cumReturnPct": 70.35,
@@ -360,9 +361,9 @@
       "quarter": "Q14",
       "period": "2025-02-25 ~ 2025-05-26",
       "startEquity": 1699357,
-      "endEquity": 1658068,
-      "quarterReturnPct": -2.43,
-      "cumReturnPct": 65.81,
+      "endEquity": 1649257,
+      "quarterReturnPct": -2.95,
+      "cumReturnPct": 64.93,
       "selectedStocks": [
         "1503 士電",
         "1513 中興電",
@@ -378,15 +379,15 @@
       ],
       "closedCount": 21,
       "winRatePct": 19.0,
-      "stopLossCount": 20
+      "stopLossCount": 21
     },
     {
       "quarter": "Q15",
       "period": "2025-05-27 ~ 2025-08-25",
-      "startEquity": 1648398,
-      "endEquity": 2032064,
-      "quarterReturnPct": 23.28,
-      "cumReturnPct": 103.21,
+      "startEquity": 1639663,
+      "endEquity": 2021126,
+      "quarterReturnPct": 23.26,
+      "cumReturnPct": 102.11,
       "selectedStocks": [
         "1503 士電",
         "1513 中興電",
@@ -406,10 +407,10 @@
     {
       "quarter": "Q16",
       "period": "2025-08-26 ~ 2025-11-24",
-      "startEquity": 2073678,
-      "endEquity": 1989693,
+      "startEquity": 2062504,
+      "endEquity": 1978999,
       "quarterReturnPct": -4.05,
-      "cumReturnPct": 98.97,
+      "cumReturnPct": 97.9,
       "selectedStocks": [
         "1503 士電",
         "1514 亞力",
@@ -428,10 +429,10 @@
     {
       "quarter": "Q17",
       "period": "2025-11-25 ~ 2026-02-23",
-      "startEquity": 1993291,
-      "endEquity": 2163388,
-      "quarterReturnPct": 8.53,
-      "cumReturnPct": 116.34,
+      "startEquity": 1982552,
+      "endEquity": 2151765,
+      "quarterReturnPct": 8.54,
+      "cumReturnPct": 115.18,
       "selectedStocks": [
         "1513 中興電",
         "1514 亞力",
@@ -451,10 +452,10 @@
     {
       "quarter": "Q18",
       "period": "2026-02-24 ~ 2026-05-25",
-      "startEquity": 2199428,
-      "endEquity": 2480655,
-      "quarterReturnPct": 12.79,
-      "cumReturnPct": 148.07,
+      "startEquity": 2187690,
+      "endEquity": 2466656,
+      "quarterReturnPct": 12.75,
+      "cumReturnPct": 146.67,
       "selectedStocks": [
         "1503 士電",
         "1513 中興電",
@@ -478,10 +479,10 @@
     {
       "quarter": "Q19",
       "period": "2026-05-26 ~ 2026-08-24",
-      "startEquity": 2473828,
-      "endEquity": 2490472,
-      "quarterReturnPct": 0.67,
-      "cumReturnPct": 149.05,
+      "startEquity": 2459892,
+      "endEquity": 2477065,
+      "quarterReturnPct": 0.7,
+      "cumReturnPct": 147.71,
       "selectedStocks": [
         "1503 士電",
         "1513 中興電",
@@ -502,10 +503,10 @@
     {
       "quarter": "Q20",
       "period": "2026-08-25 ~ 2026-11-30",
-      "startEquity": 2478526,
-      "endEquity": 2233652,
-      "quarterReturnPct": -9.88,
-      "cumReturnPct": 123.37,
+      "startEquity": 2465168,
+      "endEquity": 2221222,
+      "quarterReturnPct": -9.9,
+      "cumReturnPct": 122.12,
       "selectedStocks": [
         "1513 中興電",
         "1514 亞力",
@@ -610,14 +611,14 @@
       "theme": "國防航太與軍售",
       "quarter": "Q14",
       "entryDate": "2025-03-28",
-      "exitDate": "2025-04-07",
-      "holdDays": 10,
+      "exitDate": "2025-04-08",
+      "holdDays": 11,
       "entryPrice": 67.47,
-      "exitPrice": 58.94,
+      "exitPrice": 53.05,
       "shares": 1425,
-      "costPaid": 324,
-      "pnlAmount": -12474,
-      "pnlPct": -12.97,
+      "costPaid": 295,
+      "pnlAmount": -20844,
+      "pnlPct": -21.67,
       "reason": "收盤跌破 60 日季線停損"
     },
     {
@@ -662,9 +663,9 @@
       "holdDays": 2,
       "entryPrice": 114.34,
       "exitPrice": 111.29,
-      "shares": 874,
-      "costPaid": 371,
-      "pnlAmount": -3033,
+      "shares": 863,
+      "costPaid": 365,
+      "pnlAmount": -2994,
       "pnlPct": -3.03,
       "reason": "觸發 -8% 硬停損"
     },
@@ -678,9 +679,9 @@
       "holdDays": 6,
       "entryPrice": 398.59,
       "exitPrice": 419.67,
-      "shares": 379,
-      "costPaid": 600,
-      "pnlAmount": 7386,
+      "shares": 377,
+      "costPaid": 598,
+      "pnlAmount": 7346,
       "pnlPct": 4.89,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -694,9 +695,9 @@
       "holdDays": 11,
       "entryPrice": 43.97,
       "exitPrice": 43.84,
-      "shares": 3435,
-      "costPaid": 572,
-      "pnlAmount": -1038,
+      "shares": 3417,
+      "costPaid": 569,
+      "pnlAmount": -1032,
       "pnlPct": -0.69,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -710,9 +711,9 @@
       "holdDays": 11,
       "entryPrice": 427.03,
       "exitPrice": 415.01,
-      "shares": 207,
-      "costPaid": 327,
-      "pnlAmount": -2815,
+      "shares": 206,
+      "costPaid": 325,
+      "pnlAmount": -2801,
       "pnlPct": -3.18,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -726,9 +727,9 @@
       "holdDays": 7,
       "entryPrice": 44.98,
       "exitPrice": 44.84,
-      "shares": 3382,
-      "costPaid": 577,
-      "pnlAmount": -1042,
+      "shares": 3365,
+      "costPaid": 573,
+      "pnlAmount": -1036,
       "pnlPct": -0.68,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -742,10 +743,10 @@
       "holdDays": 8,
       "entryPrice": 45.89,
       "exitPrice": 45.03,
-      "shares": 1918,
-      "costPaid": 328,
-      "pnlAmount": -1968,
-      "pnlPct": -2.23,
+      "shares": 1907,
+      "costPaid": 327,
+      "pnlAmount": -1957,
+      "pnlPct": -2.24,
       "reason": "收盤跌破 60 日季線停損"
     },
     {
@@ -758,9 +759,9 @@
       "holdDays": 24,
       "entryPrice": 126.57,
       "exitPrice": 124.91,
-      "shares": 1196,
-      "costPaid": 568,
-      "pnlAmount": -2555,
+      "shares": 1190,
+      "costPaid": 565,
+      "pnlAmount": -2542,
       "pnlPct": -1.69,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -774,9 +775,9 @@
       "holdDays": 8,
       "entryPrice": 45.22,
       "exitPrice": 42.41,
-      "shares": 1914,
-      "costPaid": 311,
-      "pnlAmount": -5688,
+      "shares": 1903,
+      "costPaid": 308,
+      "pnlAmount": -5654,
       "pnlPct": -6.57,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -790,9 +791,9 @@
       "holdDays": 8,
       "entryPrice": 63.36,
       "exitPrice": 60.94,
-      "shares": 2522,
-      "costPaid": 586,
-      "pnlAmount": -6700,
+      "shares": 2509,
+      "costPaid": 583,
+      "pnlAmount": -6666,
       "pnlPct": -4.19,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -806,9 +807,9 @@
       "holdDays": 56,
       "entryPrice": 99.19,
       "exitPrice": 94.83,
-      "shares": 929,
-      "costPaid": 336,
-      "pnlAmount": -4388,
+      "shares": 924,
+      "costPaid": 335,
+      "pnlAmount": -4365,
       "pnlPct": -4.76,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -822,9 +823,9 @@
       "holdDays": 91,
       "entryPrice": 147.95,
       "exitPrice": 213.21,
-      "shares": 1028,
-      "costPaid": 806,
-      "pnlAmount": 66286,
+      "shares": 1023,
+      "costPaid": 801,
+      "pnlAmount": 65965,
       "pnlPct": 43.57,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -838,9 +839,9 @@
       "holdDays": 76,
       "entryPrice": 234.57,
       "exitPrice": 252.94,
-      "shares": 352,
-      "costPaid": 336,
-      "pnlAmount": 6128,
+      "shares": 354,
+      "costPaid": 338,
+      "pnlAmount": 6163,
       "pnlPct": 7.42,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -854,9 +855,9 @@
       "holdDays": 75,
       "entryPrice": 161.09,
       "exitPrice": 167.42,
-      "shares": 951,
-      "costPaid": 603,
-      "pnlAmount": 5423,
+      "shares": 946,
+      "costPaid": 599,
+      "pnlAmount": 5396,
       "pnlPct": 3.54,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -870,9 +871,9 @@
       "holdDays": 91,
       "entryPrice": 1765.94,
       "exitPrice": 2500.85,
-      "shares": 86,
-      "costPaid": 792,
-      "pnlAmount": 62410,
+      "shares": 85,
+      "costPaid": 783,
+      "pnlAmount": 61684,
       "pnlPct": 41.08,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -886,9 +887,9 @@
       "holdDays": 91,
       "entryPrice": 427.5,
       "exitPrice": 953.38,
-      "shares": 182,
-      "costPaid": 621,
-      "pnlAmount": 95090,
+      "shares": 181,
+      "costPaid": 618,
+      "pnlAmount": 94567,
       "pnlPct": 122.17,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -902,9 +903,9 @@
       "holdDays": 20,
       "entryPrice": 177.39,
       "exitPrice": 174.59,
-      "shares": 955,
-      "costPaid": 635,
-      "pnlAmount": -3302,
+      "shares": 950,
+      "costPaid": 631,
+      "pnlAmount": -3284,
       "pnlPct": -1.95,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -918,9 +919,9 @@
       "holdDays": 18,
       "entryPrice": 258.24,
       "exitPrice": 260.6,
-      "shares": 209,
-      "costPaid": 207,
-      "pnlAmount": 286,
+      "shares": 213,
+      "costPaid": 211,
+      "pnlAmount": 291,
       "pnlPct": 0.53,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -950,9 +951,9 @@
       "holdDays": 23,
       "entryPrice": 152.76,
       "exitPrice": 142.55,
-      "shares": 334,
-      "costPaid": 183,
-      "pnlAmount": -3591,
+      "shares": 324,
+      "costPaid": 179,
+      "pnlAmount": -3485,
       "pnlPct": -7.04,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -966,9 +967,9 @@
       "holdDays": 71,
       "entryPrice": 149.86,
       "exitPrice": 154.25,
-      "shares": 626,
-      "costPaid": 366,
-      "pnlAmount": 2384,
+      "shares": 623,
+      "costPaid": 363,
+      "pnlAmount": 2374,
       "pnlPct": 2.54,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -982,9 +983,9 @@
       "holdDays": 31,
       "entryPrice": 551.94,
       "exitPrice": 526.73,
-      "shares": 338,
-      "costPaid": 679,
-      "pnlAmount": -9199,
+      "shares": 336,
+      "costPaid": 676,
+      "pnlAmount": -9146,
       "pnlPct": -4.93,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -998,9 +999,9 @@
       "holdDays": 20,
       "entryPrice": 1018.33,
       "exitPrice": 939.83,
-      "shares": 140,
-      "costPaid": 504,
-      "pnlAmount": -11494,
+      "shares": 139,
+      "costPaid": 500,
+      "pnlAmount": -11411,
       "pnlPct": -8.06,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1014,9 +1015,9 @@
       "holdDays": 34,
       "entryPrice": 177.88,
       "exitPrice": 175.08,
-      "shares": 159,
-      "costPaid": 124,
-      "pnlAmount": -568,
+      "shares": 158,
+      "costPaid": 123,
+      "pnlAmount": -564,
       "pnlPct": -2.01,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1030,9 +1031,9 @@
       "holdDays": 8,
       "entryPrice": 99.47,
       "exitPrice": 98.31,
-      "shares": 1984,
-      "costPaid": 742,
-      "pnlAmount": -3039,
+      "shares": 1973,
+      "costPaid": 737,
+      "pnlAmount": -3022,
       "pnlPct": -1.54,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1046,9 +1047,9 @@
       "holdDays": 91,
       "entryPrice": 63.46,
       "exitPrice": 137.86,
-      "shares": 2543,
-      "costPaid": 1256,
-      "pnlAmount": 187940,
+      "shares": 2529,
+      "costPaid": 1249,
+      "pnlAmount": 186905,
       "pnlPct": 116.41,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -1062,9 +1063,9 @@
       "holdDays": 6,
       "entryPrice": 335.1,
       "exitPrice": 311.82,
-      "shares": 431,
-      "costPaid": 515,
-      "pnlAmount": -10551,
+      "shares": 428,
+      "costPaid": 510,
+      "pnlAmount": -10476,
       "pnlPct": -7.3,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1078,9 +1079,9 @@
       "holdDays": 74,
       "entryPrice": 208.2,
       "exitPrice": 235.91,
-      "shares": 672,
-      "costPaid": 595,
-      "pnlAmount": 18030,
+      "shares": 669,
+      "costPaid": 592,
+      "pnlAmount": 17950,
       "pnlPct": 12.88,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1094,9 +1095,9 @@
       "holdDays": 6,
       "entryPrice": 134.13,
       "exitPrice": 128.87,
-      "shares": 914,
-      "costPaid": 449,
-      "pnlAmount": -5259,
+      "shares": 909,
+      "costPaid": 447,
+      "pnlAmount": -5231,
       "pnlPct": -4.29,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1110,9 +1111,9 @@
       "holdDays": 91,
       "entryPrice": 1127.75,
       "exitPrice": 1460.61,
-      "shares": 152,
-      "costPaid": 823,
-      "pnlAmount": 49772,
+      "shares": 151,
+      "costPaid": 818,
+      "pnlAmount": 49444,
       "pnlPct": 29.02,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -1126,9 +1127,9 @@
       "holdDays": 19,
       "entryPrice": 57.28,
       "exitPrice": 55.0,
-      "shares": 3407,
-      "costPaid": 715,
-      "pnlAmount": -8493,
+      "shares": 3389,
+      "costPaid": 710,
+      "pnlAmount": -8447,
       "pnlPct": -4.35,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1142,9 +1143,9 @@
       "holdDays": 8,
       "entryPrice": 98.99,
       "exitPrice": 94.67,
-      "shares": 1964,
-      "costPaid": 710,
-      "pnlAmount": -9199,
+      "shares": 1953,
+      "costPaid": 706,
+      "pnlAmount": -9147,
       "pnlPct": -4.73,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1158,9 +1159,9 @@
       "holdDays": 6,
       "entryPrice": 186.67,
       "exitPrice": 174.11,
-      "shares": 1043,
-      "costPaid": 695,
-      "pnlAmount": -13801,
+      "shares": 1037,
+      "costPaid": 691,
+      "pnlAmount": -13721,
       "pnlPct": -7.09,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1174,9 +1175,9 @@
       "holdDays": 14,
       "entryPrice": 288.0,
       "exitPrice": 269.22,
-      "shares": 363,
-      "costPaid": 374,
-      "pnlAmount": -7191,
+      "shares": 360,
+      "costPaid": 371,
+      "pnlAmount": -7132,
       "pnlPct": -6.88,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1190,9 +1191,9 @@
       "holdDays": 8,
       "entryPrice": 102.36,
       "exitPrice": 93.04,
-      "shares": 1179,
-      "costPaid": 421,
-      "pnlAmount": -11405,
+      "shares": 1174,
+      "costPaid": 420,
+      "pnlAmount": -11358,
       "pnlPct": -9.45,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1222,9 +1223,9 @@
       "holdDays": 35,
       "entryPrice": 328.35,
       "exitPrice": 317.11,
-      "shares": 590,
-      "costPaid": 713,
-      "pnlAmount": -7346,
+      "shares": 587,
+      "costPaid": 709,
+      "pnlAmount": -7308,
       "pnlPct": -3.79,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1238,9 +1239,9 @@
       "holdDays": 91,
       "entryPrice": 148.29,
       "exitPrice": 221.25,
-      "shares": 134,
-      "costPaid": 129,
-      "pnlAmount": 9648,
+      "shares": 131,
+      "costPaid": 127,
+      "pnlAmount": 9431,
       "pnlPct": 48.5,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -1254,9 +1255,9 @@
       "holdDays": 8,
       "entryPrice": 142.14,
       "exitPrice": 134.87,
-      "shares": 1328,
-      "costPaid": 683,
-      "pnlAmount": -10347,
+      "shares": 1321,
+      "costPaid": 680,
+      "pnlAmount": -10293,
       "pnlPct": -5.48,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1270,9 +1271,9 @@
       "holdDays": 22,
       "entryPrice": 332.69,
       "exitPrice": 327.11,
-      "shares": 565,
-      "costPaid": 703,
-      "pnlAmount": -3858,
+      "shares": 562,
+      "costPaid": 700,
+      "pnlAmount": -3838,
       "pnlPct": -2.05,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1286,9 +1287,9 @@
       "holdDays": 28,
       "entryPrice": 1379.48,
       "exitPrice": 1440.72,
-      "shares": 86,
-      "costPaid": 468,
-      "pnlAmount": 4799,
+      "shares": 85,
+      "costPaid": 463,
+      "pnlAmount": 4743,
       "pnlPct": 4.04,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1302,9 +1303,9 @@
       "holdDays": 10,
       "entryPrice": 98.51,
       "exitPrice": 95.92,
-      "shares": 974,
+      "shares": 972,
       "costPaid": 355,
-      "pnlAmount": -2882,
+      "pnlAmount": -2877,
       "pnlPct": -3.0,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1318,9 +1319,9 @@
       "holdDays": 7,
       "entryPrice": 958.2,
       "exitPrice": 867.24,
-      "shares": 127,
-      "costPaid": 423,
-      "pnlAmount": -11975,
+      "shares": 126,
+      "costPaid": 420,
+      "pnlAmount": -11881,
       "pnlPct": -9.84,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1334,9 +1335,9 @@
       "holdDays": 55,
       "entryPrice": 139.14,
       "exitPrice": 138.86,
-      "shares": 1364,
-      "costPaid": 720,
-      "pnlAmount": -1099,
+      "shares": 1356,
+      "costPaid": 715,
+      "pnlAmount": -1092,
       "pnlPct": -0.58,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1350,9 +1351,9 @@
       "holdDays": 30,
       "entryPrice": 51.46,
       "exitPrice": 51.35,
-      "shares": 2099,
-      "costPaid": 409,
-      "pnlAmount": -625,
+      "shares": 2089,
+      "costPaid": 408,
+      "pnlAmount": -623,
       "pnlPct": -0.58,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1366,9 +1367,9 @@
       "holdDays": 28,
       "entryPrice": 275.46,
       "exitPrice": 261.58,
-      "shares": 712,
-      "costPaid": 711,
-      "pnlAmount": -10591,
+      "shares": 709,
+      "costPaid": 708,
+      "pnlAmount": -10546,
       "pnlPct": -5.4,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1382,9 +1383,9 @@
       "holdDays": 91,
       "entryPrice": 644.08,
       "exitPrice": 870.45,
-      "shares": 293,
-      "costPaid": 942,
-      "pnlAmount": 65384,
+      "shares": 291,
+      "costPaid": 936,
+      "pnlAmount": 64937,
       "pnlPct": 34.63,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -1398,9 +1399,9 @@
       "holdDays": 92,
       "entryPrice": 225.17,
       "exitPrice": 362.32,
-      "shares": 782,
-      "costPaid": 1033,
-      "pnlAmount": 106221,
+      "shares": 781,
+      "costPaid": 1032,
+      "pnlAmount": 106085,
       "pnlPct": 60.3,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -1414,10 +1415,10 @@
       "holdDays": 6,
       "entryPrice": 110.72,
       "exitPrice": 106.08,
-      "shares": 1120,
-      "costPaid": 452,
-      "pnlAmount": -5650,
-      "pnlPct": -4.55,
+      "shares": 1114,
+      "costPaid": 451,
+      "pnlAmount": -5621,
+      "pnlPct": -4.56,
       "reason": "收盤跌破 60 日季線停損"
     },
     {
@@ -1430,9 +1431,9 @@
       "holdDays": 31,
       "entryPrice": 384.98,
       "exitPrice": 378.89,
-      "shares": 309,
-      "costPaid": 445,
-      "pnlAmount": -2327,
+      "shares": 307,
+      "costPaid": 442,
+      "pnlAmount": -2312,
       "pnlPct": -1.96,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1462,9 +1463,9 @@
       "holdDays": 22,
       "entryPrice": 262.6,
       "exitPrice": 269.97,
-      "shares": 763,
-      "costPaid": 780,
-      "pnlAmount": 4845,
+      "shares": 760,
+      "costPaid": 778,
+      "pnlAmount": 4825,
       "pnlPct": 2.42,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1478,9 +1479,9 @@
       "holdDays": 8,
       "entryPrice": 221.86,
       "exitPrice": 202.39,
-      "shares": 943,
-      "costPaid": 732,
-      "pnlAmount": -19086,
+      "shares": 938,
+      "costPaid": 729,
+      "pnlAmount": -18986,
       "pnlPct": -9.12,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1494,9 +1495,9 @@
       "holdDays": 8,
       "entryPrice": 119.66,
       "exitPrice": 112.22,
-      "shares": 438,
-      "costPaid": 188,
-      "pnlAmount": -3444,
+      "shares": 433,
+      "costPaid": 187,
+      "pnlAmount": -3405,
       "pnlPct": -6.57,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1510,9 +1511,9 @@
       "holdDays": 12,
       "entryPrice": 54.82,
       "exitPrice": 50.96,
-      "shares": 3851,
-      "costPaid": 751,
-      "pnlAmount": -15597,
+      "shares": 3831,
+      "costPaid": 748,
+      "pnlAmount": -15517,
       "pnlPct": -7.39,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1526,9 +1527,9 @@
       "holdDays": 7,
       "entryPrice": 3401.41,
       "exitPrice": 3076.06,
-      "shares": 48,
-      "costPaid": 567,
-      "pnlAmount": -16184,
+      "shares": 49,
+      "costPaid": 579,
+      "pnlAmount": -16521,
       "pnlPct": -9.91,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1542,9 +1543,9 @@
       "holdDays": 5,
       "entryPrice": 857.88,
       "exitPrice": 812.42,
-      "shares": 233,
-      "costPaid": 724,
-      "pnlAmount": -11316,
+      "shares": 232,
+      "costPaid": 719,
+      "pnlAmount": -11266,
       "pnlPct": -5.66,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1558,9 +1559,9 @@
       "holdDays": 4,
       "entryPrice": 150.65,
       "exitPrice": 138.36,
-      "shares": 738,
-      "costPaid": 391,
-      "pnlAmount": -9460,
+      "shares": 733,
+      "costPaid": 388,
+      "pnlAmount": -9396,
       "pnlPct": -8.51,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1574,9 +1575,9 @@
       "holdDays": 10,
       "entryPrice": 279.91,
       "exitPrice": 273.42,
-      "shares": 723,
-      "costPaid": 753,
-      "pnlAmount": -5439,
+      "shares": 719,
+      "costPaid": 748,
+      "pnlAmount": -5408,
       "pnlPct": -2.69,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1590,9 +1591,9 @@
       "holdDays": 8,
       "entryPrice": 349.58,
       "exitPrice": 372.6,
-      "shares": 335,
-      "costPaid": 471,
-      "pnlAmount": 7238,
+      "shares": 333,
+      "costPaid": 468,
+      "pnlAmount": 7195,
       "pnlPct": 6.18,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1606,9 +1607,9 @@
       "holdDays": 91,
       "entryPrice": 1463.45,
       "exitPrice": 1837.82,
-      "shares": 83,
-      "costPaid": 567,
-      "pnlAmount": 30506,
+      "shares": 82,
+      "costPaid": 560,
+      "pnlAmount": 30139,
       "pnlPct": 25.1,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -1622,9 +1623,9 @@
       "holdDays": 18,
       "entryPrice": 201.33,
       "exitPrice": 190.69,
-      "shares": 599,
-      "costPaid": 437,
-      "pnlAmount": -6813,
+      "shares": 595,
+      "costPaid": 433,
+      "pnlAmount": -6766,
       "pnlPct": -5.65,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1654,10 +1655,10 @@
       "holdDays": 13,
       "entryPrice": 838.2,
       "exitPrice": 815.1,
-      "shares": 226,
-      "costPaid": 703,
-      "pnlAmount": -5924,
-      "pnlPct": -3.13,
+      "shares": 225,
+      "costPaid": 698,
+      "pnlAmount": -5896,
+      "pnlPct": -3.12,
       "reason": "收盤跌破 60 日季線停損"
     },
     {
@@ -1670,8 +1671,8 @@
       "holdDays": 7,
       "entryPrice": 279.91,
       "exitPrice": 280.83,
-      "shares": 702,
-      "costPaid": 748,
+      "shares": 698,
+      "costPaid": 744,
       "pnlAmount": -101,
       "pnlPct": -0.05,
       "reason": "收盤跌破 60 日季線停損"
@@ -1702,9 +1703,9 @@
       "holdDays": 6,
       "entryPrice": 282.87,
       "exitPrice": 277.37,
-      "shares": 697,
-      "costPaid": 736,
-      "pnlAmount": -4570,
+      "shares": 693,
+      "costPaid": 732,
+      "pnlAmount": -4544,
       "pnlPct": -2.32,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1718,9 +1719,9 @@
       "holdDays": 9,
       "entryPrice": 388.37,
       "exitPrice": 372.6,
-      "shares": 280,
-      "costPaid": 398,
-      "pnlAmount": -4815,
+      "shares": 279,
+      "costPaid": 396,
+      "pnlAmount": -4798,
       "pnlPct": -4.43,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1734,9 +1735,9 @@
       "holdDays": 11,
       "entryPrice": 984.39,
       "exitPrice": 936.93,
-      "shares": 231,
-      "costPaid": 826,
-      "pnlAmount": -11789,
+      "shares": 229,
+      "costPaid": 820,
+      "pnlAmount": -11688,
       "pnlPct": -5.18,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1750,9 +1751,9 @@
       "holdDays": 7,
       "entryPrice": 154.07,
       "exitPrice": 143.64,
-      "shares": 1462,
-      "costPaid": 804,
-      "pnlAmount": -16053,
+      "shares": 1453,
+      "costPaid": 798,
+      "pnlAmount": -15953,
       "pnlPct": -7.12,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1766,9 +1767,9 @@
       "holdDays": 5,
       "entryPrice": 198.89,
       "exitPrice": 181.42,
-      "shares": 668,
-      "costPaid": 465,
-      "pnlAmount": -12133,
+      "shares": 665,
+      "costPaid": 463,
+      "pnlAmount": -12078,
       "pnlPct": -9.13,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1782,9 +1783,9 @@
       "holdDays": 8,
       "entryPrice": 778.26,
       "exitPrice": 732.07,
-      "shares": 177,
-      "costPaid": 496,
-      "pnlAmount": -8672,
+      "shares": 176,
+      "costPaid": 493,
+      "pnlAmount": -8623,
       "pnlPct": -6.29,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1798,9 +1799,9 @@
       "holdDays": 94,
       "entryPrice": 111.21,
       "exitPrice": 201.85,
-      "shares": 1770,
-      "costPaid": 1294,
-      "pnlAmount": 159128,
+      "shares": 1760,
+      "costPaid": 1286,
+      "pnlAmount": 158230,
       "pnlPct": 80.81,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -1814,10 +1815,10 @@
       "holdDays": 91,
       "entryPrice": 335.27,
       "exitPrice": 672.18,
-      "shares": 583,
-      "costPaid": 1410,
-      "pnlAmount": 195005,
-      "pnlPct": 99.73,
+      "shares": 580,
+      "costPaid": 1404,
+      "pnlAmount": 194000,
+      "pnlPct": 99.72,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
     {
@@ -1830,9 +1831,9 @@
       "holdDays": 91,
       "entryPrice": 1841.5,
       "exitPrice": 2470.25,
-      "shares": 55,
-      "costPaid": 502,
-      "pnlAmount": 34079,
+      "shares": 54,
+      "costPaid": 493,
+      "pnlAmount": 33459,
       "pnlPct": 33.63,
       "reason": "波段達標 (90天+ 獲利停利)"
     },
@@ -1846,9 +1847,9 @@
       "holdDays": 15,
       "entryPrice": 206.68,
       "exitPrice": 205.79,
-      "shares": 1165,
-      "costPaid": 911,
-      "pnlAmount": -1945,
+      "shares": 1158,
+      "costPaid": 905,
+      "pnlAmount": -1932,
       "pnlPct": -0.81,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1862,10 +1863,10 @@
       "holdDays": 56,
       "entryPrice": 111.01,
       "exitPrice": 115.1,
-      "shares": 1927,
-      "costPaid": 838,
-      "pnlAmount": 7052,
-      "pnlPct": 3.3,
+      "shares": 1917,
+      "costPaid": 835,
+      "pnlAmount": 7014,
+      "pnlPct": 3.29,
       "reason": "收盤跌破 60 日季線停損"
     },
     {
@@ -1878,9 +1879,9 @@
       "holdDays": 34,
       "entryPrice": 211.1,
       "exitPrice": 201.42,
-      "shares": 623,
-      "costPaid": 478,
-      "pnlAmount": -6514,
+      "shares": 619,
+      "costPaid": 476,
+      "pnlAmount": -6473,
       "pnlPct": -4.95,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1894,9 +1895,9 @@
       "holdDays": 26,
       "entryPrice": 352.33,
       "exitPrice": 331.17,
-      "shares": 678,
-      "costPaid": 859,
-      "pnlAmount": -15203,
+      "shares": 675,
+      "costPaid": 855,
+      "pnlAmount": -15136,
       "pnlPct": -6.36,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1926,9 +1927,9 @@
       "holdDays": 11,
       "entryPrice": 225.22,
       "exitPrice": 202.8,
-      "shares": 1020,
-      "costPaid": 796,
-      "pnlAmount": -23673,
+      "shares": 1014,
+      "costPaid": 790,
+      "pnlAmount": -23532,
       "pnlPct": -10.3,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1942,9 +1943,9 @@
       "holdDays": 6,
       "entryPrice": 660.66,
       "exitPrice": 609.39,
-      "shares": 205,
-      "costPaid": 479,
-      "pnlAmount": -10989,
+      "shares": 204,
+      "costPaid": 477,
+      "pnlAmount": -10936,
       "pnlPct": -8.11,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1958,9 +1959,9 @@
       "holdDays": 69,
       "entryPrice": 969.84,
       "exitPrice": 1128.87,
-      "shares": 220,
-      "costPaid": 929,
-      "pnlAmount": 34057,
+      "shares": 219,
+      "costPaid": 926,
+      "pnlAmount": 33901,
       "pnlPct": 15.96,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -1974,9 +1975,9 @@
       "holdDays": 5,
       "entryPrice": 668.67,
       "exitPrice": 600.4,
-      "shares": 210,
-      "costPaid": 484,
-      "pnlAmount": -14820,
+      "shares": 211,
+      "costPaid": 487,
+      "pnlAmount": -14892,
       "pnlPct": -10.55,
       "reason": "觸發 -8% 硬停損"
     },
@@ -1990,9 +1991,9 @@
       "holdDays": 6,
       "entryPrice": 164.66,
       "exitPrice": 154.84,
-      "shares": 1423,
-      "costPaid": 842,
-      "pnlAmount": -14815,
+      "shares": 1415,
+      "costPaid": 837,
+      "pnlAmount": -14732,
       "pnlPct": -6.32,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2006,9 +2007,9 @@
       "holdDays": 70,
       "entryPrice": 401.07,
       "exitPrice": 473.53,
-      "shares": 289,
-      "costPaid": 512,
-      "pnlAmount": 20429,
+      "shares": 287,
+      "costPaid": 508,
+      "pnlAmount": 20288,
       "pnlPct": 17.62,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2022,9 +2023,9 @@
       "holdDays": 7,
       "entryPrice": 2435.27,
       "exitPrice": 2251.11,
-      "shares": 96,
-      "costPaid": 827,
-      "pnlAmount": -18506,
+      "shares": 95,
+      "costPaid": 819,
+      "pnlAmount": -18314,
       "pnlPct": -7.91,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2038,9 +2039,9 @@
       "holdDays": 5,
       "entryPrice": 208.21,
       "exitPrice": 192.31,
-      "shares": 664,
-      "costPaid": 489,
-      "pnlAmount": -11047,
+      "shares": 660,
+      "costPaid": 487,
+      "pnlAmount": -10981,
       "pnlPct": -7.99,
       "reason": "觸發 -8% 硬停損"
     },
@@ -2054,9 +2055,9 @@
       "holdDays": 6,
       "entryPrice": 187.19,
       "exitPrice": 144.85,
-      "shares": 1129,
-      "costPaid": 640,
-      "pnlAmount": -48433,
+      "shares": 1122,
+      "costPaid": 637,
+      "pnlAmount": -48134,
       "pnlPct": -22.91,
       "reason": "觸發 -8% 硬停損"
     },
@@ -2086,9 +2087,9 @@
       "holdDays": 6,
       "entryPrice": 1171.17,
       "exitPrice": 1168.83,
-      "shares": 192,
-      "costPaid": 853,
-      "pnlAmount": -1302,
+      "shares": 191,
+      "costPaid": 848,
+      "pnlAmount": -1295,
       "pnlPct": -0.58,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2102,9 +2103,9 @@
       "holdDays": 16,
       "entryPrice": 2330.48,
       "exitPrice": 2355.7,
-      "shares": 52,
-      "costPaid": 464,
-      "pnlAmount": 848,
+      "shares": 51,
+      "costPaid": 455,
+      "pnlAmount": 832,
       "pnlPct": 0.7,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2118,9 +2119,9 @@
       "holdDays": 8,
       "entryPrice": 169.67,
       "exitPrice": 163.34,
-      "shares": 782,
-      "costPaid": 487,
-      "pnlAmount": -5439,
+      "shares": 778,
+      "costPaid": 485,
+      "pnlAmount": -5412,
       "pnlPct": -4.1,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2134,9 +2135,9 @@
       "holdDays": 32,
       "entryPrice": 169.67,
       "exitPrice": 176.32,
-      "shares": 1134,
-      "costPaid": 757,
-      "pnlAmount": 6789,
+      "shares": 1127,
+      "costPaid": 751,
+      "pnlAmount": 6748,
       "pnlPct": 3.53,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2150,9 +2151,9 @@
       "holdDays": 8,
       "entryPrice": 166.67,
       "exitPrice": 164.34,
-      "shares": 828,
-      "costPaid": 517,
-      "pnlAmount": -2447,
+      "shares": 825,
+      "costPaid": 516,
+      "pnlAmount": -2439,
       "pnlPct": -1.77,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2166,9 +2167,9 @@
       "holdDays": 8,
       "entryPrice": 167.17,
       "exitPrice": 163.34,
-      "shares": 735,
-      "costPaid": 457,
-      "pnlAmount": -3272,
+      "shares": 732,
+      "costPaid": 456,
+      "pnlAmount": -3260,
       "pnlPct": -2.66,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2182,9 +2183,9 @@
       "holdDays": 6,
       "entryPrice": 621.62,
       "exitPrice": 600.4,
-      "shares": 61,
-      "costPaid": 150,
-      "pnlAmount": -1445,
+      "shares": 58,
+      "costPaid": 144,
+      "pnlAmount": -1375,
       "pnlPct": -3.81,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2198,9 +2199,9 @@
       "holdDays": 83,
       "entryPrice": 49.09,
       "exitPrice": 61.94,
-      "shares": 2490,
-      "costPaid": 574,
-      "pnlAmount": 31425,
+      "shares": 2478,
+      "costPaid": 570,
+      "pnlAmount": 31275,
       "pnlPct": 25.7,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2214,9 +2215,9 @@
       "holdDays": 2,
       "entryPrice": 222.22,
       "exitPrice": 203.8,
-      "shares": 904,
-      "costPaid": 707,
-      "pnlAmount": -17364,
+      "shares": 899,
+      "costPaid": 703,
+      "pnlAmount": -17268,
       "pnlPct": -8.64,
       "reason": "觸發 -8% 硬停損"
     },
@@ -2230,9 +2231,9 @@
       "holdDays": 7,
       "entryPrice": 520.52,
       "exitPrice": 525.47,
-      "shares": 441,
-      "costPaid": 879,
-      "pnlAmount": 1306,
+      "shares": 439,
+      "costPaid": 875,
+      "pnlAmount": 1300,
       "pnlPct": 0.57,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2246,9 +2247,9 @@
       "holdDays": 6,
       "entryPrice": 64.56,
       "exitPrice": 62.74,
-      "shares": 3516,
-      "costPaid": 841,
-      "pnlAmount": -7266,
+      "shares": 3496,
+      "costPaid": 836,
+      "pnlAmount": -7224,
       "pnlPct": -3.2,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2262,9 +2263,9 @@
       "holdDays": 8,
       "entryPrice": 220.72,
       "exitPrice": 209.79,
-      "shares": 622,
-      "costPaid": 498,
-      "pnlAmount": -7297,
+      "shares": 619,
+      "costPaid": 497,
+      "pnlAmount": -7263,
       "pnlPct": -5.31,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2294,9 +2295,9 @@
       "holdDays": 58,
       "entryPrice": 708.71,
       "exitPrice": 669.33,
-      "shares": 331,
-      "costPaid": 847,
-      "pnlAmount": -13881,
+      "shares": 329,
+      "costPaid": 842,
+      "pnlAmount": -13797,
       "pnlPct": -5.92,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2310,10 +2311,10 @@
       "holdDays": 6,
       "entryPrice": 328.33,
       "exitPrice": 324.68,
-      "shares": 64,
-      "costPaid": 102,
-      "pnlAmount": -336,
-      "pnlPct": -1.6,
+      "shares": 66,
+      "costPaid": 104,
+      "pnlAmount": -345,
+      "pnlPct": -1.59,
       "reason": "收盤跌破 60 日季線停損"
     },
     {
@@ -2326,9 +2327,9 @@
       "holdDays": 26,
       "entryPrice": 165.67,
       "exitPrice": 160.84,
-      "shares": 744,
-      "costPaid": 456,
-      "pnlAmount": -4047,
+      "shares": 741,
+      "costPaid": 455,
+      "pnlAmount": -4031,
       "pnlPct": -3.28,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2342,9 +2343,9 @@
       "holdDays": 6,
       "entryPrice": 103.1,
       "exitPrice": 98.9,
-      "shares": 2134,
-      "costPaid": 805,
-      "pnlAmount": -9772,
+      "shares": 2122,
+      "costPaid": 801,
+      "pnlAmount": -9718,
       "pnlPct": -4.44,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2358,10 +2359,10 @@
       "holdDays": 29,
       "entryPrice": 2507.5,
       "exitPrice": 2422.57,
-      "shares": 11,
-      "costPaid": 120,
-      "pnlAmount": -1054,
-      "pnlPct": -3.82,
+      "shares": 10,
+      "costPaid": 113,
+      "pnlAmount": -962,
+      "pnlPct": -3.83,
       "reason": "收盤跌破 60 日季線停損"
     },
     {
@@ -2374,9 +2375,9 @@
       "holdDays": 6,
       "entryPrice": 1121.12,
       "exitPrice": 1108.89,
-      "shares": 179,
-      "costPaid": 754,
-      "pnlAmount": -2943,
+      "shares": 178,
+      "costPaid": 751,
+      "pnlAmount": -2928,
       "pnlPct": -1.47,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2406,9 +2407,9 @@
       "holdDays": 49,
       "entryPrice": 489.01,
       "exitPrice": 457.77,
-      "shares": 273,
-      "costPaid": 478,
-      "pnlAmount": -9005,
+      "shares": 271,
+      "costPaid": 474,
+      "pnlAmount": -8939,
       "pnlPct": -6.74,
       "reason": "收盤跌破 60 日季線停損"
     },
@@ -2422,9 +2423,9 @@
       "holdDays": 12,
       "entryPrice": 610.61,
       "exitPrice": 528.47,
-      "shares": 339,
-      "costPaid": 691,
-      "pnlAmount": -28536,
+      "shares": 337,
+      "costPaid": 687,
+      "pnlAmount": -28368,
       "pnlPct": -13.78,
       "reason": "觸發 -8% 硬停損"
     },
@@ -2438,9 +2439,9 @@
       "holdDays": 15,
       "entryPrice": 669.67,
       "exitPrice": 634.37,
-      "shares": 324,
-      "costPaid": 786,
-      "pnlAmount": -12224,
+      "shares": 322,
+      "costPaid": 781,
+      "pnlAmount": -12149,
       "pnlPct": -5.63,
       "reason": "觸發 -8% 硬停損"
     }
@@ -2456,1453 +2457,1453 @@
       "date": "2021-12-07",
       "equity": 1003743,
       "grossEquity": 1004600,
-      "benchmark": 1021182
+      "benchmark": 1027536
     },
     {
       "date": "2021-12-14",
       "equity": 989109,
       "grossEquity": 990412,
-      "benchmark": 1009847
+      "benchmark": 1015217
     },
     {
       "date": "2021-12-21",
       "equity": 997743,
       "grossEquity": 999423,
-      "benchmark": 1020743
+      "benchmark": 1027899
     },
     {
       "date": "2021-12-28",
       "equity": 1007409,
       "grossEquity": 1009465,
-      "benchmark": 1044128
+      "benchmark": 1052899
     },
     {
       "date": "2022-01-05",
       "equity": 1015359,
       "grossEquity": 1017415,
-      "benchmark": 1061523
+      "benchmark": 1081884
     },
     {
       "date": "2022-01-12",
       "equity": 1027241,
       "grossEquity": 1030156,
-      "benchmark": 1054375
+      "benchmark": 1083696
     },
     {
       "date": "2022-01-19",
       "equity": 1005260,
       "grossEquity": 1008674,
-      "benchmark": 1045887
+      "benchmark": 1076087
     },
     {
       "date": "2022-01-26",
       "equity": 983368,
       "grossEquity": 987900,
-      "benchmark": 1014152
+      "benchmark": 1048222
     },
     {
       "date": "2022-02-11",
       "equity": 991071,
       "grossEquity": 995734,
-      "benchmark": 1050677
+      "benchmark": 1073400
     },
     {
       "date": "2022-02-18",
       "equity": 983475,
       "grossEquity": 989043,
-      "benchmark": 1046167
+      "benchmark": 1067105
     },
     {
       "date": "2022-02-25",
       "equity": 969540,
       "grossEquity": 976290,
-      "benchmark": 1012877
+      "benchmark": 1025635
     },
     {
       "date": "2022-03-07",
       "equity": 968057,
       "grossEquity": 974937,
-      "benchmark": 985708
+      "benchmark": 992312
     },
     {
       "date": "2022-03-14",
       "equity": 971653,
       "grossEquity": 979783,
-      "benchmark": 990548
+      "benchmark": 995274
     },
     {
       "date": "2022-03-21",
       "equity": 969809,
       "grossEquity": 978540,
-      "benchmark": 1007609
+      "benchmark": 1014528
     },
     {
       "date": "2022-03-28",
       "equity": 967828,
       "grossEquity": 976762,
-      "benchmark": 1005293
+      "benchmark": 1012306
     },
     {
       "date": "2022-04-06",
       "equity": 972078,
       "grossEquity": 981835,
-      "benchmark": 1005436
+      "benchmark": 1008973
     },
     {
       "date": "2022-04-13",
       "equity": 958218,
       "grossEquity": 968737,
-      "benchmark": 992764
+      "benchmark": 1000087
     },
     {
       "date": "2022-04-20",
       "equity": 953658,
       "grossEquity": 964304,
-      "benchmark": 983998
+      "benchmark": 982314
     },
     {
       "date": "2022-04-27",
       "equity": 953081,
       "grossEquity": 964657,
-      "benchmark": 935482
+      "benchmark": 937142
     },
     {
       "date": "2022-05-05",
       "equity": 945549,
       "grossEquity": 957242,
-      "benchmark": 958019
+      "benchmark": 957136
     },
     {
       "date": "2022-05-12",
       "equity": 933506,
       "grossEquity": 945860,
-      "benchmark": 896081
+      "benchmark": 897894
     },
     {
       "date": "2022-05-19",
       "equity": 946306,
       "grossEquity": 958852,
-      "benchmark": 919242
+      "benchmark": 913075
     },
     {
       "date": "2022-05-26",
       "equity": 960124,
       "grossEquity": 972797,
-      "benchmark": 916287
+      "benchmark": 910113
     },
     {
       "date": "2022-06-02",
       "equity": 965078,
       "grossEquity": 977828,
-      "benchmark": 949782
+      "benchmark": 946399
     },
     {
       "date": "2022-06-10",
       "equity": 964750,
       "grossEquity": 977501,
-      "benchmark": 944477
+      "benchmark": 941215
     },
     {
       "date": "2022-06-17",
       "equity": 952627,
       "grossEquity": 965954,
-      "benchmark": 897491
+      "benchmark": 894932
     },
     {
       "date": "2022-06-24",
       "equity": 928656,
       "grossEquity": 943327,
-      "benchmark": 878100
+      "benchmark": 874937
     },
     {
       "date": "2022-07-01",
       "equity": 925923,
       "grossEquity": 940961,
-      "benchmark": 823002
+      "benchmark": 826062
     },
     {
       "date": "2022-07-08",
       "equity": 925936,
       "grossEquity": 941153,
-      "benchmark": 829971
+      "benchmark": 838651
     },
     {
       "date": "2022-07-15",
       "equity": 935923,
       "grossEquity": 951264,
-      "benchmark": 834911
+      "benchmark": 855313
     },
     {
       "date": "2022-07-22",
       "equity": 941580,
       "grossEquity": 956922,
-      "benchmark": 857790
+      "benchmark": 878633
     },
     {
       "date": "2022-07-29",
       "equity": 952805,
       "grossEquity": 968216,
-      "benchmark": 860700
+      "benchmark": 887660
     },
     {
       "date": "2022-08-05",
       "equity": 952005,
       "grossEquity": 967416,
-      "benchmark": 862764
+      "benchmark": 900705
     },
     {
       "date": "2022-08-12",
       "equity": 954539,
       "grossEquity": 970611,
-      "benchmark": 877277
+      "benchmark": 910503
     },
     {
       "date": "2022-08-19",
       "equity": 958671,
       "grossEquity": 974870,
-      "benchmark": 884152
+      "benchmark": 916156
     },
     {
       "date": "2022-08-26",
       "equity": 968013,
       "grossEquity": 984288,
-      "benchmark": 876673
+      "benchmark": 901459
     },
     {
       "date": "2022-09-02",
       "equity": 966130,
       "grossEquity": 982405,
-      "benchmark": 841935
+      "benchmark": 858496
     },
     {
       "date": "2022-09-12",
       "equity": 975527,
       "grossEquity": 991802,
-      "benchmark": 849646
+      "benchmark": 869802
     },
     {
       "date": "2022-09-19",
       "equity": 972109,
       "grossEquity": 988571,
-      "benchmark": 827741
+      "benchmark": 844552
     },
     {
       "date": "2022-09-26",
       "equity": 954465,
       "grossEquity": 971520,
-      "benchmark": 790589
+      "benchmark": 811388
     },
     {
       "date": "2022-10-03",
       "equity": 943958,
       "grossEquity": 962144,
-      "benchmark": 763178
+      "benchmark": 770310
     },
     {
       "date": "2022-10-11",
       "equity": 937496,
       "grossEquity": 956239,
-      "benchmark": 752020
+      "benchmark": 759004
     },
     {
       "date": "2022-10-18",
       "equity": 932414,
       "grossEquity": 952200,
-      "benchmark": 753090
+      "benchmark": 762019
     },
     {
       "date": "2022-10-25",
       "equity": 926985,
       "grossEquity": 947200,
-      "benchmark": 726778
+      "benchmark": 728855
     },
     {
       "date": "2022-11-01",
       "equity": 926985,
       "grossEquity": 947200,
-      "benchmark": 748071
+      "benchmark": 750713
     },
     {
       "date": "2022-11-08",
       "equity": 926985,
       "grossEquity": 947200,
-      "benchmark": 765891
+      "benchmark": 765788
     },
     {
       "date": "2022-11-15",
       "equity": 926985,
       "grossEquity": 947200,
-      "benchmark": 834663
+      "benchmark": 864526
     },
     {
       "date": "2022-11-22",
-      "equity": 926863,
-      "grossEquity": 947201,
-      "benchmark": 834427
+      "equity": 926862,
+      "grossEquity": 947200,
+      "benchmark": 865280
     },
     {
       "date": "2022-11-29",
       "equity": 929236,
       "grossEquity": 949770,
-      "benchmark": 844035
+      "benchmark": 869802
     },
     {
       "date": "2022-12-06",
       "equity": 955858,
       "grossEquity": 976515,
-      "benchmark": 845139
+      "benchmark": 869048
     },
     {
       "date": "2022-12-13",
       "equity": 947573,
       "grossEquity": 968502,
-      "benchmark": 833323
+      "benchmark": 854728
     },
     {
       "date": "2022-12-20",
       "equity": 931206,
       "grossEquity": 952206,
-      "benchmark": 813072
+      "benchmark": 831362
     },
     {
       "date": "2022-12-27",
       "equity": 942225,
       "grossEquity": 963813,
-      "benchmark": 822161
+      "benchmark": 841160
     },
     {
       "date": "2023-01-04",
       "equity": 966443,
       "grossEquity": 988031,
-      "benchmark": 814742
+      "benchmark": 832869
     },
     {
       "date": "2023-01-11",
       "equity": 965722,
       "grossEquity": 987310,
-      "benchmark": 846434
+      "benchmark": 876962
     },
     {
       "date": "2023-01-30",
       "equity": 987722,
-      "grossEquity": 1009310,
-      "benchmark": 889031
+      "grossEquity": 1009309,
+      "benchmark": 930229
     },
     {
       "date": "2023-02-06",
       "equity": 994400,
       "grossEquity": 1015988,
-      "benchmark": 883236
+      "benchmark": 919054
     },
     {
       "date": "2023-02-13",
       "equity": 1006977,
       "grossEquity": 1028565,
-      "benchmark": 891926
+      "benchmark": 930614
     },
     {
       "date": "2023-02-20",
       "equity": 1025777,
       "grossEquity": 1047365,
-      "benchmark": 892325
+      "benchmark": 917127
     },
     {
       "date": "2023-03-01",
       "equity": 1055663,
       "grossEquity": 1078184,
-      "benchmark": 895037
+      "benchmark": 919825
     },
     {
       "date": "2023-03-08",
       "equity": 1079991,
       "grossEquity": 1102976,
-      "benchmark": 907644
+      "benchmark": 927146
     },
     {
       "date": "2023-03-15",
       "equity": 1069174,
       "grossEquity": 1092504,
-      "benchmark": 882936
+      "benchmark": 906337
     },
     {
       "date": "2023-03-22",
       "equity": 1083213,
       "grossEquity": 1107254,
-      "benchmark": 904331
+      "benchmark": 931770
     },
     {
       "date": "2023-03-29",
       "equity": 1081720,
       "grossEquity": 1106629,
-      "benchmark": 904864
+      "benchmark": 929458
     },
     {
       "date": "2023-04-10",
       "equity": 1123927,
       "grossEquity": 1149008,
-      "benchmark": 910970
+      "benchmark": 932541
     },
     {
       "date": "2023-04-17",
       "equity": 1182856,
       "grossEquity": 1208989,
-      "benchmark": 915984
+      "benchmark": 927531
     },
     {
       "date": "2023-04-24",
       "equity": 1179644,
       "grossEquity": 1206474,
-      "benchmark": 896665
+      "benchmark": 910576
     },
     {
       "date": "2023-05-02",
       "equity": 1200517,
       "grossEquity": 1228882,
-      "benchmark": 897217
+      "benchmark": 907108
     },
     {
       "date": "2023-05-09",
-      "equity": 1189091,
+      "equity": 1189090,
       "grossEquity": 1218085,
-      "benchmark": 902451
+      "benchmark": 916356
     },
     {
       "date": "2023-05-16",
       "equity": 1188635,
       "grossEquity": 1218397,
-      "benchmark": 899364
+      "benchmark": 914044
     },
     {
       "date": "2023-05-23",
       "equity": 1252997,
       "grossEquity": 1283250,
-      "benchmark": 928865
+      "benchmark": 941789
     },
     {
       "date": "2023-05-30",
       "equity": 1266814,
       "grossEquity": 1297161,
-      "benchmark": 953808
+      "benchmark": 976856
     },
     {
       "date": "2023-06-06",
       "equity": 1279102,
       "grossEquity": 1309449,
-      "benchmark": 961779
+      "benchmark": 976470
     },
     {
       "date": "2023-06-13",
       "equity": 1301039,
       "grossEquity": 1333710,
-      "benchmark": 987884
+      "benchmark": 1013849
     },
     {
       "date": "2023-06-20",
       "equity": 1337960,
       "grossEquity": 1371202,
-      "benchmark": 986065
+      "benchmark": 1006142
     },
     {
       "date": "2023-06-29",
       "equity": 1347252,
       "grossEquity": 1381929,
-      "benchmark": 972144
+      "benchmark": 994582
     },
     {
       "date": "2023-07-06",
       "equity": 1387500,
       "grossEquity": 1422682,
-      "benchmark": 961809
+      "benchmark": 985719
     },
     {
       "date": "2023-07-13",
       "equity": 1434580,
       "grossEquity": 1470321,
-      "benchmark": 978978
+      "benchmark": 1008840
     },
     {
       "date": "2023-07-20",
       "equity": 1478539,
       "grossEquity": 1514855,
-      "benchmark": 984917
+      "benchmark": 1011453
     },
     {
       "date": "2023-07-27",
       "equity": 1555812,
       "grossEquity": 1595104,
-      "benchmark": 989331
+      "benchmark": 1012626
     },
     {
       "date": "2023-08-04",
       "equity": 1540271,
       "grossEquity": 1580082,
-      "benchmark": 966486
+      "benchmark": 995032
     },
     {
       "date": "2023-08-11",
       "equity": 1521884,
       "grossEquity": 1563579,
-      "benchmark": 952575
+      "benchmark": 987603
     },
     {
       "date": "2023-08-18",
       "equity": 1539186,
       "grossEquity": 1582775,
-      "benchmark": 939955
+      "benchmark": 968445
     },
     {
       "date": "2023-08-25",
       "equity": 1576532,
       "grossEquity": 1620893,
-      "benchmark": 945708
+      "benchmark": 973919
     },
     {
       "date": "2023-09-01",
       "equity": 1591475,
-      "grossEquity": 1636721,
-      "benchmark": 955082
+      "grossEquity": 1636720,
+      "benchmark": 984475
     },
     {
       "date": "2023-09-08",
       "equity": 1584104,
       "grossEquity": 1629476,
-      "benchmark": 951127
+      "benchmark": 971964
     },
     {
       "date": "2023-09-15",
       "equity": 1531930,
       "grossEquity": 1578095,
-      "benchmark": 970918
+      "benchmark": 995814
     },
     {
       "date": "2023-09-22",
       "equity": 1476399,
       "grossEquity": 1525617,
-      "benchmark": 937842
+      "benchmark": 959062
     },
     {
       "date": "2023-10-02",
       "equity": 1507318,
       "grossEquity": 1557729,
-      "benchmark": 950054
+      "benchmark": 971573
     },
     {
       "date": "2023-10-11",
       "equity": 1512753,
-      "grossEquity": 1563911,
-      "benchmark": 956636
+      "grossEquity": 1563910,
+      "benchmark": 987212
     },
     {
       "date": "2023-10-18",
-      "equity": 1478770,
+      "equity": 1478769,
       "grossEquity": 1532019,
-      "benchmark": 943375
+      "benchmark": 975874
     },
     {
       "date": "2023-10-25",
       "equity": 1472627,
       "grossEquity": 1526767,
-      "benchmark": 938669
+      "benchmark": 971182
     },
     {
       "date": "2023-11-01",
       "equity": 1450387,
-      "grossEquity": 1506962,
-      "benchmark": 920288
+      "grossEquity": 1506961,
+      "benchmark": 952025
     },
     {
       "date": "2023-11-08",
-      "equity": 1462051,
+      "equity": 1462050,
       "grossEquity": 1518829,
-      "benchmark": 960584
+      "benchmark": 994641
     },
     {
       "date": "2023-11-15",
       "equity": 1482124,
-      "grossEquity": 1538903,
-      "benchmark": 982845
+      "grossEquity": 1538902,
+      "benchmark": 1020836
     },
     {
       "date": "2023-11-22",
       "equity": 1476849,
       "grossEquity": 1533735,
-      "benchmark": 993258
+      "benchmark": 1027092
     },
     {
       "date": "2023-11-29",
       "equity": 1503232,
-      "grossEquity": 1560436,
-      "benchmark": 996718
+      "grossEquity": 1560435,
+      "benchmark": 1025528
     },
     {
       "date": "2023-12-06",
       "equity": 1545223,
-      "grossEquity": 1602427,
-      "benchmark": 996153
+      "grossEquity": 1602426,
+      "benchmark": 1022791
     },
     {
       "date": "2023-12-13",
       "equity": 1587606,
       "grossEquity": 1645015,
-      "benchmark": 1002362
+      "benchmark": 1028656
     },
     {
       "date": "2023-12-20",
-      "equity": 1563688,
+      "equity": 1563687,
       "grossEquity": 1622298,
-      "benchmark": 1011903
+      "benchmark": 1045859
     },
     {
       "date": "2023-12-27",
-      "equity": 1549437,
+      "equity": 1549436,
       "grossEquity": 1608465,
-      "benchmark": 1026609
+      "benchmark": 1061497
     },
     {
       "date": "2024-01-04",
       "equity": 1546015,
       "grossEquity": 1606254,
-      "benchmark": 1006994
+      "benchmark": 1036084
     },
     {
       "date": "2024-01-11",
-      "equity": 1548905,
+      "equity": 1548904,
       "grossEquity": 1609144,
-      "benchmark": 1006746
+      "benchmark": 1038821
     },
     {
       "date": "2024-01-18",
       "equity": 1556158,
       "grossEquity": 1618396,
-      "benchmark": 988526
+      "benchmark": 1026637
     },
     {
       "date": "2024-01-25",
       "equity": 1573023,
       "grossEquity": 1635472,
-      "benchmark": 1032985
+      "benchmark": 1085450
     },
     {
       "date": "2024-02-01",
       "equity": 1601839,
       "grossEquity": 1665472,
-      "benchmark": 1031005
+      "benchmark": 1075048
     },
     {
       "date": "2024-02-19",
       "equity": 1677452,
-      "grossEquity": 1741610,
-      "benchmark": 1069317
+      "grossEquity": 1741609,
+      "benchmark": 1129061
     },
     {
       "date": "2024-02-26",
       "equity": 1785057,
       "grossEquity": 1849521,
-      "benchmark": 1087234
+      "benchmark": 1151866
     },
     {
       "date": "2024-03-05",
       "equity": 1850478,
-      "grossEquity": 1914942,
-      "benchmark": 1112416
+      "grossEquity": 1914941,
+      "benchmark": 1185473
     },
     {
       "date": "2024-03-12",
       "equity": 1856007,
-      "grossEquity": 1920471,
-      "benchmark": 1142691
+      "grossEquity": 1920470,
+      "benchmark": 1236285
     },
     {
       "date": "2024-03-19",
       "equity": 1921964,
-      "grossEquity": 1986551,
-      "benchmark": 1139401
+      "grossEquity": 1986550,
+      "benchmark": 1232684
     },
     {
       "date": "2024-03-26",
       "equity": 2011431,
       "grossEquity": 2076017,
-      "benchmark": 1154852
+      "benchmark": 1261091
     },
     {
       "date": "2024-04-02",
       "equity": 2018448,
       "grossEquity": 2083081,
-      "benchmark": 1174366
+      "benchmark": 1277495
     },
     {
       "date": "2024-04-11",
       "equity": 2044304,
       "grossEquity": 2109322,
-      "benchmark": 1190814
+      "benchmark": 1300300
     },
     {
       "date": "2024-04-18",
       "equity": 2093498,
       "grossEquity": 2160217,
-      "benchmark": 1164877
+      "benchmark": 1271894
     },
     {
       "date": "2024-04-25",
       "equity": 2017336,
       "grossEquity": 2089026,
-      "benchmark": 1139413
+      "benchmark": 1228283
     },
     {
       "date": "2024-05-03",
       "equity": 1936455,
       "grossEquity": 2011752,
-      "benchmark": 1166548
+      "benchmark": 1255890
     },
     {
       "date": "2024-05-10",
-      "equity": 1941047,
-      "grossEquity": 2016636,
-      "benchmark": 1188267
+      "equity": 1941046,
+      "grossEquity": 2016635,
+      "benchmark": 1293498
     },
     {
       "date": "2024-05-17",
       "equity": 1933314,
       "grossEquity": 2011822,
-      "benchmark": 1219805
+      "benchmark": 1338309
     },
     {
       "date": "2024-05-24",
-      "equity": 1910286,
+      "equity": 1910285,
       "grossEquity": 1989641,
-      "benchmark": 1237413
+      "benchmark": 1365115
     },
     {
       "date": "2024-05-31",
-      "equity": 1887202,
+      "equity": 1887201,
       "grossEquity": 1967748,
-      "benchmark": 1214971
+      "benchmark": 1328307
     },
     {
       "date": "2024-06-07",
       "equity": 1887462,
       "grossEquity": 1968251,
-      "benchmark": 1254228
+      "benchmark": 1383119
     },
     {
       "date": "2024-06-17",
       "equity": 1886998,
-      "grossEquity": 1968940,
-      "benchmark": 1290845
+      "grossEquity": 1968939,
+      "benchmark": 1440333
     },
     {
       "date": "2024-06-24",
       "equity": 1895342,
       "grossEquity": 1978317,
-      "benchmark": 1309044
+      "benchmark": 1472340
     },
     {
       "date": "2024-07-01",
       "equity": 1920341,
       "grossEquity": 2003961,
-      "benchmark": 1323094
+      "benchmark": 1493145
     },
     {
       "date": "2024-07-08",
       "equity": 1968172,
       "grossEquity": 2051980,
-      "benchmark": 1370122
+      "benchmark": 1583165
     },
     {
       "date": "2024-07-15",
-      "equity": 2020047,
-      "grossEquity": 2103855,
-      "benchmark": 1370191
+      "equity": 2020046,
+      "grossEquity": 2103854,
+      "benchmark": 1573963
     },
     {
       "date": "2024-07-22",
       "equity": 1930962,
       "grossEquity": 2015286,
-      "benchmark": 1277100
+      "benchmark": 1453322
     },
     {
       "date": "2024-07-31",
-      "equity": 1852253,
-      "grossEquity": 1938807,
-      "benchmark": 1273792
+      "equity": 1852252,
+      "grossEquity": 1938806,
+      "benchmark": 1454529
     },
     {
       "date": "2024-08-07",
       "equity": 1804457,
-      "grossEquity": 1894046,
-      "benchmark": 1221917
+      "grossEquity": 1894045,
+      "benchmark": 1400642
     },
     {
       "date": "2024-08-14",
-      "equity": 1818179,
+      "equity": 1818178,
       "grossEquity": 1908244,
-      "benchmark": 1263917
+      "benchmark": 1453724
     },
     {
       "date": "2024-08-21",
-      "equity": 1825695,
+      "equity": 1825694,
       "grossEquity": 1915897,
-      "benchmark": 1276004
+      "benchmark": 1462169
     },
     {
       "date": "2024-08-28",
-      "equity": 1831902,
+      "equity": 1831901,
       "grossEquity": 1923220,
-      "benchmark": 1283622
+      "benchmark": 1471821
     },
     {
       "date": "2024-09-04",
-      "equity": 1809389,
+      "equity": 1809388,
       "grossEquity": 1901685,
-      "benchmark": 1210296
+      "benchmark": 1377318
     },
     {
       "date": "2024-09-11",
       "equity": 1797201,
       "grossEquity": 1890644,
-      "benchmark": 1206753
+      "benchmark": 1382144
     },
     {
       "date": "2024-09-19",
-      "equity": 1817936,
+      "equity": 1817935,
       "grossEquity": 1912005,
-      "benchmark": 1264803
+      "benchmark": 1448899
     },
     {
       "date": "2024-09-26",
       "equity": 1820673,
-      "grossEquity": 1915850,
-      "benchmark": 1311632
+      "grossEquity": 1915849,
+      "benchmark": 1522490
     },
     {
       "date": "2024-10-07",
       "equity": 1825329,
       "grossEquity": 1921166,
-      "benchmark": 1302667
+      "benchmark": 1513240
     },
     {
       "date": "2024-10-15",
-      "equity": 1844205,
+      "equity": 1844204,
       "grossEquity": 1940128,
-      "benchmark": 1336491
+      "benchmark": 1579593
     },
     {
       "date": "2024-10-22",
-      "equity": 1824697,
+      "equity": 1824696,
       "grossEquity": 1920736,
-      "benchmark": 1350456
+      "benchmark": 1586832
     },
     {
       "date": "2024-10-29",
       "equity": 1787835,
-      "grossEquity": 1884745,
-      "benchmark": 1315521
+      "grossEquity": 1884744,
+      "benchmark": 1540184
     },
     {
       "date": "2024-11-06",
       "equity": 1781803,
       "grossEquity": 1880244,
-      "benchmark": 1332207
+      "benchmark": 1569942
     },
     {
       "date": "2024-11-13",
       "equity": 1755499,
       "grossEquity": 1855343,
-      "benchmark": 1311714
+      "benchmark": 1550237
     },
     {
       "date": "2024-11-20",
-      "equity": 1729477,
+      "equity": 1729476,
       "grossEquity": 1832515,
-      "benchmark": 1301852
+      "benchmark": 1539782
     },
     {
       "date": "2024-11-27",
       "equity": 1722975,
-      "grossEquity": 1826014,
-      "benchmark": 1281563
+      "grossEquity": 1826013,
+      "benchmark": 1504796
     },
     {
       "date": "2024-12-04",
-      "equity": 1725920,
+      "equity": 1725919,
       "grossEquity": 1830192,
-      "benchmark": 1334384
+      "benchmark": 1571953
     },
     {
       "date": "2024-12-11",
       "equity": 1715864,
       "grossEquity": 1821388,
-      "benchmark": 1314204
+      "benchmark": 1551443
     },
     {
       "date": "2024-12-18",
       "equity": 1714979,
       "grossEquity": 1822011,
-      "benchmark": 1329412
+      "benchmark": 1585223
     },
     {
       "date": "2024-12-25",
       "equity": 1710835,
       "grossEquity": 1819761,
-      "benchmark": 1332365
+      "benchmark": 1595678
     },
     {
       "date": "2025-01-02",
       "equity": 1723265,
-      "grossEquity": 1832632,
-      "benchmark": 1310097
+      "grossEquity": 1832631,
+      "benchmark": 1560693
     },
     {
       "date": "2025-01-09",
       "equity": 1724577,
       "grossEquity": 1834636,
-      "benchmark": 1324389
+      "benchmark": 1600906
     },
     {
       "date": "2025-01-16",
-      "equity": 1718280,
+      "equity": 1718279,
       "grossEquity": 1829241,
-      "benchmark": 1321174
+      "benchmark": 1592864
     },
     {
       "date": "2025-02-03",
-      "equity": 1716718,
-      "grossEquity": 1827910,
-      "benchmark": 1302216
+      "equity": 1716717,
+      "grossEquity": 1827909,
+      "benchmark": 1571256
     },
     {
       "date": "2025-02-10",
-      "equity": 1704678,
+      "equity": 1704677,
       "grossEquity": 1817585,
-      "benchmark": 1334201
+      "benchmark": 1600610
     },
     {
       "date": "2025-02-17",
       "equity": 1698002,
-      "grossEquity": 1812681,
-      "benchmark": 1348729
+      "grossEquity": 1812680,
+      "benchmark": 1605910
     },
     {
       "date": "2025-02-24",
       "equity": 1703466,
-      "grossEquity": 1818585,
-      "benchmark": 1352171
+      "grossEquity": 1818584,
+      "benchmark": 1599794
     },
     {
       "date": "2025-03-04",
       "equity": 1651843,
-      "grossEquity": 1770489,
-      "benchmark": 1296603
+      "grossEquity": 1770488,
+      "benchmark": 1523148
     },
     {
       "date": "2025-03-11",
       "equity": 1629113,
-      "grossEquity": 1748936,
-      "benchmark": 1266433
+      "grossEquity": 1748935,
+      "benchmark": 1484009
     },
     {
       "date": "2025-03-18",
       "equity": 1652753,
       "grossEquity": 1773947,
-      "benchmark": 1277942
+      "benchmark": 1490532
     },
     {
       "date": "2025-03-25",
       "equity": 1671289,
       "grossEquity": 1793021,
-      "benchmark": 1278029
+      "benchmark": 1505617
     },
     {
       "date": "2025-04-01",
       "equity": 1646780,
       "grossEquity": 1769673,
-      "benchmark": 1221050
+      "benchmark": 1437532
     },
     {
       "date": "2025-04-10",
-      "equity": 1590237,
-      "grossEquity": 1715026,
-      "benchmark": 1090216
+      "equity": 1581906,
+      "grossEquity": 1706650,
+      "benchmark": 1311147
     },
     {
       "date": "2025-04-17",
-      "equity": 1601677,
-      "grossEquity": 1727587,
-      "benchmark": 1109651
+      "equity": 1593284,
+      "grossEquity": 1719144,
+      "benchmark": 1309108
     },
     {
       "date": "2025-04-24",
-      "equity": 1601648,
-      "grossEquity": 1728558,
-      "benchmark": 1117689
+      "equity": 1593259,
+      "grossEquity": 1720111,
+      "benchmark": 1320116
     },
     {
       "date": "2025-05-02",
-      "equity": 1606375,
-      "grossEquity": 1734967,
-      "benchmark": 1192789
+      "equity": 1597936,
+      "grossEquity": 1726460,
+      "benchmark": 1414701
     },
     {
       "date": "2025-05-09",
-      "equity": 1607005,
-      "grossEquity": 1736049,
-      "benchmark": 1200099
+      "equity": 1598537,
+      "grossEquity": 1727512,
+      "benchmark": 1424893
     },
     {
       "date": "2025-05-16",
-      "equity": 1671483,
-      "grossEquity": 1801144,
-      "benchmark": 1253385
+      "equity": 1662672,
+      "grossEquity": 1792262,
+      "benchmark": 1492163
     },
     {
       "date": "2025-05-23",
-      "equity": 1671383,
-      "grossEquity": 1801166,
-      "benchmark": 1242400
+      "equity": 1662496,
+      "grossEquity": 1792206,
+      "benchmark": 1474632
     },
     {
       "date": "2025-06-02",
-      "equity": 1640356,
-      "grossEquity": 1771154,
-      "benchmark": 1205130
+      "equity": 1631690,
+      "grossEquity": 1762409,
+      "benchmark": 1434270
     },
     {
       "date": "2025-06-09",
-      "equity": 1657091,
-      "grossEquity": 1787889,
-      "benchmark": 1250321
+      "equity": 1648292,
+      "grossEquity": 1779011,
+      "benchmark": 1497871
     },
     {
       "date": "2025-06-16",
-      "equity": 1684416,
-      "grossEquity": 1815214,
-      "benchmark": 1265217
+      "equity": 1675488,
+      "grossEquity": 1806207,
+      "benchmark": 1538232
     },
     {
       "date": "2025-06-23",
-      "equity": 1684750,
-      "grossEquity": 1815772,
-      "benchmark": 1246977
+      "equity": 1675854,
+      "grossEquity": 1806795,
+      "benchmark": 1521191
     },
     {
       "date": "2025-06-30",
-      "equity": 1678384,
-      "grossEquity": 1810081,
-      "benchmark": 1277044
+      "equity": 1669577,
+      "grossEquity": 1801191,
+      "benchmark": 1577290
     },
     {
       "date": "2025-07-07",
-      "equity": 1677122,
-      "grossEquity": 1808820,
-      "benchmark": 1286954
+      "equity": 1668334,
+      "grossEquity": 1799948,
+      "benchmark": 1584139
     },
     {
       "date": "2025-07-14",
-      "equity": 1718860,
-      "grossEquity": 1851300,
-      "benchmark": 1297641
+      "equity": 1709815,
+      "grossEquity": 1842169,
+      "benchmark": 1608927
     },
     {
       "date": "2025-07-21",
-      "equity": 1782401,
-      "grossEquity": 1915805,
-      "benchmark": 1339275
+      "equity": 1772798,
+      "grossEquity": 1906112,
+      "benchmark": 1671831
     },
     {
       "date": "2025-07-28",
-      "equity": 1819785,
-      "grossEquity": 1954596,
-      "benchmark": 1343430
+      "equity": 1809895,
+      "grossEquity": 1944612,
+      "benchmark": 1676758
     },
     {
       "date": "2025-08-05",
-      "equity": 1884722,
-      "grossEquity": 2020790,
-      "benchmark": 1357638
+      "equity": 1874657,
+      "grossEquity": 2010617,
+      "benchmark": 1689896
     },
     {
       "date": "2025-08-12",
-      "equity": 1943881,
-      "grossEquity": 2080950,
-      "benchmark": 1386200
+      "equity": 1933465,
+      "grossEquity": 2070421,
+      "benchmark": 1737522
     },
     {
       "date": "2025-08-19",
-      "equity": 1987193,
-      "grossEquity": 2125496,
-      "benchmark": 1397397
+      "equity": 1976472,
+      "grossEquity": 2114663,
+      "benchmark": 1747376
     },
     {
       "date": "2025-08-26",
-      "equity": 2073678,
-      "grossEquity": 2212471,
-      "benchmark": 1394620
+      "equity": 2062504,
+      "grossEquity": 2201179,
+      "benchmark": 1732595
     },
     {
       "date": "2025-09-02",
-      "equity": 2074259,
-      "grossEquity": 2213140,
-      "benchmark": 1378076
+      "equity": 2063076,
+      "grossEquity": 2201838,
+      "benchmark": 1707961
     },
     {
       "date": "2025-09-09",
-      "equity": 2168267,
-      "grossEquity": 2307348,
-      "benchmark": 1426183
+      "equity": 2156631,
+      "grossEquity": 2295591,
+      "benchmark": 1770368
     },
     {
       "date": "2025-09-16",
-      "equity": 2098691,
-      "grossEquity": 2237772,
-      "benchmark": 1470622
+      "equity": 2087431,
+      "grossEquity": 2226391,
+      "benchmark": 1863977
     },
     {
       "date": "2025-09-23",
-      "equity": 2067543,
-      "grossEquity": 2208108,
-      "benchmark": 1506067
+      "equity": 2056405,
+      "grossEquity": 2196841,
+      "benchmark": 1919814
     },
     {
       "date": "2025-10-01",
-      "equity": 2059426,
-      "grossEquity": 2201561,
-      "benchmark": 1490892
+      "equity": 2048380,
+      "grossEquity": 2190374,
+      "benchmark": 1908318
     },
     {
       "date": "2025-10-09",
-      "equity": 2062248,
-      "grossEquity": 2206400,
-      "benchmark": 1566577
+      "equity": 2051243,
+      "grossEquity": 2195242,
+      "benchmark": 2023277
     },
     {
       "date": "2025-10-17",
-      "equity": 2047732,
-      "grossEquity": 2192647,
-      "benchmark": 1566602
+      "equity": 2036772,
+      "grossEquity": 2181529,
+      "benchmark": 2038058
     },
     {
       "date": "2025-10-27",
-      "equity": 2026941,
-      "grossEquity": 2173615,
-      "benchmark": 1606267
+      "equity": 2016074,
+      "grossEquity": 2162580,
+      "benchmark": 2095537
     },
     {
       "date": "2025-11-03",
-      "equity": 2068207,
-      "grossEquity": 2217647,
-      "benchmark": 1625831
+      "equity": 2057144,
+      "grossEquity": 2206399,
+      "benchmark": 2107033
     },
     {
       "date": "2025-11-10",
-      "equity": 2037416,
-      "grossEquity": 2187297,
-      "benchmark": 1599145
+      "equity": 2026542,
+      "grossEquity": 2176235,
+      "benchmark": 2080757
     },
     {
       "date": "2025-11-17",
-      "equity": 2003956,
-      "grossEquity": 2155066,
-      "benchmark": 1574919
+      "equity": 1993179,
+      "grossEquity": 2144094,
+      "benchmark": 2033131
     },
     {
       "date": "2025-11-24",
-      "equity": 1989693,
-      "grossEquity": 2142941,
-      "benchmark": 1520806
+      "equity": 1978999,
+      "grossEquity": 2132044,
+      "benchmark": 1955944
     },
     {
       "date": "2025-12-01",
-      "equity": 1987627,
-      "grossEquity": 2142049,
-      "benchmark": 1568907
+      "equity": 1976892,
+      "grossEquity": 2131106,
+      "benchmark": 2019993
     },
     {
       "date": "2025-12-08",
-      "equity": 1993051,
-      "grossEquity": 2147474,
-      "benchmark": 1624063
+      "equity": 1982279,
+      "grossEquity": 2136493,
+      "benchmark": 2092253
     },
     {
       "date": "2025-12-15",
-      "equity": 2025548,
-      "grossEquity": 2181024,
-      "benchmark": 1598997
+      "equity": 2014577,
+      "grossEquity": 2169837,
+      "benchmark": 2062692
     },
     {
       "date": "2025-12-22",
-      "equity": 2010941,
-      "grossEquity": 2167774,
-      "benchmark": 1615219
+      "equity": 2000047,
+      "grossEquity": 2156655,
+      "benchmark": 2082399
     },
     {
       "date": "2025-12-30",
-      "equity": 2029741,
-      "grossEquity": 2186878,
-      "benchmark": 1647207
+      "equity": 2018771,
+      "grossEquity": 2175680,
+      "benchmark": 2139878
     },
     {
       "date": "2026-01-07",
-      "equity": 2049250,
-      "grossEquity": 2206948,
-      "benchmark": 1746379
+      "equity": 2038178,
+      "grossEquity": 2195648,
+      "benchmark": 2294252
     },
     {
       "date": "2026-01-14",
-      "equity": 2136736,
-      "grossEquity": 2294708,
-      "benchmark": 1775431
+      "equity": 2125197,
+      "grossEquity": 2282941,
+      "benchmark": 2323813
     },
     {
       "date": "2026-01-21",
-      "equity": 2170273,
-      "grossEquity": 2328245,
-      "benchmark": 1792908
+      "equity": 2158473,
+      "grossEquity": 2316216,
+      "benchmark": 2359942
     },
     {
       "date": "2026-01-28",
-      "equity": 2193355,
-      "grossEquity": 2351498,
-      "benchmark": 1882274
+      "equity": 2181466,
+      "grossEquity": 2339378,
+      "benchmark": 2471527
     },
     {
       "date": "2026-02-04",
-      "equity": 2130286,
-      "grossEquity": 2290007,
-      "benchmark": 1852780
+      "equity": 2118751,
+      "grossEquity": 2278233,
+      "benchmark": 2428226
     },
     {
       "date": "2026-02-11",
-      "equity": 2150158,
-      "grossEquity": 2311453,
-      "benchmark": 1928286
+      "equity": 2138593,
+      "grossEquity": 2299643,
+      "benchmark": 2571455
     },
     {
       "date": "2026-03-02",
-      "equity": 2198768,
-      "grossEquity": 2362019,
-      "benchmark": 2013746
+      "equity": 2187007,
+      "grossEquity": 2350001,
+      "benchmark": 2676378
     },
     {
       "date": "2026-03-09",
-      "equity": 2046450,
-      "grossEquity": 2215512,
-      "benchmark": 1842487
+      "equity": 2035022,
+      "grossEquity": 2203811,
+      "benchmark": 2451542
     },
     {
       "date": "2026-03-16",
-      "equity": 2069035,
-      "grossEquity": 2242252,
-      "benchmark": 1913184
+      "equity": 2057573,
+      "grossEquity": 2230511,
+      "benchmark": 2518160
     },
     {
       "date": "2026-03-23",
-      "equity": 2043286,
-      "grossEquity": 2217602,
-      "benchmark": 1877608
+      "equity": 2031957,
+      "grossEquity": 2205988,
+      "benchmark": 2473193
     },
     {
       "date": "2026-03-30",
-      "equity": 2079909,
-      "grossEquity": 2258636,
-      "benchmark": 1865883
+      "equity": 2068339,
+      "grossEquity": 2246753,
+      "benchmark": 2461535
     },
     {
       "date": "2026-04-08",
-      "equity": 2092141,
-      "grossEquity": 2272818,
-      "benchmark": 1994598
+      "equity": 2080454,
+      "grossEquity": 2260810,
+      "benchmark": 2638072
     },
     {
       "date": "2026-04-15",
-      "equity": 2214249,
-      "grossEquity": 2394926,
-      "benchmark": 2107106
+      "equity": 2201802,
+      "grossEquity": 2382157,
+      "benchmark": 2802952
     },
     {
       "date": "2026-04-22",
-      "equity": 2393845,
-      "grossEquity": 2574521,
-      "benchmark": 2173456
+      "equity": 2380408,
+      "grossEquity": 2560764,
+      "benchmark": 2876232
     },
     {
       "date": "2026-04-29",
-      "equity": 2364263,
-      "grossEquity": 2545258,
-      "benchmark": 2255224
+      "equity": 2350951,
+      "grossEquity": 2531622,
+      "benchmark": 3022792
     },
     {
       "date": "2026-05-07",
-      "equity": 2468319,
-      "grossEquity": 2650266,
-      "benchmark": 2406149
+      "equity": 2454340,
+      "grossEquity": 2635956,
+      "benchmark": 3254289
     },
     {
       "date": "2026-05-14",
-      "equity": 2325451,
-      "grossEquity": 2507899,
-      "benchmark": 2395704
+      "equity": 2312309,
+      "grossEquity": 2494422,
+      "benchmark": 3199329
     },
     {
       "date": "2026-05-21",
-      "equity": 2301667,
-      "grossEquity": 2486331,
-      "benchmark": 2373696
+      "equity": 2288686,
+      "grossEquity": 2473004,
+      "benchmark": 3192667
     },
     {
       "date": "2026-05-28",
-      "equity": 2459367,
-      "grossEquity": 2644031,
-      "benchmark": 2503847
+      "equity": 2445481,
+      "grossEquity": 2629799,
+      "benchmark": 3347554
     },
     {
       "date": "2026-06-04",
-      "equity": 2497598,
-      "grossEquity": 2682454,
-      "benchmark": 2620960
+      "equity": 2483458,
+      "grossEquity": 2667968,
+      "benchmark": 3534085
     },
     {
       "date": "2026-06-11",
-      "equity": 2351311,
-      "grossEquity": 2536921,
-      "benchmark": 2475904
+      "equity": 2338037,
+      "grossEquity": 2523296,
+      "benchmark": 3325903
     },
     {
       "date": "2026-06-18",
-      "equity": 2478077,
-      "grossEquity": 2663687,
-      "benchmark": 2666160
+      "equity": 2463981,
+      "grossEquity": 2649240,
+      "benchmark": 3574055
     },
     {
       "date": "2026-06-26",
-      "equity": 2509504,
-      "grossEquity": 2699252,
-      "benchmark": 2557515
+      "equity": 2495318,
+      "grossEquity": 2684695,
+      "benchmark": 3434158
     },
     {
       "date": "2026-07-03",
-      "equity": 2602945,
-      "grossEquity": 2792728,
-      "benchmark": 2684259
+      "equity": 2588169,
+      "grossEquity": 2777580,
+      "benchmark": 3609030
     },
     {
       "date": "2026-07-13",
-      "equity": 2544141,
-      "grossEquity": 2735899,
-      "benchmark": 2603922
+      "equity": 2529691,
+      "grossEquity": 2721056,
+      "benchmark": 3530754
     },
     {
       "date": "2026-07-20",
-      "equity": 2446568,
-      "grossEquity": 2642018,
-      "benchmark": 2435752
+      "equity": 2432642,
+      "grossEquity": 2627680,
+      "benchmark": 3304253
     },
     {
       "date": "2026-07-27",
-      "equity": 2406183,
-      "grossEquity": 2605353,
-      "benchmark": 2503718
+      "equity": 2392414,
+      "grossEquity": 2591163,
+      "benchmark": 3399761
     },
     {
       "date": "2026-08-03",
-      "equity": 2310949,
-      "grossEquity": 2515021,
-      "benchmark": 2489500
+      "equity": 2297716,
+      "grossEquity": 2501338,
+      "benchmark": 3418192
     },
     {
       "date": "2026-08-10",
-      "equity": 2393860,
-      "grossEquity": 2598415,
-      "benchmark": 2578000
+      "equity": 2380608,
+      "grossEquity": 2584707,
+      "benchmark": 3493594
     },
     {
       "date": "2026-08-17",
-      "equity": 2497194,
-      "grossEquity": 2703251,
-      "benchmark": 2631277
+      "equity": 2483624,
+      "grossEquity": 2689217,
+      "benchmark": 3567319
     },
     {
       "date": "2026-08-24",
-      "equity": 2490472,
-      "grossEquity": 2697067,
-      "benchmark": 2568449
+      "equity": 2477065,
+      "grossEquity": 2683186,
+      "benchmark": 3478513
     },
     {
       "date": "2026-08-31",
-      "equity": 2486255,
-      "grossEquity": 2693605,
-      "benchmark": 2646839
+      "equity": 2472833,
+      "grossEquity": 2679706,
+      "benchmark": 3560617
     },
     {
       "date": "2026-09-07",
-      "equity": 2467778,
-      "grossEquity": 2676778,
-      "benchmark": 2715568
+      "equity": 2454424,
+      "grossEquity": 2662938,
+      "benchmark": 3682935
     },
     {
       "date": "2026-09-14",
-      "equity": 2389884,
-      "grossEquity": 2599731,
-      "benchmark": 2631579
+      "equity": 2376706,
+      "grossEquity": 2586061,
+      "benchmark": 3582400
     },
     {
       "date": "2026-09-21",
-      "equity": 2409593,
-      "grossEquity": 2622962,
-      "benchmark": 2738094
+      "equity": 2396435,
+      "grossEquity": 2609286,
+      "benchmark": 3731527
     },
     {
       "date": "2026-09-30",
-      "equity": 2373749,
-      "grossEquity": 2589074,
-      "benchmark": 2750791
+      "equity": 2360704,
+      "grossEquity": 2575501,
+      "benchmark": 3754985
     },
     {
       "date": "2026-10-07",
-      "equity": 2374193,
-      "grossEquity": 2589518,
-      "benchmark": 2857876
+      "equity": 2361002,
+      "grossEquity": 2575800,
+      "benchmark": 3889032
     },
     {
       "date": "2026-10-15",
-      "equity": 2296053,
-      "grossEquity": 2514264,
-      "benchmark": 2695118
+      "equity": 2283229,
+      "grossEquity": 2500908,
+      "benchmark": 3649423
     },
     {
       "date": "2026-10-22",
-      "equity": 2272953,
-      "grossEquity": 2494383,
-      "benchmark": 2641844
+      "equity": 2260269,
+      "grossEquity": 2481142,
+      "benchmark": 3582400
     },
     {
       "date": "2026-11-02",
-      "equity": 2247192,
-      "grossEquity": 2470492,
-      "benchmark": 2577505
+      "equity": 2234680,
+      "grossEquity": 2457414,
+      "benchmark": 3488567
     },
     {
       "date": "2026-11-09",
-      "equity": 2233652,
-      "grossEquity": 2457856,
-      "benchmark": 2390537
+      "equity": 2221222,
+      "grossEquity": 2444856,
+      "benchmark": 3265714
     },
     {
       "date": "2026-11-16",
-      "equity": 2233652,
-      "grossEquity": 2457856,
-      "benchmark": 2354868
+      "equity": 2221222,
+      "grossEquity": 2444856,
+      "benchmark": 3232202
     },
     {
       "date": "2026-11-23",
-      "equity": 2233652,
-      "grossEquity": 2457856,
-      "benchmark": 2112256
+      "equity": 2221222,
+      "grossEquity": 2444856,
+      "benchmark": 2915517
     },
     {
       "date": "2026-11-30",
-      "equity": 2233652,
-      "grossEquity": 2457856,
-      "benchmark": 2312014
+      "equity": 2221222,
+      "grossEquity": 2444856,
+      "benchmark": 3180259
     }
   ],
   "independent3M": {
@@ -3910,10 +3911,10 @@
       "totalPeriods": 20,
       "positivePeriods": 11,
       "positiveRatePct": 55.0,
-      "beatBenchmarkCount": 10,
+      "beatBenchmarkCount": 9,
       "avgReturnPct": 4.31,
       "medianReturnPct": 0.24,
-      "avgBenchmarkPct": 4.37,
+      "avgBenchmarkPct": 6.25,
       "bestReturnPct": 21.65,
       "worstReturnPct": -7.23,
       "avgMddPct": -5.94
@@ -3924,7 +3925,7 @@
         "startEquity": 1000000,
         "endEquity": 969540,
         "returnPct": -3.05,
-        "benchmarkPct": 1.29,
+        "benchmarkPct": 2.56,
         "mddPct": -5.69,
         "tradesCount": 19,
         "winRatePct": 21.1,
@@ -3952,7 +3953,7 @@
         "startEquity": 1000000,
         "endEquity": 994318,
         "returnPct": -0.57,
-        "benchmarkPct": -7.19,
+        "benchmarkPct": -8.47,
         "mddPct": -4.29,
         "tradesCount": 18,
         "winRatePct": 33.3,
@@ -3977,7 +3978,7 @@
         "startEquity": 1000000,
         "endEquity": 1004265,
         "returnPct": 0.43,
-        "benchmarkPct": -11.19,
+        "benchmarkPct": -8.61,
         "mddPct": -3.58,
         "tradesCount": 15,
         "winRatePct": 46.7,
@@ -4000,7 +4001,7 @@
         "startEquity": 1000000,
         "endEquity": 943080,
         "returnPct": -5.69,
-        "benchmarkPct": -2.65,
+        "benchmarkPct": -2.06,
         "mddPct": -7.65,
         "tradesCount": 17,
         "winRatePct": 17.6,
@@ -4027,7 +4028,7 @@
         "startEquity": 1000000,
         "endEquity": 1135301,
         "returnPct": 13.53,
-        "benchmarkPct": 5.4,
+        "benchmarkPct": 5.26,
         "mddPct": -2.93,
         "tradesCount": 11,
         "winRatePct": 72.7,
@@ -4050,7 +4051,7 @@
         "startEquity": 1000000,
         "endEquity": 1216500,
         "returnPct": 21.65,
-        "benchmarkPct": 6.65,
+        "benchmarkPct": 6.2,
         "mddPct": -3.11,
         "tradesCount": 17,
         "winRatePct": 58.8,
@@ -4075,7 +4076,7 @@
         "startEquity": 1000000,
         "endEquity": 1150527,
         "returnPct": 15.05,
-        "benchmarkPct": -0.68,
+        "benchmarkPct": 0.34,
         "mddPct": -6.28,
         "tradesCount": 17,
         "winRatePct": 47.1,
@@ -4099,9 +4100,9 @@
       {
         "period": "2023-08-29 ~ 2023-11-27",
         "startEquity": 1000000,
-        "endEquity": 973664,
+        "endEquity": 973663,
         "returnPct": -2.63,
-        "benchmarkPct": 3.09,
+        "benchmarkPct": 3.41,
         "mddPct": -6.79,
         "tradesCount": 24,
         "winRatePct": 37.5,
@@ -4126,7 +4127,7 @@
         "startEquity": 1000000,
         "endEquity": 1145329,
         "returnPct": 14.53,
-        "benchmarkPct": 9.27,
+        "benchmarkPct": 12.23,
         "mddPct": -1.84,
         "tradesCount": 13,
         "winRatePct": 53.8,
@@ -4149,7 +4150,7 @@
         "startEquity": 1000000,
         "endEquity": 1035870,
         "returnPct": 3.59,
-        "benchmarkPct": 15.64,
+        "benchmarkPct": 20.65,
         "mddPct": -8.71,
         "tradesCount": 17,
         "winRatePct": 29.4,
@@ -4175,7 +4176,7 @@
         "startEquity": 1000000,
         "endEquity": 960937,
         "returnPct": -3.91,
-        "benchmarkPct": 1.75,
+        "benchmarkPct": 5.18,
         "mddPct": -10.9,
         "tradesCount": 17,
         "winRatePct": 41.2,
@@ -4202,7 +4203,7 @@
         "startEquity": 1000000,
         "endEquity": 963865,
         "returnPct": -3.61,
-        "benchmarkPct": 3.44,
+        "benchmarkPct": 6.59,
         "mddPct": -4.82,
         "tradesCount": 17,
         "winRatePct": 23.5,
@@ -4226,7 +4227,7 @@
         "startEquity": 1000000,
         "endEquity": 1000621,
         "returnPct": 0.06,
-        "benchmarkPct": 3.91,
+        "benchmarkPct": 4.77,
         "mddPct": -2.77,
         "tradesCount": 17,
         "winRatePct": 35.3,
@@ -4248,7 +4249,7 @@
         "startEquity": 1000000,
         "endEquity": 968111,
         "returnPct": -3.19,
-        "benchmarkPct": -7.51,
+        "benchmarkPct": -6.71,
         "mddPct": -7.61,
         "tradesCount": 26,
         "winRatePct": 30.8,
@@ -4274,7 +4275,7 @@
         "startEquity": 1000000,
         "endEquity": 1160218,
         "returnPct": 16.02,
-        "benchmarkPct": 13.78,
+        "benchmarkPct": 18.56,
         "mddPct": -2.11,
         "tradesCount": 14,
         "winRatePct": 42.9,
@@ -4299,7 +4300,7 @@
         "startEquity": 1000000,
         "endEquity": 968698,
         "returnPct": -3.13,
-        "benchmarkPct": 9.05,
+        "benchmarkPct": 12.89,
         "mddPct": -4.71,
         "tradesCount": 18,
         "winRatePct": 11.1,
@@ -4324,7 +4325,7 @@
         "startEquity": 1000000,
         "endEquity": 1086067,
         "returnPct": 8.61,
-        "benchmarkPct": 25.49,
+        "benchmarkPct": 30.06,
         "mddPct": -5.32,
         "tradesCount": 14,
         "winRatePct": 50.0,
@@ -4348,7 +4349,7 @@
         "startEquity": 1000000,
         "endEquity": 1147626,
         "returnPct": 14.76,
-        "benchmarkPct": 25.77,
+        "benchmarkPct": 26.95,
         "mddPct": -9.56,
         "tradesCount": 27,
         "winRatePct": 33.3,
@@ -4376,7 +4377,7 @@
         "startEquity": 1000000,
         "endEquity": 1110831,
         "returnPct": 11.08,
-        "benchmarkPct": 2.84,
+        "benchmarkPct": 4.33,
         "mddPct": -11.97,
         "tradesCount": 22,
         "winRatePct": 31.8,
@@ -4402,7 +4403,7 @@
         "startEquity": 1000000,
         "endEquity": 927692,
         "returnPct": -7.23,
-        "benchmarkPct": -10.8,
+        "benchmarkPct": -9.1,
         "mddPct": -8.09,
         "tradesCount": 22,
         "winRatePct": 4.5,
@@ -4431,12 +4432,12 @@
       "positivePeriods": 6,
       "positiveRatePct": 60.0,
       "beatBenchmarkCount": 6,
-      "avgReturnPct": 9.11,
+      "avgReturnPct": 9.06,
       "medianReturnPct": 6.3,
-      "avgBenchmarkPct": 10.28,
+      "avgBenchmarkPct": 14.32,
       "bestReturnPct": 36.75,
       "worstReturnPct": -6.45,
-      "avgMddPct": -9.44
+      "avgMddPct": -9.48
     },
     "cohorts": [
       {
@@ -4444,7 +4445,7 @@
         "startEquity": 1000000,
         "endEquity": 968994,
         "returnPct": -3.1,
-        "benchmarkPct": -4.69,
+        "benchmarkPct": -4.8,
         "mddPct": -9.12,
         "tradesCount": 35,
         "winRatePct": 25.7,
@@ -4472,7 +4473,7 @@
         "startEquity": 1000000,
         "endEquity": 958277,
         "returnPct": -4.17,
-        "benchmarkPct": -13.39,
+        "benchmarkPct": -10.33,
         "mddPct": -7.03,
         "tradesCount": 23,
         "winRatePct": 30.4,
@@ -4499,7 +4500,7 @@
         "startEquity": 1000000,
         "endEquity": 1367508,
         "returnPct": 36.75,
-        "benchmarkPct": 13.1,
+        "benchmarkPct": 12.31,
         "mddPct": -3.3,
         "tradesCount": 28,
         "winRatePct": 57.1,
@@ -4526,7 +4527,7 @@
         "startEquity": 1000000,
         "endEquity": 1099117,
         "returnPct": 9.91,
-        "benchmarkPct": 3.1,
+        "benchmarkPct": 4.34,
         "mddPct": -9.81,
         "tradesCount": 39,
         "winRatePct": 35.9,
@@ -4554,7 +4555,7 @@
         "startEquity": 1000000,
         "endEquity": 1208007,
         "returnPct": 20.8,
-        "benchmarkPct": 25.73,
+        "benchmarkPct": 34.84,
         "mddPct": -9.34,
         "tradesCount": 28,
         "winRatePct": 39.3,
@@ -4582,7 +4583,7 @@
         "startEquity": 1000000,
         "endEquity": 935480,
         "returnPct": -6.45,
-        "benchmarkPct": 4.99,
+        "benchmarkPct": 11.62,
         "mddPct": -13.03,
         "tradesCount": 32,
         "winRatePct": 25.0,
@@ -4608,13 +4609,13 @@
       {
         "period": "2024-11-26 ~ 2025-05-26",
         "startEquity": 1000000,
-        "endEquity": 974081,
-        "returnPct": -2.59,
-        "benchmarkPct": -5.04,
-        "mddPct": -10.07,
+        "endEquity": 969072,
+        "returnPct": -3.09,
+        "benchmarkPct": -3.53,
+        "mddPct": -10.54,
         "tradesCount": 40,
         "winRatePct": 32.5,
-        "stopLossCount": 33,
+        "stopLossCount": 34,
         "selectedStocks": [
           "1503 士電",
           "1513 中興電",
@@ -4637,7 +4638,7 @@
         "startEquity": 1000000,
         "endEquity": 1117246,
         "returnPct": 11.72,
-        "benchmarkPct": 24.22,
+        "benchmarkPct": 33.97,
         "mddPct": -11.13,
         "tradesCount": 30,
         "winRatePct": 30.0,
@@ -4664,7 +4665,7 @@
         "startEquity": 1000000,
         "endEquity": 1255342,
         "returnPct": 25.53,
-        "benchmarkPct": 62.17,
+        "benchmarkPct": 69.38,
         "mddPct": -9.55,
         "tradesCount": 39,
         "winRatePct": 33.3,
@@ -4691,7 +4692,7 @@
         "startEquity": 1000000,
         "endEquity": 1026964,
         "returnPct": 2.7,
-        "benchmarkPct": -7.43,
+        "benchmarkPct": -4.62,
         "mddPct": -11.97,
         "tradesCount": 40,
         "winRatePct": 17.5,

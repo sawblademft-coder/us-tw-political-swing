@@ -520,7 +520,7 @@
           <div class="w-foot"><span id="btGrossInfo">扣成本前 -</span><span id="btFinalEq">-</span></div>
         </div>
         <div class="widget w-black">
-          <div class="w-head"><span>同期加權指數 (^TWII)</span><span>BENCHMARK</span></div>
+          <div class="w-head"><span>同期 0050 含息基準</span><span>0050.TW ADJ</span></div>
           <div id="btBenchRet" class="w-val">-</div>
           <div class="w-foot"><span>大盤最大回撤</span><span id="btBmMDD">-</span></div>
         </div>
@@ -1160,7 +1160,7 @@
       const bt = state.backtestData;
       if (!bt) return;
       document.getElementById('btWindowLabel').textContent = `回測區間：${bt.window}`;
-      document.getElementById('btMethodLabel').innerHTML = `口徑：<b>${bt.methodology || 't+1 開盤成交｜adjclose｜含成本'}</b>（總交易成本：$${Number(bt.totalCostsPaid || 0).toLocaleString()}）`;
+      document.getElementById('btMethodLabel').innerHTML = `資料來源：<b>${bt.dataSource || 'Yahoo Finance Chart API v8 (第三方)'}</b>｜口徑：<b>${bt.methodology || ''}</b>（總交易成本：$${Number(bt.totalCostsPaid || 0).toLocaleString()}）`;
       document.getElementById('btTotalRet').textContent = `${bt.totalReturnPct >= 0 ? '+' : ''}${bt.totalReturnPct}%`;
       document.getElementById('btGrossInfo').textContent = `扣成本前 +${bt.grossReturnPct || '-'}%`;
       document.getElementById('btFinalEq').textContent = `$${Number(bt.finalEquity).toLocaleString()}`;

@@ -1,15 +1,17 @@
 {
-  "generatedAt": "2026-11-30 10:58:11",
+  "generatedAt": "2026-11-30 11:03:08",
   "backtestScript": "scraper/run_backtest_5y.py",
   "outputFile": "data/backtest_5y.json",
-  "outputSha256": "fa83338c33de37939a99274b8a139d84a963ef2f2e91def552a87cb3ac6ffbd1",
+  "outputSha256": "248c9d280778d91f64a245f2765418aab761ee7ce5431ac34dcf32a0e5e0861c",
   "window": "2021-11-30 ~ 2026-11-30",
   "tradingDaysInWindow": 1211,
   "primaryDataSource": "Yahoo Finance Chart API v8 (Non-TWSE)",
   "benchmarkSource": {
-    "symbol": "^TWII",
-    "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/^TWII?range=6y&interval=1d",
-    "note": "Price Return Index (excludes cash dividends)"
+    "primarySymbol": "0050.TW",
+    "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/0050.TW?range=6y&interval=1d",
+    "rawSha256": "d03c70f537fae5d002428a8352ecee296cf54b4f41fe267b0bf8ce2515c9bb91",
+    "note": "Total Return ETF proxy (adjclose dividend-adjusted, fair comparison with strategy)",
+    "secondaryPriceIndex": "^TWII"
   },
   "adjustmentMethod": "Per-bar adjclose/close ratio applied to open/high/low/close",
   "symbols": [
@@ -20,6 +22,8 @@
       "yahooSymbol": "2330.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2330.TW?range=6y&interval=1d",
+      "rawSha256": "593df086ba135edd10d8fcbe94b936e6dbd9d8b7ebb864e6ba89258519209ccd",
+      "rawBytes": 92382,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
@@ -28,7 +32,7 @@
         "raw_close": 2225.0,
         "adj_open": 2225.0,
         "adj_close": 2225.0,
-        "volume": 11194385
+        "volume": 11545180
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -39,6 +43,8 @@
       "yahooSymbol": "3711.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/3711.TW?range=6y&interval=1d",
+      "rawSha256": "07627e1986ae83c9da57cd9b050a124df5fd38e9cd0115c8d8bd997bbe8f7904",
+      "rawBytes": 98063,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
@@ -47,7 +53,7 @@
         "raw_close": 550.0,
         "adj_open": 539.0,
         "adj_close": 550.0,
-        "volume": 10718546
+        "volume": 10834246
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -58,15 +64,17 @@
       "yahooSymbol": "2382.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2382.TW?range=6y&interval=1d",
+      "rawSha256": "8eae550c22d28a14fb56fbf28b9499184a7f601e51005a69c7472de3800aeb85",
+      "rawBytes": 109733,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
       "sampleLatestBar": {
         "date": "2026-11-30",
-        "raw_close": 275.5,
+        "raw_close": 275.0,
         "adj_open": 283.5,
-        "adj_close": 275.5,
-        "volume": 2598224
+        "adj_close": 275.0,
+        "volume": 2729965
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -77,15 +85,17 @@
       "yahooSymbol": "2059.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2059.TW?range=6y&interval=1d",
+      "rawSha256": "d032cdec4dcdbe9b9992ed2c7bcebec968e3feaf21bc4a704060fdb5cbdc15fa",
+      "rawBytes": 90704,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
       "sampleLatestBar": {
         "date": "2026-11-30",
-        "raw_close": 7330.0,
+        "raw_close": 7310.0,
         "adj_open": 7650.0,
-        "adj_close": 7330.0,
-        "volume": 329231
+        "adj_close": 7310.0,
+        "volume": 334508
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -96,15 +106,17 @@
       "yahooSymbol": "1519.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1519.TW?range=6y&interval=1d",
+      "rawSha256": "c426d068cfb3892df5f22f0883985240fc871b72d9b75e7357d27264d70af5e8",
+      "rawBytes": 155077,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
       "sampleLatestBar": {
         "date": "2026-11-30",
-        "raw_close": 524.0,
+        "raw_close": 525.0,
         "adj_open": 508.0,
-        "adj_close": 524.0,
-        "volume": 1084733
+        "adj_close": 525.0,
+        "volume": 1095209
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -115,6 +127,8 @@
       "yahooSymbol": "1503.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1503.TW?range=6y&interval=1d",
+      "rawSha256": "a00c2750aea019d9cea1c62dcaae8c9789f48749f43a1c81e6a7b65709143dfb",
+      "rawBytes": 110906,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
@@ -123,7 +137,7 @@
         "raw_close": 165.5,
         "adj_open": 164.0,
         "adj_close": 165.5,
-        "volume": 665423
+        "volume": 667562
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -134,6 +148,8 @@
       "yahooSymbol": "1513.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1513.TW?range=6y&interval=1d",
+      "rawSha256": "8c179ff8020a55fa16e0e2b5c1b97180bb83a63f77bc4d5fd6a9083838bd4921",
+      "rawBytes": 110919,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
@@ -142,7 +158,7 @@
         "raw_close": 141.5,
         "adj_open": 140.5,
         "adj_close": 141.5,
-        "volume": 1229636
+        "volume": 1233954
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -153,15 +169,17 @@
       "yahooSymbol": "1514.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1514.TW?range=6y&interval=1d",
+      "rawSha256": "be78c5b84c7dee6136c82f7da807bf6718c48a76b8b4e6b5e57d54cfe5dc73ea",
+      "rawBytes": 159289,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
       "sampleLatestBar": {
         "date": "2026-11-30",
-        "raw_close": 80.3,
+        "raw_close": 80.2,
         "adj_open": 78.6,
-        "adj_close": 80.3,
-        "volume": 608749
+        "adj_close": 80.2,
+        "volume": 612122
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -172,15 +190,17 @@
       "yahooSymbol": "2634.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2634.TW?range=6y&interval=1d",
+      "rawSha256": "97cb90e19d2660a59f3c15bbd5751b44480e316260873e25d2f3c9a17a181a4a",
+      "rawBytes": 145815,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
       "sampleLatestBar": {
         "date": "2026-11-30",
-        "raw_close": 48.7,
+        "raw_close": 48.75,
         "adj_open": 48.9,
-        "adj_close": 48.7,
-        "volume": 1899478
+        "adj_close": 48.75,
+        "volume": 1902521
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -191,6 +211,8 @@
       "yahooSymbol": "6829.TWO",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/6829.TWO?range=6y&interval=1d",
+      "rawSha256": "842a73689ae261206ef37f6b5045b9c3cc994f3be858e5c3f3660f547ae8fb26",
+      "rawBytes": 87039,
       "barsCount": 1255,
       "firstDate": "2021-09-29",
       "lastDate": "2026-11-30",
@@ -210,6 +232,8 @@
       "yahooSymbol": "8033.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/8033.TW?range=6y&interval=1d",
+      "rawSha256": "dc08115662451539a9056e193b636376042aa928b4bfc1db6183d0243c98330b",
+      "rawBytes": 131351,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
@@ -218,7 +242,7 @@
         "raw_close": 116.0,
         "adj_open": 119.0,
         "adj_close": 116.0,
-        "volume": 1041734
+        "volume": 1045734
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -229,15 +253,17 @@
       "yahooSymbol": "3680.TWO",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/3680.TWO?range=6y&interval=1d",
+      "rawSha256": "e4ad0c4eb2bb13f39bc883fb1d6aec3be742c591d62357101fb8745593f44115",
+      "rawBytes": 123504,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
       "sampleLatestBar": {
         "date": "2026-11-30",
-        "raw_close": 367.0,
+        "raw_close": 367.5,
         "adj_open": 365.0,
-        "adj_close": 367.0,
-        "volume": 373146
+        "adj_close": 367.5,
+        "volume": 374351
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -248,6 +274,8 @@
       "yahooSymbol": "2404.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2404.TW?range=6y&interval=1d",
+      "rawSha256": "a20282198ac6a089549e2edf5bff133007f472c8bc312da2512c3d67ecd2f165",
+      "rawBytes": 89466,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
@@ -256,7 +284,7 @@
         "raw_close": 973.0,
         "adj_open": 951.0,
         "adj_close": 973.0,
-        "volume": 716667
+        "volume": 721894
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -267,15 +295,17 @@
       "yahooSymbol": "6196.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/6196.TW?range=6y&interval=1d",
+      "rawSha256": "f177a1599d297618d4fbff3526348b33af33f4a1f82286558c0fcdc420e9235d",
+      "rawBytes": 89089,
       "barsCount": 1456,
       "firstDate": "2020-11-30",
       "lastDate": "2026-11-30",
       "sampleLatestBar": {
         "date": "2026-11-30",
-        "raw_close": 358.5,
+        "raw_close": 358.0,
         "adj_open": 347.0,
-        "adj_close": 358.5,
-        "volume": 551435
+        "adj_close": 358.0,
+        "volume": 562847
       },
       "missingTradingDaysIn5YWindow": 0
     }
