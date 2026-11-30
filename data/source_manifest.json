@@ -1,0 +1,283 @@
+{
+  "generatedAt": "2026-11-30 10:58:11",
+  "backtestScript": "scraper/run_backtest_5y.py",
+  "outputFile": "data/backtest_5y.json",
+  "outputSha256": "fa83338c33de37939a99274b8a139d84a963ef2f2e91def552a87cb3ac6ffbd1",
+  "window": "2021-11-30 ~ 2026-11-30",
+  "tradingDaysInWindow": 1211,
+  "primaryDataSource": "Yahoo Finance Chart API v8 (Non-TWSE)",
+  "benchmarkSource": {
+    "symbol": "^TWII",
+    "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/^TWII?range=6y&interval=1d",
+    "note": "Price Return Index (excludes cash dividends)"
+  },
+  "adjustmentMethod": "Per-bar adjclose/close ratio applied to open/high/low/close",
+  "symbols": [
+    {
+      "twSymbol": "2330",
+      "name": "台積電",
+      "market": "TWSE",
+      "yahooSymbol": "2330.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2330.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 2225.0,
+        "adj_open": 2225.0,
+        "adj_close": 2225.0,
+        "volume": 11194385
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "3711",
+      "name": "日月光投控",
+      "market": "TWSE",
+      "yahooSymbol": "3711.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/3711.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 550.0,
+        "adj_open": 539.0,
+        "adj_close": 550.0,
+        "volume": 10718546
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "2382",
+      "name": "廣達",
+      "market": "TWSE",
+      "yahooSymbol": "2382.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2382.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 275.5,
+        "adj_open": 283.5,
+        "adj_close": 275.5,
+        "volume": 2598224
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "2059",
+      "name": "川湖",
+      "market": "TWSE",
+      "yahooSymbol": "2059.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2059.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 7330.0,
+        "adj_open": 7650.0,
+        "adj_close": 7330.0,
+        "volume": 329231
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "1519",
+      "name": "華城",
+      "market": "TWSE",
+      "yahooSymbol": "1519.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1519.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 524.0,
+        "adj_open": 508.0,
+        "adj_close": 524.0,
+        "volume": 1084733
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "1503",
+      "name": "士電",
+      "market": "TWSE",
+      "yahooSymbol": "1503.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1503.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 165.5,
+        "adj_open": 164.0,
+        "adj_close": 165.5,
+        "volume": 665423
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "1513",
+      "name": "中興電",
+      "market": "TWSE",
+      "yahooSymbol": "1513.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1513.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 141.5,
+        "adj_open": 140.5,
+        "adj_close": 141.5,
+        "volume": 1229636
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "1514",
+      "name": "亞力",
+      "market": "TWSE",
+      "yahooSymbol": "1514.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1514.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 80.3,
+        "adj_open": 78.6,
+        "adj_close": 80.3,
+        "volume": 608749
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "2634",
+      "name": "漢翔",
+      "market": "TWSE",
+      "yahooSymbol": "2634.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2634.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 48.7,
+        "adj_open": 48.9,
+        "adj_close": 48.7,
+        "volume": 1899478
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "6829",
+      "name": "千附精密",
+      "market": "TPEX",
+      "yahooSymbol": "6829.TWO",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/6829.TWO?range=6y&interval=1d",
+      "barsCount": 1255,
+      "firstDate": "2021-09-29",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 150.5,
+        "adj_open": 151.5,
+        "adj_close": 150.5,
+        "volume": 99394
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "8033",
+      "name": "雷虎",
+      "market": "TWSE",
+      "yahooSymbol": "8033.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/8033.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 116.0,
+        "adj_open": 119.0,
+        "adj_close": 116.0,
+        "volume": 1041734
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "3680",
+      "name": "家登",
+      "market": "TPEX",
+      "yahooSymbol": "3680.TWO",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/3680.TWO?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 367.0,
+        "adj_open": 365.0,
+        "adj_close": 367.0,
+        "volume": 373146
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "2404",
+      "name": "漢唐",
+      "market": "TWSE",
+      "yahooSymbol": "2404.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2404.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 973.0,
+        "adj_open": 951.0,
+        "adj_close": 973.0,
+        "volume": 716667
+      },
+      "missingTradingDaysIn5YWindow": 0
+    },
+    {
+      "twSymbol": "6196",
+      "name": "帆宣",
+      "market": "TWSE",
+      "yahooSymbol": "6196.TW",
+      "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/6196.TW?range=6y&interval=1d",
+      "barsCount": 1456,
+      "firstDate": "2020-11-30",
+      "lastDate": "2026-11-30",
+      "sampleLatestBar": {
+        "date": "2026-11-30",
+        "raw_close": 358.5,
+        "adj_open": 347.0,
+        "adj_close": 358.5,
+        "volume": 551435
+      },
+      "missingTradingDaysIn5YWindow": 0
+    }
+  ]
+}

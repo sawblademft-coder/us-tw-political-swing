@@ -7,6 +7,7 @@
 5. 同步產出 data/tw_sparklines.json (近 15 日 K 線 O/H/L/C) 供前端 Watchlist 繪製迷你 K 線
 """
 
+import hashlib
 import json
 import math
 import os
@@ -266,12 +267,33 @@ def run_backtest() -> Dict[str, Any]:
     print("[INFO] Fetching 6y adjusted historical bars for 14 TW stocks + ^TWII...")
     price_db: Dict[str, Dict[str, Dict[str, Any]]] = {}
     sparklines: Dict[str, List[Dict[str, Any]]] = {}
+    source_records: List[Dict[str, Any]] = []
     all_dates_set = set()
 
     for item in UNIVERSE:
         suffix = ".TWO" if item["market"] == "TPEX" else ".TW"
-        bars = fetch_yahoo_history(f"{item['sym']}{suffix}")
+        y_sym = f"{item['sym']}{suffix}"
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{y_sym}?range=6y&interval=1d"
+        bars = fetch_yahoo_history(y_sym)
         price_db[item["sym"]] = {b["date"]: b for b in bars}
+        source_records.append({
+            "twSymbol": item["sym"],
+            "name": item["name"],
+            "market": item["market"],
+            "yahooSymbol": y_sym,
+            "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
+            "apiUrl": url,
+            "barsCount": len(bars),
+            "firstDate": bars[0]["date"] if bars else None,
+            "lastDate": bars[-1]["date"] if bars else None,
+            "sampleLatestBar": {
+                "date": bars[-1]["date"],
+                "raw_close": round(bars[-1]["raw_close"], 2),
+                "adj_open": round(bars[-1]["open"], 2),
+                "adj_close": round(bars[-1]["close"], 2),
+                "volume": int(bars[-1]["vol"]),
+            } if bars else None,
+        })
         sparklines[item["sym"]] = [
             {
                 "d": b["date"],
@@ -493,6 +515,8 @@ def run_backtest() -> Dict[str, Any]:
 
     result = {
         "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "dataSource": "Yahoo Finance Chart API v8 (非 TWSE 官方逐筆歷史檔)",
+        "benchmarkNote": "^TWII 為台灣加權股價指數（不含息價格指數），策略採 adjclose 還原除權息",
         "methodology": "t+1 開盤成交｜adjclose 還原除權息｜28折手續費+0.3%證交稅+0.1%滑價",
         "window": f"{sim_dates[0]} ~ {sim_dates[-1]}",
         "initialCapital": int(initial_capital),
@@ -521,7 +545,36 @@ def run_backtest() -> Dict[str, Any]:
     out_path = os.path.join("data", "backtest_5y.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
-    print(f"[DONE] Net: {result['totalReturnPct']}% (Gross: {result['grossReturnPct']}%) | Sharpe: {strat_metrics['sharpe']} | MDD: {result['maxDrawdownPct']}%")
+
+    with open(out_path, "rb") as f:
+        bt_sha256 = hashlib.sha256(f.read()).hexdigest()
+
+    for rec in source_records:
+        sym = rec["twSymbol"]
+        missing_in_window = sum(1 for d in sim_dates if d not in price_db[sym])
+        rec["missingTradingDaysIn5YWindow"] = missing_in_window
+
+    manifest = {
+        "generatedAt": result["generatedAt"],
+        "backtestScript": "scraper/run_backtest_5y.py",
+        "outputFile": "data/backtest_5y.json",
+        "outputSha256": bt_sha256,
+        "window": result["window"],
+        "tradingDaysInWindow": len(sim_dates),
+        "primaryDataSource": "Yahoo Finance Chart API v8 (Non-TWSE)",
+        "benchmarkSource": {
+            "symbol": "^TWII",
+            "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/^TWII?range=6y&interval=1d",
+            "note": "Price Return Index (excludes cash dividends)",
+        },
+        "adjustmentMethod": "Per-bar adjclose/close ratio applied to open/high/low/close",
+        "symbols": source_records,
+    }
+    manifest_path = os.path.join("data", "source_manifest.json")
+    with open(manifest_path, "w", encoding="utf-8") as mf:
+        json.dump(manifest, mf, ensure_ascii=False, indent=2)
+
+    print(f"[DONE] Net: {result['totalReturnPct']}% (Gross: {result['grossReturnPct']}%) | Sharpe: {strat_metrics['sharpe']} | MDD: {result['maxDrawdownPct']}% | SHA256: {bt_sha256[:12]}")
     return result
 
 
