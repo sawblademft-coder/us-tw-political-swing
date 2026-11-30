@@ -20,7 +20,7 @@
 3. 回到試算表 `Config` 分頁，填入你的：
    - `LINE_CHANNEL_ACCESS_TOKEN`（可沿用盤後零股同一組）
    - `LINE_USER_ID`（可沿用盤後零股同一組）
-   - （建議修改）`ACCESS_PIN`（預設 `2400`）與 `INGEST_TOKEN`（預設 `ustw-sync-2026-secret`）
+   - `ACCESS_PIN` 與 `INGEST_TOKEN`（請務必自行設定高強度隨機字串，勿使用公開範例值）
 4. 在 Apps Script 右上角點擊 **部署 → 新增部署作業 → 網頁應用程式（Web App）**：
    - 執行身分：**我（Me）**
    - 誰可以存取：**任何人（Anyone）**

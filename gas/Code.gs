@@ -481,7 +481,7 @@ function syncMonthlyRevenue() {
 
   const revMap = {};
   try {
-    const twseResp = UrlFetchApp.fetch('https://opendata.twse.com.tw/v1/opendata/t187ap05_L', { muteHttpExceptions: true });
+    const twseResp = UrlFetchApp.fetch('https://openapi.twse.com.tw/v1/opendata/t187ap05_L', { muteHttpExceptions: true });
     if (twseResp.getResponseCode() === 200) {
       JSON.parse(twseResp.getContentText()).forEach(item => {
         revMap[String(item['公司代號']).trim()] = {
@@ -554,6 +554,12 @@ function executeTradeOrder(ss, cfg, body) {
   const allPos = sheetToObjects(posSheet).filter(p => String(p.Mode).toUpperCase() === mode && String(p.Status) === 'OPEN');
 
   if (actionType === 'BUY') {
+    const totalInvested = allPos.reduce((s, p) => s + Number(p.MarketValue || 0), 0);
+    const availableCash = totalCap - totalInvested;
+    if (orderAmt > availableCash) {
+      return { ok: false, error: `可用現金不足：目前剩餘可用資金僅 $${availableCash.toLocaleString()} 元！` };
+    }
+
     const currentStockAmt = allPos.filter(p => String(p.TWSymbol) === sym).reduce((s, p) => s + Number(p.MarketValue || 0), 0);
     const currentIndAmt = allPos.filter(p => String(p.ModuleId) === String(mapItem.ModuleId)).reduce((s, p) => s + Number(p.MarketValue || 0), 0);
 
@@ -573,15 +579,37 @@ function executeTradeOrder(ss, cfg, body) {
     ]);
   } else if (actionType === 'SELL') {
     const data = posSheet.getDataRange().getValues();
-    let closed = false;
+    const matchedRows = [];
+    let totalHeld = 0;
     for (let i = 1; i < data.length; i++) {
       if (String(data[i][1]).toUpperCase() === mode && String(data[i][2]) === sym && String(data[i][19]) === 'OPEN') {
-        posSheet.getRange(i + 1, 20).setValue('CLOSED');
-        posSheet.getRange(i + 1, 19).setValue(`已賣出結算 @${price}`);
-        closed = true;
+        const rowShares = Number(data[i][9] || 0);
+        matchedRows.push({ rowIdx: i + 1, rowShares: rowShares, curPrice: Number(data[i][11] || price) });
+        totalHeld += rowShares;
       }
     }
-    if (!closed) return { ok: false, error: `找不到 ${sym} 的持有部位` };
+    if (matchedRows.length === 0) return { ok: false, error: `找不到 ${sym} 的持有部位` };
+    if (shares > totalHeld) {
+      return { ok: false, error: `賣出股數 (${shares}) 超過目前持有總股數 (${totalHeld})！` };
+    }
+
+    let remaining = shares;
+    for (let k = 0; k < matchedRows.length && remaining > 0; k++) {
+      const item = matchedRows[k];
+      if (item.rowShares <= remaining) {
+        posSheet.getRange(item.rowIdx, 20).setValue('CLOSED');
+        posSheet.getRange(item.rowIdx, 19).setValue(`已賣出結算 @${price}`);
+        remaining -= item.rowShares;
+      } else {
+        const newShares = item.rowShares - remaining;
+        const newMv = Math.round(newShares * item.curPrice);
+        const newWeight = Number(((newMv / totalCap) * 100).toFixed(2));
+        posSheet.getRange(item.rowIdx, 10).setValue(newShares);
+        posSheet.getRange(item.rowIdx, 13, 1, 2).setValues([[newMv, newWeight]]);
+        posSheet.getRange(item.rowIdx, 19).setValue(`部分減碼 ${remaining} 股 @${price}`);
+        remaining = 0;
+      }
+    }
   }
 
   logSheet.appendRow([
