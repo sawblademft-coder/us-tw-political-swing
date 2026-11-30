@@ -1,10 +1,12 @@
 {
-  "generatedAt": "2026-11-30 11:10:09",
+  "generatedAt": "2026-11-30 11:16:30",
   "dataSource": "Yahoo Finance Chart API v8 (第三方行情，非 TWSE 官方逐筆歷史檔)",
   "universeBiasNote": "固定股票池歷史模擬（依 2026-11 規格書 4 大主題 14 檔供應鏈回溯，未排除存活者與事後選股偏差）",
   "benchmarkNote": "基準採 0050.TW (adjclose 含息總報酬) 與策略同口徑；另附 ^TWII 不含息價格指數對照",
   "methodology": "指標採 adj_close｜成交採 t+1 真實 raw_open｜獨立現金股利與分割處理｜28折手續費+0.3%證交稅+0.1%滑價",
   "window": "2021-11-30 ~ 2026-11-30",
+  "tradingDaysInWindow": 1211,
+  "cohortPurposeNote": "五年主回測為連續滾動複利；獨立 3M/6M 區間測試則每期重置 $1,000,000 起跑，用以評估不同進場時點之獨立期望報酬與下檔風險，不可與連續複利混用。",
   "initialCapital": 1000000,
   "finalEquity": 2247787,
   "grossFinalEquity": 2471280,
@@ -12,14 +14,14 @@
   "grossReturnPct": 147.13,
   "totalCostsPaid": 147185,
   "totalDividendsReceived": 105085,
-  "benchmarkReturnPct": 217.86,
-  "priceIndexReturnPct": 131.23,
+  "benchmarkReturnPct": 218.36,
+  "priceIndexReturnPct": 131.49,
   "benchmarkComparison": {
     "strategyNetPct": 124.78,
-    "totalReturn0050Pct": 217.86,
-    "diffVs0050Pct": -93.08,
-    "priceIndexTwiiPct": 131.23,
-    "diffVsTwiiPct": -6.45
+    "totalReturn0050Pct": 218.36,
+    "diffVs0050Pct": -93.58,
+    "priceIndexTwiiPct": 131.49,
+    "diffVsTwiiPct": -6.71
   },
   "universeComparison": {
     "fixed14ReturnPct": 124.78,
@@ -38,12 +40,20 @@
     "mddPct": -26.19
   },
   "benchmarkMetrics": {
-    "cagrPct": 27.21,
+    "cagrPct": 27.25,
     "volPct": 24.96,
     "sharpe": 1.03,
     "sortino": 1.54,
-    "calmar": 0.8,
+    "calmar": 0.81,
     "mddPct": -33.83
+  },
+  "priceIndexMetrics": {
+    "cagrPct": 19.08,
+    "volPct": 23.0,
+    "sharpe": 0.81,
+    "sortino": 1.15,
+    "calmar": 0.6,
+    "mddPct": -31.63
   },
   "inSample": {
     "period": "2021-11-30 ~ 2024-12-31",
@@ -59,7 +69,7 @@
   "outSample": {
     "period": "2025-01-02 ~ 2026-11-30",
     "strategyReturnPct": 29.51,
-    "benchmarkReturnPct": 103.66,
+    "benchmarkReturnPct": 103.99,
     "cagrPct": 15.18,
     "volPct": 16.27,
     "sharpe": 0.86,
@@ -2585,1459 +2595,1702 @@
       "date": "2021-11-30",
       "equity": 1000000,
       "grossEquity": 1000000,
-      "benchmark": 1000000
+      "benchmark": 1000000,
+      "twii": 1000000
     },
     {
       "date": "2021-12-07",
       "equity": 1003722,
       "grossEquity": 1004578,
-      "benchmark": 1027536
+      "benchmark": 1027536,
+      "twii": 1021182
     },
     {
       "date": "2021-12-14",
       "equity": 989082,
       "grossEquity": 990384,
-      "benchmark": 1015218
+      "benchmark": 1015217,
+      "twii": 1009847
     },
     {
       "date": "2021-12-21",
       "equity": 997711,
       "grossEquity": 999389,
-      "benchmark": 1027899
+      "benchmark": 1027899,
+      "twii": 1020743
     },
     {
       "date": "2021-12-28",
       "equity": 1007335,
       "grossEquity": 1009389,
-      "benchmark": 1052899
+      "benchmark": 1052898,
+      "twii": 1044128
     },
     {
       "date": "2022-01-05",
       "equity": 1015305,
       "grossEquity": 1017360,
-      "benchmark": 1081884
+      "benchmark": 1081884,
+      "twii": 1061523
     },
     {
       "date": "2022-01-12",
       "equity": 1027239,
       "grossEquity": 1030150,
-      "benchmark": 1083696
+      "benchmark": 1083696,
+      "twii": 1054375
     },
     {
       "date": "2022-01-19",
       "equity": 1005273,
       "grossEquity": 1008682,
-      "benchmark": 1076087
+      "benchmark": 1076087,
+      "twii": 1045887
     },
     {
       "date": "2022-01-26",
       "equity": 983386,
       "grossEquity": 987913,
-      "benchmark": 1048222
+      "benchmark": 1048221,
+      "twii": 1014152
     },
     {
       "date": "2022-02-11",
       "equity": 991087,
       "grossEquity": 995745,
-      "benchmark": 1073400
+      "benchmark": 1073400,
+      "twii": 1050677
     },
     {
       "date": "2022-02-18",
       "equity": 983498,
       "grossEquity": 989059,
-      "benchmark": 1067105
+      "benchmark": 1067105,
+      "twii": 1046167
     },
     {
       "date": "2022-02-25",
       "equity": 969567,
       "grossEquity": 976309,
-      "benchmark": 1025635
+      "benchmark": 1025635,
+      "twii": 1012877
     },
     {
       "date": "2022-03-07",
       "equity": 968083,
       "grossEquity": 974954,
-      "benchmark": 992312
+      "benchmark": 992312,
+      "twii": 985708
     },
     {
       "date": "2022-03-14",
       "equity": 971676,
       "grossEquity": 979799,
-      "benchmark": 995274
+      "benchmark": 995274,
+      "twii": 990548
     },
     {
       "date": "2022-03-21",
       "equity": 969833,
       "grossEquity": 978556,
-      "benchmark": 1014527
+      "benchmark": 1014527,
+      "twii": 1007609
     },
     {
       "date": "2022-03-28",
       "equity": 967852,
       "grossEquity": 976778,
-      "benchmark": 1012306
+      "benchmark": 1012306,
+      "twii": 1005293
     },
     {
       "date": "2022-04-06",
       "equity": 972104,
       "grossEquity": 981853,
-      "benchmark": 1008974
+      "benchmark": 1008973,
+      "twii": 1005436
     },
     {
       "date": "2022-04-13",
       "equity": 958251,
       "grossEquity": 968761,
-      "benchmark": 1000087
+      "benchmark": 1000087,
+      "twii": 992764
     },
     {
       "date": "2022-04-20",
       "equity": 953687,
       "grossEquity": 964324,
-      "benchmark": 982314
+      "benchmark": 982314,
+      "twii": 983998
     },
     {
       "date": "2022-04-27",
       "equity": 953110,
       "grossEquity": 964678,
-      "benchmark": 937142
+      "benchmark": 937142,
+      "twii": 935482
     },
     {
       "date": "2022-05-05",
       "equity": 945579,
       "grossEquity": 957263,
-      "benchmark": 957136
+      "benchmark": 957136,
+      "twii": 958019
     },
     {
       "date": "2022-05-12",
       "equity": 933535,
       "grossEquity": 945882,
-      "benchmark": 897894
+      "benchmark": 897894,
+      "twii": 896081
     },
     {
       "date": "2022-05-19",
       "equity": 946338,
       "grossEquity": 958877,
-      "benchmark": 913075
+      "benchmark": 913075,
+      "twii": 919242
     },
     {
       "date": "2022-05-26",
       "equity": 960159,
       "grossEquity": 972824,
-      "benchmark": 910113
+      "benchmark": 910113,
+      "twii": 916287
     },
     {
       "date": "2022-06-02",
       "equity": 965114,
       "grossEquity": 977858,
-      "benchmark": 946399
+      "benchmark": 946399,
+      "twii": 949782
     },
     {
       "date": "2022-06-10",
       "equity": 964787,
       "grossEquity": 977530,
-      "benchmark": 941215
+      "benchmark": 941215,
+      "twii": 944477
     },
     {
       "date": "2022-06-17",
       "equity": 952686,
       "grossEquity": 966007,
-      "benchmark": 894932
+      "benchmark": 894932,
+      "twii": 897491
     },
     {
       "date": "2022-06-24",
       "equity": 928748,
       "grossEquity": 943410,
-      "benchmark": 874937
+      "benchmark": 874937,
+      "twii": 878100
     },
     {
       "date": "2022-07-01",
       "equity": 926013,
       "grossEquity": 941041,
-      "benchmark": 826062
+      "benchmark": 826062,
+      "twii": 823002
     },
     {
       "date": "2022-07-08",
       "equity": 926025,
       "grossEquity": 941233,
-      "benchmark": 838652
+      "benchmark": 838651,
+      "twii": 829971
     },
     {
       "date": "2022-07-15",
       "equity": 935982,
       "grossEquity": 951314,
-      "benchmark": 855313
+      "benchmark": 855313,
+      "twii": 834911
     },
     {
       "date": "2022-07-22",
       "equity": 941629,
       "grossEquity": 956961,
-      "benchmark": 878633
+      "benchmark": 878633,
+      "twii": 857790
     },
     {
       "date": "2022-07-29",
       "equity": 952760,
       "grossEquity": 968161,
-      "benchmark": 887660
+      "benchmark": 887660,
+      "twii": 860700
     },
     {
       "date": "2022-08-05",
       "equity": 951928,
       "grossEquity": 967329,
-      "benchmark": 900705
+      "benchmark": 900705,
+      "twii": 862764
     },
     {
       "date": "2022-08-12",
       "equity": 954313,
       "grossEquity": 970363,
-      "benchmark": 910503
+      "benchmark": 910503,
+      "twii": 877277
     },
     {
       "date": "2022-08-19",
       "equity": 958613,
       "grossEquity": 974789,
-      "benchmark": 916156
+      "benchmark": 916156,
+      "twii": 884152
     },
     {
       "date": "2022-08-26",
       "equity": 968015,
       "grossEquity": 984268,
-      "benchmark": 901459
+      "benchmark": 901459,
+      "twii": 876673
     },
     {
       "date": "2022-09-02",
       "equity": 968530,
       "grossEquity": 984783,
-      "benchmark": 858496
+      "benchmark": 858496,
+      "twii": 841935
     },
     {
       "date": "2022-09-12",
       "equity": 977570,
       "grossEquity": 993823,
-      "benchmark": 869802
+      "benchmark": 869802,
+      "twii": 849646
     },
     {
       "date": "2022-09-19",
       "equity": 974265,
       "grossEquity": 990710,
-      "benchmark": 844552
+      "benchmark": 844552,
+      "twii": 827741
     },
     {
       "date": "2022-09-26",
       "equity": 956940,
       "grossEquity": 973946,
-      "benchmark": 811388
+      "benchmark": 811388,
+      "twii": 790589
     },
     {
       "date": "2022-10-03",
       "equity": 946392,
       "grossEquity": 964526,
-      "benchmark": 770310
+      "benchmark": 770310,
+      "twii": 763178
     },
     {
       "date": "2022-10-11",
       "equity": 939954,
       "grossEquity": 958648,
-      "benchmark": 759004
+      "benchmark": 759004,
+      "twii": 752020
     },
     {
       "date": "2022-10-18",
       "equity": 934863,
       "grossEquity": 954597,
-      "benchmark": 762019
+      "benchmark": 762019,
+      "twii": 753090
     },
     {
       "date": "2022-10-25",
       "equity": 929435,
       "grossEquity": 949598,
-      "benchmark": 728855
+      "benchmark": 728855,
+      "twii": 726778
     },
     {
       "date": "2022-11-01",
       "equity": 929435,
       "grossEquity": 949598,
-      "benchmark": 750713
+      "benchmark": 750713,
+      "twii": 748071
     },
     {
       "date": "2022-11-08",
       "equity": 929435,
       "grossEquity": 949598,
-      "benchmark": 765788
+      "benchmark": 765787,
+      "twii": 765891
     },
     {
       "date": "2022-11-15",
       "equity": 929435,
       "grossEquity": 949598,
-      "benchmark": 864526
+      "benchmark": 864526,
+      "twii": 834663
     },
     {
       "date": "2022-11-22",
       "equity": 929312,
       "grossEquity": 949598,
-      "benchmark": 865280
+      "benchmark": 865280,
+      "twii": 834427
     },
     {
       "date": "2022-11-29",
       "equity": 931692,
       "grossEquity": 952175,
-      "benchmark": 869802
+      "benchmark": 869802,
+      "twii": 844035
     },
     {
       "date": "2022-12-06",
       "equity": 958387,
       "grossEquity": 978993,
-      "benchmark": 869048
+      "benchmark": 869048,
+      "twii": 845139
     },
     {
       "date": "2022-12-13",
       "equity": 950080,
       "grossEquity": 970959,
-      "benchmark": 854728
+      "benchmark": 854727,
+      "twii": 833323
     },
     {
       "date": "2022-12-20",
       "equity": 933691,
       "grossEquity": 954641,
-      "benchmark": 831362
+      "benchmark": 831362,
+      "twii": 813072
     },
     {
       "date": "2022-12-27",
       "equity": 944748,
       "grossEquity": 966286,
-      "benchmark": 841160
+      "benchmark": 841160,
+      "twii": 822161
     },
     {
       "date": "2023-01-04",
       "equity": 969042,
       "grossEquity": 990581,
-      "benchmark": 832869
+      "benchmark": 832869,
+      "twii": 814742
     },
     {
       "date": "2023-01-11",
       "equity": 968292,
       "grossEquity": 989830,
-      "benchmark": 876963
+      "benchmark": 876962,
+      "twii": 846434
     },
     {
       "date": "2023-01-30",
       "equity": 990304,
       "grossEquity": 1011842,
-      "benchmark": 930229
+      "benchmark": 930229,
+      "twii": 889031
     },
     {
       "date": "2023-02-06",
       "equity": 997021,
       "grossEquity": 1018559,
-      "benchmark": 919054
+      "benchmark": 919054,
+      "twii": 883236
     },
     {
       "date": "2023-02-13",
       "equity": 1009622,
       "grossEquity": 1031161,
-      "benchmark": 930614
+      "benchmark": 930614,
+      "twii": 891926
     },
     {
       "date": "2023-02-20",
       "equity": 1028515,
       "grossEquity": 1050053,
-      "benchmark": 917127
+      "benchmark": 917127,
+      "twii": 892325
     },
     {
       "date": "2023-03-01",
       "equity": 1058478,
       "grossEquity": 1080952,
-      "benchmark": 919824
+      "benchmark": 919824,
+      "twii": 895037
     },
     {
       "date": "2023-03-08",
       "equity": 1082885,
       "grossEquity": 1105824,
-      "benchmark": 927146
+      "benchmark": 927146,
+      "twii": 907644
     },
     {
       "date": "2023-03-15",
       "equity": 1072048,
       "grossEquity": 1095335,
-      "benchmark": 906337
+      "benchmark": 906337,
+      "twii": 882936
     },
     {
       "date": "2023-03-22",
       "equity": 1086100,
       "grossEquity": 1110098,
-      "benchmark": 931770
+      "benchmark": 931770,
+      "twii": 904331
     },
     {
       "date": "2023-03-29",
       "equity": 1084240,
       "grossEquity": 1109109,
-      "benchmark": 929458
+      "benchmark": 929458,
+      "twii": 904864
     },
     {
       "date": "2023-04-10",
       "equity": 1126503,
       "grossEquity": 1151547,
-      "benchmark": 932541
+      "benchmark": 932541,
+      "twii": 910970
     },
     {
       "date": "2023-04-17",
       "equity": 1185588,
       "grossEquity": 1211689,
-      "benchmark": 927531
+      "benchmark": 927531,
+      "twii": 915984
     },
     {
       "date": "2023-04-24",
       "equity": 1182374,
       "grossEquity": 1209173,
-      "benchmark": 910576
+      "benchmark": 910576,
+      "twii": 896665
     },
     {
       "date": "2023-05-02",
       "equity": 1203304,
       "grossEquity": 1231641,
-      "benchmark": 907108
+      "benchmark": 907108,
+      "twii": 897217
     },
     {
       "date": "2023-05-09",
       "equity": 1191864,
       "grossEquity": 1220833,
-      "benchmark": 916356
+      "benchmark": 916356,
+      "twii": 902451
     },
     {
       "date": "2023-05-16",
       "equity": 1191402,
       "grossEquity": 1221140,
-      "benchmark": 914044
+      "benchmark": 914044,
+      "twii": 899364
     },
     {
       "date": "2023-05-23",
       "equity": 1255956,
       "grossEquity": 1286184,
-      "benchmark": 941789
+      "benchmark": 941789,
+      "twii": 928865
     },
     {
       "date": "2023-05-30",
       "equity": 1269804,
       "grossEquity": 1300127,
-      "benchmark": 976856
+      "benchmark": 976856,
+      "twii": 953808
     },
     {
       "date": "2023-06-06",
       "equity": 1282121,
       "grossEquity": 1312444,
-      "benchmark": 976471
+      "benchmark": 976470,
+      "twii": 961779
     },
     {
       "date": "2023-06-13",
       "equity": 1304105,
       "grossEquity": 1336762,
-      "benchmark": 1013849
+      "benchmark": 1013849,
+      "twii": 987884
     },
     {
       "date": "2023-06-20",
       "equity": 1341098,
       "grossEquity": 1374327,
-      "benchmark": 1006143
+      "benchmark": 1006142,
+      "twii": 986065
     },
     {
       "date": "2023-06-29",
       "equity": 1350377,
       "grossEquity": 1385045,
-      "benchmark": 994582
+      "benchmark": 994582,
+      "twii": 972144
     },
     {
       "date": "2023-07-06",
       "equity": 1390715,
       "grossEquity": 1425888,
-      "benchmark": 985719
+      "benchmark": 985719,
+      "twii": 961809
     },
     {
       "date": "2023-07-13",
       "equity": 1437898,
       "grossEquity": 1473593,
-      "benchmark": 1008840
+      "benchmark": 1008840,
+      "twii": 978978
     },
     {
       "date": "2023-07-20",
       "equity": 1483822,
       "grossEquity": 1520125,
-      "benchmark": 1011453
+      "benchmark": 1011453,
+      "twii": 984917
     },
     {
       "date": "2023-07-27",
       "equity": 1559344,
       "grossEquity": 1598493,
-      "benchmark": 1012626
+      "benchmark": 1012626,
+      "twii": 989331
     },
     {
       "date": "2023-08-04",
       "equity": 1546351,
       "grossEquity": 1586014,
-      "benchmark": 995032
+      "benchmark": 995032,
+      "twii": 966486
     },
     {
       "date": "2023-08-11",
       "equity": 1532227,
       "grossEquity": 1573494,
-      "benchmark": 987603
+      "benchmark": 987603,
+      "twii": 952575
     },
     {
       "date": "2023-08-18",
       "equity": 1549836,
       "grossEquity": 1592991,
-      "benchmark": 968446
+      "benchmark": 968445,
+      "twii": 939955
     },
     {
       "date": "2023-08-25",
       "equity": 1587441,
       "grossEquity": 1631377,
-      "benchmark": 973919
+      "benchmark": 973919,
+      "twii": 945708
     },
     {
       "date": "2023-09-01",
       "equity": 1602415,
       "grossEquity": 1647242,
-      "benchmark": 984475
+      "benchmark": 984475,
+      "twii": 955082
     },
     {
       "date": "2023-09-08",
       "equity": 1595023,
       "grossEquity": 1639979,
-      "benchmark": 971964
+      "benchmark": 971964,
+      "twii": 951127
     },
     {
       "date": "2023-09-15",
       "equity": 1542362,
       "grossEquity": 1588123,
-      "benchmark": 995814
+      "benchmark": 995814,
+      "twii": 970918
     },
     {
       "date": "2023-09-22",
       "equity": 1486557,
       "grossEquity": 1535391,
-      "benchmark": 959062
+      "benchmark": 959062,
+      "twii": 937842
     },
     {
       "date": "2023-10-02",
       "equity": 1517667,
       "grossEquity": 1567701,
-      "benchmark": 971573
+      "benchmark": 971573,
+      "twii": 950054
     },
     {
       "date": "2023-10-11",
       "equity": 1523173,
       "grossEquity": 1573957,
-      "benchmark": 987212
+      "benchmark": 987212,
+      "twii": 956636
     },
     {
       "date": "2023-10-18",
       "equity": 1488965,
       "grossEquity": 1541856,
-      "benchmark": 975874
+      "benchmark": 975874,
+      "twii": 943375
     },
     {
       "date": "2023-10-25",
       "equity": 1482777,
       "grossEquity": 1536564,
-      "benchmark": 971182
+      "benchmark": 971182,
+      "twii": 938669
     },
     {
       "date": "2023-11-01",
       "equity": 1460411,
       "grossEquity": 1516648,
-      "benchmark": 952025
+      "benchmark": 952024,
+      "twii": 920288
     },
     {
       "date": "2023-11-08",
       "equity": 1472152,
       "grossEquity": 1528596,
-      "benchmark": 994641
+      "benchmark": 994641,
+      "twii": 960584
     },
     {
       "date": "2023-11-15",
       "equity": 1492355,
       "grossEquity": 1548799,
-      "benchmark": 1020836
+      "benchmark": 1020836,
+      "twii": 982845
     },
     {
       "date": "2023-11-22",
       "equity": 1487059,
       "grossEquity": 1543611,
-      "benchmark": 1027092
+      "benchmark": 1027092,
+      "twii": 993258
     },
     {
       "date": "2023-11-29",
       "equity": 1513630,
       "grossEquity": 1570501,
-      "benchmark": 1025528
+      "benchmark": 1025528,
+      "twii": 996718
     },
     {
       "date": "2023-12-06",
       "equity": 1555910,
       "grossEquity": 1612781,
-      "benchmark": 1022791
+      "benchmark": 1022791,
+      "twii": 996153
     },
     {
       "date": "2023-12-13",
       "equity": 1598585,
       "grossEquity": 1655662,
-      "benchmark": 1028656
+      "benchmark": 1028656,
+      "twii": 1002362
     },
     {
       "date": "2023-12-20",
       "equity": 1574485,
       "grossEquity": 1632771,
-      "benchmark": 1045859
+      "benchmark": 1045859,
+      "twii": 1011903
     },
     {
       "date": "2023-12-27",
       "equity": 1560125,
       "grossEquity": 1618831,
-      "benchmark": 1061498
+      "benchmark": 1061497,
+      "twii": 1026609
     },
     {
       "date": "2024-01-04",
       "equity": 1556701,
       "grossEquity": 1616626,
-      "benchmark": 1036084
+      "benchmark": 1036084,
+      "twii": 1006994
     },
     {
       "date": "2024-01-11",
       "equity": 1559604,
       "grossEquity": 1619529,
-      "benchmark": 1038821
+      "benchmark": 1038821,
+      "twii": 1006746
     },
     {
       "date": "2024-01-18",
       "equity": 1566909,
       "grossEquity": 1628844,
-      "benchmark": 1026637
+      "benchmark": 1026637,
+      "twii": 988526
     },
     {
       "date": "2024-01-25",
       "equity": 1583841,
       "grossEquity": 1645989,
-      "benchmark": 1085451
+      "benchmark": 1085450,
+      "twii": 1032985
     },
     {
       "date": "2024-02-01",
       "equity": 1612875,
       "grossEquity": 1676218,
-      "benchmark": 1075048
+      "benchmark": 1075048,
+      "twii": 1031005
     },
     {
       "date": "2024-02-19",
       "equity": 1688928,
       "grossEquity": 1752795,
-      "benchmark": 1129061
+      "benchmark": 1129061,
+      "twii": 1069317
     },
     {
       "date": "2024-02-26",
       "equity": 1797275,
       "grossEquity": 1861450,
-      "benchmark": 1151866
+      "benchmark": 1151866,
+      "twii": 1087234
     },
     {
       "date": "2024-03-05",
       "equity": 1863143,
       "grossEquity": 1927318,
-      "benchmark": 1185474
+      "benchmark": 1185474,
+      "twii": 1112416
     },
     {
       "date": "2024-03-12",
       "equity": 1868659,
       "grossEquity": 1932834,
-      "benchmark": 1236285
+      "benchmark": 1236285,
+      "twii": 1142691
     },
     {
       "date": "2024-03-19",
       "equity": 1935048,
       "grossEquity": 1999345,
-      "benchmark": 1232685
+      "benchmark": 1232685,
+      "twii": 1139401
     },
     {
       "date": "2024-03-26",
       "equity": 2025126,
       "grossEquity": 2089424,
-      "benchmark": 1261091
+      "benchmark": 1261091,
+      "twii": 1154852
     },
     {
       "date": "2024-04-02",
       "equity": 2032186,
       "grossEquity": 2096530,
-      "benchmark": 1277495
+      "benchmark": 1277495,
+      "twii": 1174366
     },
     {
       "date": "2024-04-11",
       "equity": 2058205,
       "grossEquity": 2122937,
-      "benchmark": 1300300
+      "benchmark": 1300300,
+      "twii": 1190814
     },
     {
       "date": "2024-04-18",
       "equity": 2107713,
       "grossEquity": 2174155,
-      "benchmark": 1271894
+      "benchmark": 1271893,
+      "twii": 1164877
     },
     {
       "date": "2024-04-25",
       "equity": 2031037,
       "grossEquity": 2102483,
-      "benchmark": 1228284
+      "benchmark": 1228284,
+      "twii": 1139413
     },
     {
       "date": "2024-05-03",
       "equity": 1949612,
       "grossEquity": 2024689,
-      "benchmark": 1255890
+      "benchmark": 1255890,
+      "twii": 1166548
     },
     {
       "date": "2024-05-10",
       "equity": 1954235,
       "grossEquity": 2029606,
-      "benchmark": 1293499
+      "benchmark": 1293498,
+      "twii": 1188267
     },
     {
       "date": "2024-05-17",
       "equity": 1946423,
       "grossEquity": 2024734,
-      "benchmark": 1338309
+      "benchmark": 1338309,
+      "twii": 1219805
     },
     {
       "date": "2024-05-24",
       "equity": 1923230,
       "grossEquity": 2002395,
-      "benchmark": 1365115
+      "benchmark": 1365115,
+      "twii": 1237413
     },
     {
       "date": "2024-05-31",
       "equity": 1899963,
       "grossEquity": 1980330,
-      "benchmark": 1328307
+      "benchmark": 1328306,
+      "twii": 1214971
     },
     {
       "date": "2024-06-07",
       "equity": 1900228,
       "grossEquity": 1980840,
-      "benchmark": 1383119
+      "benchmark": 1383119,
+      "twii": 1254228
     },
     {
       "date": "2024-06-17",
       "equity": 1899759,
       "grossEquity": 1981531,
-      "benchmark": 1440333
+      "benchmark": 1440332,
+      "twii": 1290845
     },
     {
       "date": "2024-06-24",
       "equity": 1908150,
       "grossEquity": 1990961,
-      "benchmark": 1472340
+      "benchmark": 1472340,
+      "twii": 1309044
     },
     {
       "date": "2024-07-01",
       "equity": 1933278,
       "grossEquity": 2016739,
-      "benchmark": 1493145
+      "benchmark": 1493145,
+      "twii": 1323094
     },
     {
       "date": "2024-07-08",
       "equity": 1981487,
       "grossEquity": 2065142,
-      "benchmark": 1583165
+      "benchmark": 1583165,
+      "twii": 1370122
     },
     {
       "date": "2024-07-15",
       "equity": 2032617,
       "grossEquity": 2116272,
-      "benchmark": 1573963
+      "benchmark": 1573963,
+      "twii": 1370191
     },
     {
       "date": "2024-07-22",
       "equity": 1943532,
       "grossEquity": 2027714,
-      "benchmark": 1453322
+      "benchmark": 1453322,
+      "twii": 1277100
     },
     {
       "date": "2024-07-31",
       "equity": 1865953,
       "grossEquity": 1952358,
-      "benchmark": 1454529
+      "benchmark": 1454529,
+      "twii": 1273792
     },
     {
       "date": "2024-08-07",
       "equity": 1817250,
       "grossEquity": 1906714,
-      "benchmark": 1400642
+      "benchmark": 1400642,
+      "twii": 1221917
     },
     {
       "date": "2024-08-14",
       "equity": 1831075,
       "grossEquity": 1921021,
-      "benchmark": 1453724
+      "benchmark": 1453724,
+      "twii": 1263917
     },
     {
       "date": "2024-08-21",
       "equity": 1838665,
       "grossEquity": 1928748,
-      "benchmark": 1462169
+      "benchmark": 1462169,
+      "twii": 1276004
     },
     {
       "date": "2024-08-28",
       "equity": 1844881,
       "grossEquity": 1936092,
-      "benchmark": 1471821
+      "benchmark": 1471820,
+      "twii": 1283622
     },
     {
       "date": "2024-09-04",
       "equity": 1822339,
       "grossEquity": 1914535,
-      "benchmark": 1377318
+      "benchmark": 1377318,
+      "twii": 1210296
     },
     {
       "date": "2024-09-11",
       "equity": 1810037,
       "grossEquity": 1903380,
-      "benchmark": 1382144
+      "benchmark": 1382144,
+      "twii": 1206753
     },
     {
       "date": "2024-09-19",
       "equity": 1830929,
       "grossEquity": 1924901,
-      "benchmark": 1448899
+      "benchmark": 1448899,
+      "twii": 1264803
     },
     {
       "date": "2024-09-26",
       "equity": 1833735,
       "grossEquity": 1928816,
-      "benchmark": 1522490
+      "benchmark": 1522490,
+      "twii": 1311632
     },
     {
       "date": "2024-10-07",
       "equity": 1838418,
       "grossEquity": 1934165,
-      "benchmark": 1513241
+      "benchmark": 1513240,
+      "twii": 1302667
     },
     {
       "date": "2024-10-15",
       "equity": 1857421,
       "grossEquity": 1953255,
-      "benchmark": 1579593
+      "benchmark": 1579593,
+      "twii": 1336491
     },
     {
       "date": "2024-10-22",
       "equity": 1837775,
       "grossEquity": 1933726,
-      "benchmark": 1586832
+      "benchmark": 1586832,
+      "twii": 1350456
     },
     {
       "date": "2024-10-29",
       "equity": 1800650,
       "grossEquity": 1897476,
-      "benchmark": 1540184
+      "benchmark": 1540184,
+      "twii": 1315521
     },
     {
       "date": "2024-11-06",
       "equity": 1794567,
       "grossEquity": 1892936,
-      "benchmark": 1569942
+      "benchmark": 1569942,
+      "twii": 1332207
     },
     {
       "date": "2024-11-13",
       "equity": 1768103,
       "grossEquity": 1867884,
-      "benchmark": 1550237
+      "benchmark": 1550237,
+      "twii": 1311714
     },
     {
       "date": "2024-11-20",
       "equity": 1741885,
       "grossEquity": 1844887,
-      "benchmark": 1539782
+      "benchmark": 1539782,
+      "twii": 1301852
     },
     {
       "date": "2024-11-27",
       "equity": 1735333,
       "grossEquity": 1838335,
-      "benchmark": 1504796
+      "benchmark": 1504796,
+      "twii": 1281563
     },
     {
       "date": "2024-12-04",
       "equity": 1738312,
       "grossEquity": 1842557,
-      "benchmark": 1571953
+      "benchmark": 1571952,
+      "twii": 1334384
     },
     {
       "date": "2024-12-11",
       "equity": 1728178,
       "grossEquity": 1833685,
-      "benchmark": 1551444
+      "benchmark": 1551443,
+      "twii": 1314204
     },
     {
       "date": "2024-12-18",
       "equity": 1727285,
       "grossEquity": 1834312,
-      "benchmark": 1585223
+      "benchmark": 1585223,
+      "twii": 1329412
     },
     {
       "date": "2024-12-25",
       "equity": 1723120,
       "grossEquity": 1832055,
-      "benchmark": 1595679
+      "benchmark": 1595679,
+      "twii": 1332365
     },
     {
       "date": "2025-01-02",
       "equity": 1735621,
       "grossEquity": 1845000,
-      "benchmark": 1560693
+      "benchmark": 1560693,
+      "twii": 1310097
     },
     {
       "date": "2025-01-09",
       "equity": 1736956,
       "grossEquity": 1847031,
-      "benchmark": 1600906
+      "benchmark": 1600906,
+      "twii": 1324389
     },
     {
       "date": "2025-01-16",
       "equity": 1730623,
       "grossEquity": 1841605,
-      "benchmark": 1592864
+      "benchmark": 1592864,
+      "twii": 1321174
     },
     {
       "date": "2025-02-03",
       "equity": 1729053,
       "grossEquity": 1840267,
-      "benchmark": 1571256
+      "benchmark": 1571256,
+      "twii": 1302216
     },
     {
       "date": "2025-02-10",
       "equity": 1716932,
       "grossEquity": 1829874,
-      "benchmark": 1600610
+      "benchmark": 1600610,
+      "twii": 1334201
     },
     {
       "date": "2025-02-17",
       "equity": 1710238,
       "grossEquity": 1824963,
-      "benchmark": 1605910
+      "benchmark": 1605910,
+      "twii": 1348729
     },
     {
       "date": "2025-02-24",
       "equity": 1715742,
       "grossEquity": 1830910,
-      "benchmark": 1599795
+      "benchmark": 1599794,
+      "twii": 1352171
     },
     {
       "date": "2025-03-04",
       "equity": 1663712,
       "grossEquity": 1782431,
-      "benchmark": 1523148
+      "benchmark": 1523148,
+      "twii": 1296603
     },
     {
       "date": "2025-03-11",
       "equity": 1640840,
       "grossEquity": 1760745,
-      "benchmark": 1484009
+      "benchmark": 1484009,
+      "twii": 1266433
     },
     {
       "date": "2025-03-18",
       "equity": 1664689,
       "grossEquity": 1785977,
-      "benchmark": 1490532
+      "benchmark": 1490532,
+      "twii": 1277942
     },
     {
       "date": "2025-03-25",
       "equity": 1683313,
       "grossEquity": 1805142,
-      "benchmark": 1505617
+      "benchmark": 1505617,
+      "twii": 1278029
     },
     {
       "date": "2025-04-01",
       "equity": 1658552,
       "grossEquity": 1781553,
-      "benchmark": 1437532
+      "benchmark": 1437532,
+      "twii": 1221050
     },
     {
       "date": "2025-04-10",
       "equity": 1593257,
       "grossEquity": 1718121,
-      "benchmark": 1311147
+      "benchmark": 1311146,
+      "twii": 1090216
     },
     {
       "date": "2025-04-17",
       "equity": 1604725,
       "grossEquity": 1730713,
-      "benchmark": 1309108
+      "benchmark": 1309108,
+      "twii": 1109651
     },
     {
       "date": "2025-04-24",
       "equity": 1604694,
       "grossEquity": 1731683,
-      "benchmark": 1320116
+      "benchmark": 1320116,
+      "twii": 1117689
     },
     {
       "date": "2025-05-02",
       "equity": 1609436,
       "grossEquity": 1738111,
-      "benchmark": 1414701
+      "benchmark": 1414701,
+      "twii": 1192789
     },
     {
       "date": "2025-05-09",
       "equity": 1610074,
       "grossEquity": 1739202,
-      "benchmark": 1424893
+      "benchmark": 1424893,
+      "twii": 1200099
     },
     {
       "date": "2025-05-16",
       "equity": 1674680,
       "grossEquity": 1804426,
-      "benchmark": 1492163
+      "benchmark": 1492163,
+      "twii": 1253385
     },
     {
       "date": "2025-05-23",
       "equity": 1674589,
       "grossEquity": 1804457,
-      "benchmark": 1474632
+      "benchmark": 1474632,
+      "twii": 1242400
     },
     {
       "date": "2025-06-02",
       "equity": 1643499,
       "grossEquity": 1774384,
-      "benchmark": 1434270
+      "benchmark": 1434270,
+      "twii": 1205130
     },
     {
       "date": "2025-06-09",
       "equity": 1660272,
       "grossEquity": 1791156,
-      "benchmark": 1497871
+      "benchmark": 1497871,
+      "twii": 1250321
     },
     {
       "date": "2025-06-16",
       "equity": 1687642,
       "grossEquity": 1818527,
-      "benchmark": 1538233
+      "benchmark": 1538232,
+      "twii": 1265217
     },
     {
       "date": "2025-06-23",
       "equity": 1687979,
       "grossEquity": 1819088,
-      "benchmark": 1521191
+      "benchmark": 1521191,
+      "twii": 1246977
     },
     {
       "date": "2025-06-30",
       "equity": 1681559,
       "grossEquity": 1813345,
-      "benchmark": 1577290
+      "benchmark": 1577290,
+      "twii": 1277044
     },
     {
       "date": "2025-07-07",
       "equity": 1680262,
       "grossEquity": 1812048,
-      "benchmark": 1584139
+      "benchmark": 1584139,
+      "twii": 1286954
     },
     {
       "date": "2025-07-14",
       "equity": 1721558,
       "grossEquity": 1854089,
-      "benchmark": 1608927
+      "benchmark": 1608927,
+      "twii": 1297641
     },
     {
       "date": "2025-07-21",
       "equity": 1784227,
       "grossEquity": 1917694,
-      "benchmark": 1671831
+      "benchmark": 1671831,
+      "twii": 1339275
     },
     {
       "date": "2025-07-28",
       "equity": 1821712,
       "grossEquity": 1956567,
-      "benchmark": 1676758
+      "benchmark": 1676758,
+      "twii": 1343430
     },
     {
       "date": "2025-08-05",
       "equity": 1886523,
       "grossEquity": 2022638,
-      "benchmark": 1689896
+      "benchmark": 1689896,
+      "twii": 1357638
     },
     {
       "date": "2025-08-12",
       "equity": 1945020,
       "grossEquity": 2082117,
-      "benchmark": 1737522
+      "benchmark": 1737522,
+      "twii": 1386200
     },
     {
       "date": "2025-08-19",
       "equity": 1988800,
       "grossEquity": 2127132,
-      "benchmark": 1747376
+      "benchmark": 1747376,
+      "twii": 1397397
     },
     {
       "date": "2025-08-26",
       "equity": 2075665,
       "grossEquity": 2214485,
-      "benchmark": 1732595
+      "benchmark": 1732595,
+      "twii": 1394620
     },
     {
       "date": "2025-09-02",
       "equity": 2076783,
       "grossEquity": 2215692,
-      "benchmark": 1707961
+      "benchmark": 1707961,
+      "twii": 1378076
     },
     {
       "date": "2025-09-09",
       "equity": 2170757,
       "grossEquity": 2309858,
-      "benchmark": 1770368
+      "benchmark": 1770367,
+      "twii": 1426183
     },
     {
       "date": "2025-09-16",
       "equity": 2101082,
       "grossEquity": 2240183,
-      "benchmark": 1863977
+      "benchmark": 1863977,
+      "twii": 1470622
     },
     {
       "date": "2025-09-23",
       "equity": 2070145,
       "grossEquity": 2210721,
-      "benchmark": 1919814
+      "benchmark": 1919814,
+      "twii": 1506067
     },
     {
       "date": "2025-10-01",
       "equity": 2061656,
       "grossEquity": 2203775,
-      "benchmark": 1908318
+      "benchmark": 1908318,
+      "twii": 1490892
     },
     {
       "date": "2025-10-09",
       "equity": 2064552,
       "grossEquity": 2208682,
-      "benchmark": 2023277
+      "benchmark": 2023277,
+      "twii": 1566577
     },
     {
       "date": "2025-10-17",
       "equity": 2056721,
       "grossEquity": 2201023,
-      "benchmark": 2038058
+      "benchmark": 2038057,
+      "twii": 1566602
     },
     {
       "date": "2025-10-27",
       "equity": 2039733,
       "grossEquity": 2185555,
-      "benchmark": 2095537
+      "benchmark": 2095537,
+      "twii": 1606267
     },
     {
       "date": "2025-11-03",
       "equity": 2076433,
       "grossEquity": 2225028,
-      "benchmark": 2107033
+      "benchmark": 2107033,
+      "twii": 1625831
     },
     {
       "date": "2025-11-10",
       "equity": 2047100,
       "grossEquity": 2196138,
-      "benchmark": 2080757
+      "benchmark": 2080756,
+      "twii": 1599145
     },
     {
       "date": "2025-11-17",
       "equity": 2014152,
       "grossEquity": 2164432,
-      "benchmark": 2033131
+      "benchmark": 2033131,
+      "twii": 1574919
     },
     {
       "date": "2025-11-24",
       "equity": 2001539,
       "grossEquity": 2153702,
-      "benchmark": 1955944
+      "benchmark": 1955944,
+      "twii": 1520806
     },
     {
       "date": "2025-12-01",
       "equity": 1999618,
       "grossEquity": 2152970,
-      "benchmark": 2019993
+      "benchmark": 2019992,
+      "twii": 1568907
     },
     {
       "date": "2025-12-08",
       "equity": 2005070,
       "grossEquity": 2158422,
-      "benchmark": 2092253
+      "benchmark": 2092252,
+      "twii": 1624063
     },
     {
       "date": "2025-12-15",
       "equity": 2037742,
       "grossEquity": 2192154,
-      "benchmark": 2062692
+      "benchmark": 2062691,
+      "twii": 1598997
     },
     {
       "date": "2025-12-22",
       "equity": 2023107,
       "grossEquity": 2178882,
-      "benchmark": 2082399
+      "benchmark": 2082399,
+      "twii": 1615219
     },
     {
       "date": "2025-12-30",
       "equity": 2041969,
       "grossEquity": 2198049,
-      "benchmark": 2139879
+      "benchmark": 2139878,
+      "twii": 1647207
     },
     {
       "date": "2026-01-07",
       "equity": 2061538,
       "grossEquity": 2218182,
-      "benchmark": 2294252
+      "benchmark": 2294251,
+      "twii": 1746379
     },
     {
       "date": "2026-01-14",
       "equity": 2149523,
       "grossEquity": 2306443,
-      "benchmark": 2323813
+      "benchmark": 2323813,
+      "twii": 1775431
     },
     {
       "date": "2026-01-21",
       "equity": 2183309,
       "grossEquity": 2340229,
-      "benchmark": 2359943
+      "benchmark": 2359942,
+      "twii": 1792908
     },
     {
       "date": "2026-01-28",
       "equity": 2206462,
       "grossEquity": 2363554,
-      "benchmark": 2471528
+      "benchmark": 2471527,
+      "twii": 1882274
     },
     {
       "date": "2026-02-04",
       "equity": 2143013,
       "grossEquity": 2301695,
-      "benchmark": 2428226
+      "benchmark": 2428226,
+      "twii": 1852780
     },
     {
       "date": "2026-02-11",
       "equity": 2162854,
       "grossEquity": 2323118,
-      "benchmark": 2571455
+      "benchmark": 2571454,
+      "twii": 1928286
     },
     {
       "date": "2026-03-02",
       "equity": 2211716,
       "grossEquity": 2373950,
-      "benchmark": 2676378
+      "benchmark": 2676378,
+      "twii": 2013746
     },
     {
       "date": "2026-03-09",
       "equity": 2058469,
       "grossEquity": 2226544,
-      "benchmark": 2451542
+      "benchmark": 2451542,
+      "twii": 1842487
     },
     {
       "date": "2026-03-16",
       "equity": 2081195,
       "grossEquity": 2253449,
-      "benchmark": 2518160
+      "benchmark": 2518160,
+      "twii": 1913184
     },
     {
       "date": "2026-03-23",
       "equity": 2055316,
       "grossEquity": 2228675,
-      "benchmark": 2473193
+      "benchmark": 2473193,
+      "twii": 1877608
     },
     {
       "date": "2026-03-30",
       "equity": 2092149,
       "grossEquity": 2269940,
-      "benchmark": 2461535
+      "benchmark": 2461535,
+      "twii": 1865883
     },
     {
       "date": "2026-04-08",
       "equity": 2104436,
       "grossEquity": 2284189,
-      "benchmark": 2638073
+      "benchmark": 2638072,
+      "twii": 1994598
     },
     {
       "date": "2026-04-15",
       "equity": 2227230,
       "grossEquity": 2406983,
-      "benchmark": 2802952
+      "benchmark": 2802952,
+      "twii": 2107106
     },
     {
       "date": "2026-04-22",
       "equity": 2407828,
       "grossEquity": 2587581,
-      "benchmark": 2876232
+      "benchmark": 2876232,
+      "twii": 2173456
     },
     {
       "date": "2026-04-29",
       "equity": 2378087,
       "grossEquity": 2558160,
-      "benchmark": 3022792
+      "benchmark": 3022791,
+      "twii": 2255224
     },
     {
       "date": "2026-05-07",
       "equity": 2482726,
       "grossEquity": 2663756,
-      "benchmark": 3254289
+      "benchmark": 3254289,
+      "twii": 2406149
     },
     {
       "date": "2026-05-14",
       "equity": 2339059,
       "grossEquity": 2520592,
-      "benchmark": 3199330
+      "benchmark": 3199329,
+      "twii": 2395704
     },
     {
       "date": "2026-05-21",
       "equity": 2315125,
       "grossEquity": 2498888,
-      "benchmark": 3192668
+      "benchmark": 3192667,
+      "twii": 2373696
     },
     {
       "date": "2026-05-28",
       "equity": 2473757,
       "grossEquity": 2657520,
-      "benchmark": 3347554
+      "benchmark": 3347554,
+      "twii": 2503847
     },
     {
       "date": "2026-06-04",
       "equity": 2512215,
       "grossEquity": 2696171,
-      "benchmark": 3534085
+      "benchmark": 3534084,
+      "twii": 2620960
     },
     {
       "date": "2026-06-11",
       "equity": 2365077,
       "grossEquity": 2549793,
-      "benchmark": 3325904
+      "benchmark": 3325903,
+      "twii": 2475904
     },
     {
       "date": "2026-06-18",
       "equity": 2492548,
       "grossEquity": 2677263,
-      "benchmark": 3574056
+      "benchmark": 3574055,
+      "twii": 2666160
     },
     {
       "date": "2026-06-26",
       "equity": 2524122,
       "grossEquity": 2712998,
-      "benchmark": 3434158
+      "benchmark": 3434157,
+      "twii": 2557515
     },
     {
       "date": "2026-07-03",
       "equity": 2617956,
       "grossEquity": 2806867,
-      "benchmark": 3609030
+      "benchmark": 3609030,
+      "twii": 2684259
     },
     {
       "date": "2026-07-13",
       "equity": 2558830,
       "grossEquity": 2749710,
-      "benchmark": 3530754
+      "benchmark": 3530754,
+      "twii": 2603922
     },
     {
       "date": "2026-07-20",
       "equity": 2462232,
       "grossEquity": 2656793,
-      "benchmark": 3304253
+      "benchmark": 3304252,
+      "twii": 2435752
     },
     {
       "date": "2026-07-27",
       "equity": 2421667,
       "grossEquity": 2619943,
-      "benchmark": 3399761
+      "benchmark": 3399761,
+      "twii": 2503718
     },
     {
       "date": "2026-08-03",
       "equity": 2325595,
       "grossEquity": 2528799,
-      "benchmark": 3418193
+      "benchmark": 3418192,
+      "twii": 2489500
     },
     {
       "date": "2026-08-10",
       "equity": 2408816,
       "grossEquity": 2612509,
-      "benchmark": 3493594
+      "benchmark": 3493593,
+      "twii": 2578000
     },
     {
       "date": "2026-08-17",
       "equity": 2512577,
       "grossEquity": 2717779,
-      "benchmark": 3567319
+      "benchmark": 3567319,
+      "twii": 2631277
     },
     {
       "date": "2026-08-24",
       "equity": 2505731,
       "grossEquity": 2711483,
-      "benchmark": 3478514
+      "benchmark": 3478513,
+      "twii": 2568449
     },
     {
       "date": "2026-08-31",
       "equity": 2501600,
       "grossEquity": 2708113,
-      "benchmark": 3560617
+      "benchmark": 3560617,
+      "twii": 2646839
     },
     {
       "date": "2026-09-07",
       "equity": 2482936,
       "grossEquity": 2691121,
-      "benchmark": 3682935
+      "benchmark": 3682934,
+      "twii": 2715568
     },
     {
       "date": "2026-09-14",
       "equity": 2404851,
       "grossEquity": 2613892,
-      "benchmark": 3582400
+      "benchmark": 3582399,
+      "twii": 2631579
     },
     {
       "date": "2026-09-21",
       "equity": 2424442,
       "grossEquity": 2637035,
-      "benchmark": 3731527
+      "benchmark": 3731526,
+      "twii": 2738094
     },
     {
       "date": "2026-09-30",
       "equity": 2388468,
       "grossEquity": 2603032,
-      "benchmark": 3754985
+      "benchmark": 3754985,
+      "twii": 2750791
     },
     {
       "date": "2026-10-07",
       "equity": 2389051,
       "grossEquity": 2603615,
-      "benchmark": 3889032
+      "benchmark": 3889031,
+      "twii": 2857876
     },
     {
       "date": "2026-10-15",
       "equity": 2310565,
       "grossEquity": 2528023,
-      "benchmark": 3649423
+      "benchmark": 3649423,
+      "twii": 2695118
     },
     {
       "date": "2026-10-22",
       "equity": 2287320,
       "grossEquity": 2508024,
-      "benchmark": 3582400
+      "benchmark": 3582399,
+      "twii": 2641844
     },
     {
       "date": "2026-11-02",
       "equity": 2261411,
       "grossEquity": 2483994,
-      "benchmark": 3488567
+      "benchmark": 3488567,
+      "twii": 2577505
     },
     {
       "date": "2026-11-09",
       "equity": 2247787,
       "grossEquity": 2471280,
-      "benchmark": 3265714
+      "benchmark": 3265714,
+      "twii": 2390537
     },
     {
       "date": "2026-11-16",
       "equity": 2247787,
       "grossEquity": 2471280,
-      "benchmark": 3232203
+      "benchmark": 3232202,
+      "twii": 2354868
     },
     {
       "date": "2026-11-23",
       "equity": 2247787,
       "grossEquity": 2471280,
-      "benchmark": 2915517
+      "benchmark": 2915517,
+      "twii": 2112256
     },
     {
       "date": "2026-11-30",
       "equity": 2247787,
       "grossEquity": 2471280,
-      "benchmark": 3178584
+      "benchmark": 3183610,
+      "twii": 2314915
     }
   ],
   "independent3M": {
@@ -4048,7 +4301,7 @@
       "beatBenchmarkCount": 9,
       "avgReturnPct": 4.36,
       "medianReturnPct": 0.4,
-      "avgBenchmarkPct": 6.25,
+      "avgBenchmarkPct": 6.26,
       "bestReturnPct": 21.65,
       "worstReturnPct": -7.24,
       "avgMddPct": -5.91
@@ -4537,7 +4790,7 @@
         "startEquity": 1000000,
         "endEquity": 927624,
         "returnPct": -7.24,
-        "benchmarkPct": -9.15,
+        "benchmarkPct": -9.0,
         "mddPct": -8.09,
         "tradesCount": 22,
         "winRatePct": 4.5,
@@ -4568,7 +4821,7 @@
       "beatBenchmarkCount": 6,
       "avgReturnPct": 9.17,
       "medianReturnPct": 6.35,
-      "avgBenchmarkPct": 14.31,
+      "avgBenchmarkPct": 14.33,
       "bestReturnPct": 36.75,
       "worstReturnPct": -6.4,
       "avgMddPct": -9.4
@@ -4826,7 +5079,7 @@
         "startEquity": 1000000,
         "endEquity": 1027718,
         "returnPct": 2.77,
-        "benchmarkPct": -4.67,
+        "benchmarkPct": -4.52,
         "mddPct": -11.93,
         "tradesCount": 40,
         "winRatePct": 17.5,

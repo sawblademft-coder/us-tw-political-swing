@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-30 11:10:09",
+  "generatedAt": "2026-11-30 11:16:30",
   "backtestScript": "scraper/run_backtest_5y.py",
   "outputFile": "data/backtest_5y.json",
-  "outputSha256": "c10ffe54b7f91e9d922df6bd06b20c839da474a2fe08ad3d5a216de497c5607f",
+  "outputSha256": "9dcb634e5c6e99e07dc9e80784e1c8999cb4d2095b809c068c17d07e08c42fd0",
   "window": "2021-11-30 ~ 2026-11-30",
   "tradingDaysInWindow": 1211,
   "primaryDataSource": "Yahoo Finance Chart API v8 (Non-TWSE)",
   "benchmarkSource": {
     "primarySymbol": "0050.TW",
     "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/0050.TW?range=6y&interval=1d&events=div,splits",
-    "rawSha256": "a24bc57dceb07a689c3d14c58b41f1df5b89a2f995b583ccf86d706c8d8fb08d",
+    "rawSha256": "a5bc4672d69837ecca429c5d74fb158b5b1d1de656d953dbeb7e098aa7a05246",
     "note": "Total Return ETF proxy (adjclose dividend-adjusted)",
     "secondaryPriceIndex": "^TWII"
   },
@@ -22,8 +22,8 @@
       "yahooSymbol": "2330.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2330.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "ad5f24a52c971c5ba651502bc9178b5a0da52ca429cea6b6565bfe737572f477",
-      "rawBytes": 93592,
+      "rawSha256": "c8ca195b74c3cbd5739ecbd1daf44f96ed76ba04041958923bcd90f30ccb930d",
+      "rawBytes": 93559,
       "dividendsCount": 24,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -34,12 +34,12 @@
         "raw_open": 2225.0,
         "raw_high": 2230.0,
         "raw_low": 2205.0,
-        "raw_close": 2225.0,
+        "raw_close": 2230.0,
         "adj_open": 2225.0,
         "adj_high": 2230.0,
         "adj_low": 2205.0,
-        "adj_close": 2225.0,
-        "volume": 11701954
+        "adj_close": 2230.0,
+        "volume": 12129112
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -50,8 +50,8 @@
       "yahooSymbol": "3711.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/3711.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "a843939b432e2c62b65f411564d5feff667d0e854d0e551b51c8446494267f69",
-      "rawBytes": 98419,
+      "rawSha256": "cc319d755f5c6021a879dfdf0d9a02cf0bb06496aabdc81baa69581c0268a024",
+      "rawBytes": 98424,
       "dividendsCount": 6,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -62,12 +62,12 @@
         "raw_open": 539.0,
         "raw_high": 562.0,
         "raw_low": 539.0,
-        "raw_close": 549.0,
+        "raw_close": 552.0,
         "adj_open": 539.0,
         "adj_high": 562.0,
         "adj_low": 539.0,
-        "adj_close": 549.0,
-        "volume": 11156219
+        "adj_close": 552.0,
+        "volume": 11796461
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -78,8 +78,8 @@
       "yahooSymbol": "2382.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2382.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "226b6a1e0ec1a4a30b2827acb6f4b0a9dc3fdc9137c8181d99954ca93877d74c",
-      "rawBytes": 110035,
+      "rawSha256": "07621732a4634d8e01609d7d883e21e72e47e53aebbc1d27d9ac985ed560e891",
+      "rawBytes": 110063,
       "dividendsCount": 6,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -90,12 +90,12 @@
         "raw_open": 283.5,
         "raw_high": 284.5,
         "raw_low": 275.0,
-        "raw_close": 275.0,
+        "raw_close": 275.5,
         "adj_open": 283.5,
         "adj_high": 284.5,
         "adj_low": 275.0,
-        "adj_close": 275.0,
-        "volume": 2817852
+        "adj_close": 275.5,
+        "volume": 2971559
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -106,8 +106,8 @@
       "yahooSymbol": "2059.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2059.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "dd9f506e7f59936294eefff2b764c1898561945bad82345a0a1971beb715097b",
-      "rawBytes": 90928,
+      "rawSha256": "e4136ab560144735dc78c066f7d37f75d44c46eb280a1ddfe09be599fb9fc452",
+      "rawBytes": 91095,
       "dividendsCount": 6,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -118,12 +118,12 @@
         "raw_open": 7650.0,
         "raw_high": 7695.0,
         "raw_low": 7270.0,
-        "raw_close": 7270.0,
+        "raw_close": 7315.0,
         "adj_open": 7650.0,
         "adj_high": 7695.0,
         "adj_low": 7270.0,
-        "adj_close": 7270.0,
-        "volume": 348267
+        "adj_close": 7315.0,
+        "volume": 354861
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -134,8 +134,8 @@
       "yahooSymbol": "1519.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1519.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "bda526ee6d712600d1ccf5c72b4f000d85db745fe7bacabe58730fd94dfc2ad2",
-      "rawBytes": 155735,
+      "rawSha256": "fa97efacfe9c92bd0e4c930e782aba9f831ef847b48b801bac62eeb6aedca081",
+      "rawBytes": 155784,
       "dividendsCount": 6,
       "splitsCount": 3,
       "barsCount": 1456,
@@ -146,12 +146,12 @@
         "raw_open": 508.0,
         "raw_high": 530.0,
         "raw_low": 503.0,
-        "raw_close": 525.0,
+        "raw_close": 523.0,
         "adj_open": 508.0,
         "adj_high": 530.0,
         "adj_low": 503.0,
-        "adj_close": 525.0,
-        "volume": 1119432
+        "adj_close": 523.0,
+        "volume": 1153848
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -162,8 +162,8 @@
       "yahooSymbol": "1503.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1503.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "8dd2e2e8fe60502bf5d2f07a280168e9194aa302924c0b08cc84ed973f80299b",
-      "rawBytes": 111219,
+      "rawSha256": "f2e9e4ee8f088a99260e4772536c77078b7afdef7d15ed442d6a03eba0106830",
+      "rawBytes": 111204,
       "dividendsCount": 6,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -179,7 +179,7 @@
         "adj_high": 170.0,
         "adj_low": 163.5,
         "adj_close": 165.5,
-        "volume": 682084
+        "volume": 690203
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -190,8 +190,8 @@
       "yahooSymbol": "1513.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1513.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "57d17bc9c0ea9860bfd2914bddb576a9828150323adec06f3bfcf389558337d3",
-      "rawBytes": 111170,
+      "rawSha256": "bc45e3b809160b23e37be70e4986e2edbf2f88bfca53122d9c3017681a34891a",
+      "rawBytes": 111193,
       "dividendsCount": 6,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -207,7 +207,7 @@
         "adj_high": 146.0,
         "adj_low": 140.5,
         "adj_close": 142.0,
-        "volume": 1241306
+        "volume": 1246549
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -218,8 +218,8 @@
       "yahooSymbol": "1514.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/1514.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "14c6349bd066d1c85587f37f5afa0175ef45068b5ce09d47c2912babb7e518a0",
-      "rawBytes": 160241,
+      "rawSha256": "6373b948f47029c3c8cc9e39a279973d716d5f7b79168ab63d92deb5bcfd04ec",
+      "rawBytes": 160180,
       "dividendsCount": 6,
       "splitsCount": 6,
       "barsCount": 1456,
@@ -235,7 +235,7 @@
         "adj_high": 80.6,
         "adj_low": 77.9,
         "adj_close": 80.1,
-        "volume": 618274
+        "volume": 620412
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -246,8 +246,8 @@
       "yahooSymbol": "2634.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2634.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "13018ff9280ce3e42067b81cf9d2291566f6e8650837a66bed99ee7cccf07253",
-      "rawBytes": 146151,
+      "rawSha256": "9a12215d2a33e65380b04910b6fb8774bad0373c5306f3b0a215823c7affb744",
+      "rawBytes": 146127,
       "dividendsCount": 6,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -258,12 +258,12 @@
         "raw_open": 48.9,
         "raw_high": 49.4,
         "raw_low": 48.5,
-        "raw_close": 48.6,
+        "raw_close": 48.8,
         "adj_open": 48.9,
         "adj_high": 49.4,
         "adj_low": 48.5,
-        "adj_close": 48.6,
-        "volume": 1963582
+        "adj_close": 48.8,
+        "volume": 1988135
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -274,8 +274,8 @@
       "yahooSymbol": "6829.TWO",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/6829.TWO?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "efd6f485f3e30d50a6600c4c1276ae745ddcef0b5918b23c8b70d2e9e4cc0470",
-      "rawBytes": 87310,
+      "rawSha256": "df0123e7302d279133cb0b1e17c200d9be7db22bd68e207efbaa9bd5c6910e9f",
+      "rawBytes": 87293,
       "dividendsCount": 5,
       "splitsCount": 0,
       "barsCount": 1255,
@@ -285,13 +285,13 @@
         "date": "2026-11-30",
         "raw_open": 151.5,
         "raw_high": 154.0,
-        "raw_low": 149.5,
-        "raw_close": 149.5,
+        "raw_low": 149.0,
+        "raw_close": 149.0,
         "adj_open": 151.5,
         "adj_high": 154.0,
-        "adj_low": 149.5,
-        "adj_close": 149.5,
-        "volume": 111663
+        "adj_low": 149.0,
+        "adj_close": 149.0,
+        "volume": 113877
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -302,8 +302,8 @@
       "yahooSymbol": "8033.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/8033.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "978739c4409625295e2ccb32e8684846c81a0405ecef5e8b842f04047cf43764",
-      "rawBytes": 131358,
+      "rawSha256": "0650c6e4f4554900774992ced2b3fb4cc7a22ea2373b485b3094774e1106f61a",
+      "rawBytes": 131351,
       "dividendsCount": 0,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -314,12 +314,12 @@
         "raw_open": 119.0,
         "raw_high": 119.5,
         "raw_low": 115.5,
-        "raw_close": 115.5,
+        "raw_close": 116.0,
         "adj_open": 119.0,
         "adj_high": 119.5,
         "adj_low": 115.5,
-        "adj_close": 115.5,
-        "volume": 1055299
+        "adj_close": 116.0,
+        "volume": 1060647
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -330,8 +330,8 @@
       "yahooSymbol": "3680.TWO",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/3680.TWO?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "2c6d5e590f518e5c5915e49a1980258d20a6e8e9f90c0781ec274b629d9a3621",
-      "rawBytes": 124187,
+      "rawSha256": "109715652d31d0e7218416ef181cce7264e5a2d431bee40ace905f08c393d2be",
+      "rawBytes": 124154,
       "dividendsCount": 13,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -342,12 +342,12 @@
         "raw_open": 365.0,
         "raw_high": 370.0,
         "raw_low": 361.5,
-        "raw_close": 368.0,
+        "raw_close": 368.5,
         "adj_open": 365.0,
         "adj_high": 370.0,
         "adj_low": 361.5,
-        "adj_close": 368.0,
-        "volume": 389682
+        "adj_close": 368.5,
+        "volume": 391934
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -358,8 +358,8 @@
       "yahooSymbol": "2404.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/2404.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "07c502bac2c24cbe798b08411c820dcb8a66e62545e0f732b12df0e13b70db1d",
-      "rawBytes": 89748,
+      "rawSha256": "036f6f60d1b95001796a0621b2f155db9371bea1ef548a4dfe36b2e2fe395975",
+      "rawBytes": 89720,
       "dividendsCount": 6,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -370,12 +370,12 @@
         "raw_open": 951.0,
         "raw_high": 991.0,
         "raw_low": 951.0,
-        "raw_close": 972.0,
+        "raw_close": 971.0,
         "adj_open": 951.0,
         "adj_high": 991.0,
         "adj_low": 951.0,
-        "adj_close": 972.0,
-        "volume": 730289
+        "adj_close": 971.0,
+        "volume": 750921
       },
       "missingTradingDaysIn5YWindow": 0
     },
@@ -386,8 +386,8 @@
       "yahooSymbol": "6196.TW",
       "sourceName": "Yahoo Finance Chart API v8 (Non-TWSE)",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/6196.TW?range=6y&interval=1d&events=div,splits",
-      "rawSha256": "6f30eacf9e5a99f9e085ca7685bb794afc9b8233b27b5f2ae8606514d6cc6c1f",
-      "rawBytes": 89430,
+      "rawSha256": "526d4ff8923cc695c93a1f439f9d05e5c3ce73fb07c94bb48e4a78d052633107",
+      "rawBytes": 89420,
       "dividendsCount": 6,
       "splitsCount": 0,
       "barsCount": 1456,
@@ -398,12 +398,12 @@
         "raw_open": 347.0,
         "raw_high": 361.0,
         "raw_low": 347.0,
-        "raw_close": 356.5,
+        "raw_close": 358.0,
         "adj_open": 347.0,
         "adj_high": 361.0,
         "adj_low": 347.0,
-        "adj_close": 356.5,
-        "volume": 574983
+        "adj_close": 358.0,
+        "volume": 581171
       },
       "missingTradingDaysIn5YWindow": 0
     }

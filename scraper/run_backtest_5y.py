@@ -547,8 +547,9 @@ def run_backtest() -> Dict[str, Any]:
             day_eq = cash + invested_val
             day_gross_eq = gross_cash + sum(p["shares"] * p["lastRawPrice"] for p in gross_positions.values())
             bm_eq = initial_capital * (bm0050_map[d] / bm_base)
+            twii_eq = initial_capital * (twii_map[d] / twii_base)
             exposure_samples.append(invested_val / day_eq if day_eq > 0 else 0.0)
-            equity_curve.append({"date": d, "equity": round(day_eq), "grossEquity": round(day_gross_eq), "benchmark": round(bm_eq)})
+            equity_curve.append({"date": d, "equity": round(day_eq), "grossEquity": round(day_gross_eq), "benchmark": round(bm_eq), "twii": round(twii_eq)})
 
         q_end_eq = equity_curve[-1]["equity"]
         total_q = q_wins + q_losses
@@ -567,8 +568,10 @@ def run_backtest() -> Dict[str, Any]:
 
     eq_series = [p["equity"] for p in equity_curve]
     bm_series = [p["benchmark"] for p in equity_curve]
+    twii_series = [p["twii"] for p in equity_curve]
     strat_metrics = compute_risk_metrics(eq_series, len(sim_dates))
     bm_metrics = compute_risk_metrics(bm_series, len(sim_dates))
+    twii_metrics = compute_risk_metrics(twii_series, len(sim_dates))
 
     split_idx = next((i for i, p in enumerate(equity_curve) if p["date"] >= "2025-01-01"), len(equity_curve) // 2)
     is_eq, oos_eq = eq_series[:split_idx], eq_series[split_idx:]
@@ -623,6 +626,8 @@ def run_backtest() -> Dict[str, Any]:
         "benchmarkNote": "基準採 0050.TW (adjclose 含息總報酬) 與策略同口徑；另附 ^TWII 不含息價格指數對照",
         "methodology": "指標採 adj_close｜成交採 t+1 真實 raw_open｜獨立現金股利與分割處理｜28折手續費+0.3%證交稅+0.1%滑價",
         "window": f"{sim_dates[0]} ~ {sim_dates[-1]}",
+        "tradingDaysInWindow": len(sim_dates),
+        "cohortPurposeNote": "五年主回測為連續滾動複利；獨立 3M/6M 區間測試則每期重置 $1,000,000 起跑，用以評估不同進場時點之獨立期望報酬與下檔風險，不可與連續複利混用。",
         "initialCapital": int(initial_capital),
         "finalEquity": final_eq,
         "grossFinalEquity": final_gross_eq,
@@ -649,6 +654,7 @@ def run_backtest() -> Dict[str, Any]:
         "avgExposurePct": round(statistics.mean(exposure_samples) * 100, 1),
         "metrics": strat_metrics,
         "benchmarkMetrics": bm_metrics,
+        "priceIndexMetrics": twii_metrics,
         "inSample": in_sample,
         "outSample": out_sample,
         "totalClosedTrades": len(closed_trades),

@@ -16,7 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from run_backtest_5y import apply_corporate_actions  # noqa: E402
+from run_backtest_5y import apply_corporate_actions, fetch_yahoo_history  # noqa: E402
 
 
 def test_manifest_and_hash_sync():
@@ -33,8 +33,9 @@ def test_manifest_and_hash_sync():
 
     assert bt["generatedAt"] == mf["generatedAt"], f"generatedAt mismatch: {bt['generatedAt']} != {mf['generatedAt']}"
     assert bt["window"] == mf["window"], f"window mismatch: {bt['window']} != {mf['window']}"
+    assert bt["tradingDaysInWindow"] == mf["tradingDaysInWindow"], "tradingDaysInWindow mismatch"
     assert actual_sha == mf["outputSha256"], f"SHA256 mismatch: {actual_sha} != {mf['outputSha256']}"
-    print("[PASS] 1-3. generatedAt, window & SHA-256 sync verified:", mf["generatedAt"], actual_sha[:12])
+    print("[PASS] 1-3. generatedAt, window, tradingDaysInWindow & SHA-256 sync verified:", mf["generatedAt"], mf["tradingDaysInWindow"], actual_sha)
 
 
 def test_missing_days():
@@ -77,7 +78,14 @@ def test_ex_dividend_and_split_accounting():
     split_bar = {"cash_dividend": 0.0, "split_ratio": 4.0}
     apply_corporate_actions(pos, split_bar)
     assert pos["shares"] == 4000 and pos["avgCost"] == 25.0, f"Split failed: {pos}"
-    print("[PASS] 5. Ex-dividend cash credit (5,000) & 1-to-4 split adjustment (1000->4000) verified")
+    # 真實歷史除權息日期測試 (2330.TW)
+    tsmc_bars = fetch_yahoo_history("2330.TW")["bars"]
+    real_div_bar = next((b for b in reversed(tsmc_bars) if b["cash_dividend"] > 0), None)
+    assert real_div_bar is not None, "No real ex-dividend bar found in 2330.TW"
+    real_pos = {"shares": 1000, "avgCost": real_div_bar["raw_open"], "adjEntryRef": real_div_bar["adj_open"], "dividendsCollected": 0.0}
+    real_div_cash = apply_corporate_actions(real_pos, real_div_bar)
+    assert real_div_cash == 1000 * real_div_bar["cash_dividend"]
+    print(f"[PASS] 5. Synthetic + REAL 2330.TW ex-div ({real_div_bar['date']}, div=${real_div_bar['cash_dividend']}/sh -> +${real_div_cash:,.0f}) & 1-to-4 split verified")
 
 
 def test_benchmark_comparison_fields():
@@ -89,7 +97,10 @@ def test_benchmark_comparison_fields():
     bc = bt["benchmarkComparison"]
     assert round(bc["strategyNetPct"] - bc["totalReturn0050Pct"], 2) == bc["diffVs0050Pct"]
     assert round(bc["strategyNetPct"] - bc["priceIndexTwiiPct"], 2) == bc["diffVsTwiiPct"]
-    print(f"[PASS] 6. Benchmark dual-basis verified: Strat {bc['strategyNetPct']}% vs 0050(含息) {bc['totalReturn0050Pct']}% vs TWII(不含息) {bc['priceIndexTwiiPct']}%")
+    for key in ["metrics", "benchmarkMetrics", "priceIndexMetrics"]:
+        for mkey in ["cagrPct", "mddPct", "sharpe"]:
+            assert mkey in bt[key], f"Missing {mkey} in {key}"
+    print(f"[PASS] 6. Benchmark 3-way metrics verified: Strat({bt['metrics']['cagrPct']}%/{bt['metrics']['sharpe']}) vs 0050({bt['benchmarkMetrics']['cagrPct']}%/{bt['benchmarkMetrics']['sharpe']}) vs TWII({bt['priceIndexMetrics']['cagrPct']}%/{bt['priceIndexMetrics']['sharpe']})")
 
 
 def test_partial_sell_fifo():
